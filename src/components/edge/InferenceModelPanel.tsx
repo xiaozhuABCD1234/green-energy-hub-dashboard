@@ -8,10 +8,13 @@ import { DashboardPanel } from '../common';
 
 function SummaryMetric({ label, value, unit = '' }: { label: string; value: number; unit?: string }) {
   return (
-    <article aria-label={`${label} ${value}${unit ? ` ${unit}` : ''}`}>
-      <span>{label}</span>
-      <strong>{value}</strong>
-      <small>{unit}</small>
+    <article
+      aria-label={`${label} ${value}${unit ? ` ${unit}` : ''}`}
+      className="min-w-0 rounded-lg border border-[#e2e8f3] bg-[#f8f9fd] px-[9px] py-[11px]"
+    >
+      <span className="text-[12px] text-text-secondary">{label}</span>
+      <strong className="mr-[3px] text-[18px] text-text">{value}</strong>
+      <small className="text-[12px] text-text-secondary">{unit}</small>
     </article>
   );
 }
@@ -30,16 +33,17 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
 
   return (
     <DashboardPanel
-      className="edge-panel edge-inference-panel"
-      title={<h2>推理任务状态</h2>}
+      className="edge-panel edge-inference-panel rounded-lg border border-border bg-surface p-[18px] shadow-panel"
+      headerClassName="min-h-[42px] mb-4 pb-3 border-b border-border"
+      title={<h2 className="m-0 whitespace-nowrap text-[18px] font-[650] text-text">推理任务状态</h2>}
       action={
-        <span className="edge-chip-label">
+        <span className="edge-chip-label inline-flex items-center gap-[5px] text-[12px] text-[#7655b5]">
           <Cpu size={15} />
           {node.system.platform}
         </span>
       }
     >
-      <div className="edge-inference-metrics">
+      <div className="edge-inference-metrics grid grid-cols-6 gap-2 max-[639px]:grid-cols-2">
         <SummaryMetric label="运行中" value={summary.running} />
         <SummaryMetric label="排队中" value={summary.queued} />
         <SummaryMetric label="已完成" value={summary.completed} />
@@ -48,64 +52,107 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
         <SummaryMetric label="推理吞吐" value={summary.throughputPerSecond} unit="次/s" />
       </div>
 
-      <section className="edge-task-section" aria-labelledby="edge-task-title">
-        <header>
-          <div>
-            <h3 id="edge-task-title">任务队列</h3>
-            <span>最近 5 项</span>
+      <section className="edge-task-section mt-[18px]" aria-labelledby="edge-task-title">
+        <header className="mb-[9px] flex items-center justify-between">
+          <div className="flex items-center gap-[7px]">
+            <h3 id="edge-task-title" className="m-0 text-[15px] text-text">
+              任务队列
+            </h3>
+            <span className="text-[12px] text-text-muted">最近 5 项</span>
           </div>
         </header>
-        <div className="edge-task-table-wrap">
-          <table className="edge-task-queue" aria-label="推理任务队列">
+        <div className="max-w-full overflow-x-auto rounded-lg border border-border">
+          <table
+            className="edge-task-queue w-full min-w-[760px] border-collapse text-[12px] text-text-secondary"
+            aria-label="推理任务队列"
+          >
             <thead>
               <tr>
-                <th>任务名称</th>
-                <th>模型名称</th>
-                <th>优先级</th>
-                <th>状态</th>
-                <th>运行时长</th>
-                <th>运行成功率</th>
-                <th>操作</th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  任务名称
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  模型名称
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  优先级
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  状态
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  运行时长
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  运行成功率
+                </th>
+                <th className="h-[40px] whitespace-nowrap bg-[#f6f8f7] px-2.5 text-left text-[12px] font-semibold text-text-secondary">
+                  操作
+                </th>
               </tr>
             </thead>
             <tbody>
               {node.inferenceTasks.slice(0, 5).map((task) => {
                 const model = node.models.find((candidate) => candidate.name === task.model);
+                const priorityTone =
+                  task.priority === 'high'
+                    ? 'text-[#b42318] bg-[#fdecea]'
+                    : task.priority === 'medium'
+                      ? 'text-[#a96300] bg-[#fff2da]'
+                      : 'text-text-secondary bg-[#eef1ef]';
+                const dotTone =
+                  task.status === 'queued'
+                    ? 'bg-warning'
+                    : task.status === 'completed'
+                      ? 'bg-info'
+                      : task.status === 'failed'
+                        ? 'bg-danger'
+                        : 'bg-success';
                 return (
                   <tr key={task.id}>
-                    <td>
-                      <i className={`edge-task-dot edge-task-dot--${task.status}`} />
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle font-semibold text-text">
+                      <i
+                        className={`edge-task-dot edge-task-dot--${task.status} mr-1.5 inline-block size-[7px] rounded-full ${dotTone}`}
+                      />
                       {task.name}
                     </td>
-                    <td>{task.model}</td>
-                    <td>
-                      <span className={`edge-task-priority edge-task-priority--${task.priority}`}>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
+                      {task.model}
+                    </td>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
+                      <span
+                        className={`edge-task-priority edge-task-priority--${task.priority} inline-grid h-6 min-w-6 place-items-center rounded-[5px] text-[12px] ${priorityTone}`}
+                      >
                         {taskPriorityLabels[task.priority]}
                       </span>
                     </td>
-                    <td>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
                       <StatusTag status={task.status} />
                     </td>
-                    <td>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
                       {task.status === 'queued' ? '等待' : '运行'} {task.elapsed}
                     </td>
-                    <td>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
                       <span
-                        className="edge-task-success edge-task-progress"
+                        className="edge-task-success edge-task-progress grid grid-cols-[42px_70px] items-center gap-[7px]"
                         aria-label={`任务成功率 ${task.successRatePercent}%`}
                       >
-                        <b>{task.successRatePercent}%</b>
-                        <i>
-                          <em style={{ width: `${task.successRatePercent}%` }} />
+                        <b className="text-[12px] text-text">{task.successRatePercent}%</b>
+                        <i className="block h-1 overflow-hidden rounded-full bg-[#e6ece8]">
+                          <em
+                            className="block h-full rounded-full bg-success"
+                            style={{ width: `${task.successRatePercent}%` }}
+                          />
                         </i>
                       </span>
                     </td>
-                    <td>
+                    <td className="h-[46px] whitespace-nowrap border-t border-border px-2.5 py-1.5 align-middle">
                       <button
                         type="button"
                         disabled={!model}
                         aria-label={`查看详情：${task.name}`}
                         onClick={() => model && onSelectModel(model)}
+                        className="min-h-[28px] rounded-md border border-[#cbdcf0] bg-info-soft px-2 text-[12px] text-info disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         查看详情
                       </button>
@@ -118,41 +165,54 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
         </div>
       </section>
 
-      <section className="edge-model-section">
-        <header>
-          <div>
-            <Layers3 size={15} />
-            <h3>模型部署状态</h3>
+      <section className="edge-model-section mt-[18px]">
+        <header className="mb-[9px] flex items-center justify-between">
+          <div className="flex items-center gap-[7px]">
+            <Layers3 size={15} className="text-[#7655b5]" />
+            <h3 className="m-0 text-[15px] text-text">模型部署状态</h3>
           </div>
-          <span>{node.models.length} 个模型</span>
+          <span className="text-[12px] text-text-muted">{node.models.length} 个模型</span>
         </header>
-        <div className="edge-model-summary" aria-label="模型状态汇总">
-          <strong>正常运行</strong>
-          <span>已部署 {deployedCount}</span>
-          <span>运行中 {runningCount}</span>
-          <span>待更新 {updatingCount}</span>
-          <span>已停止 {stoppedCount}</span>
+        <div
+          className="edge-model-summary mb-2 flex flex-wrap items-center gap-2 text-[12px] text-text-secondary"
+          aria-label="模型状态汇总"
+        >
+          <strong className="text-success">正常运行</strong>
+          <span className="rounded-[5px] bg-[#f1f3f2] px-[7px] py-[3px]">已部署 {deployedCount}</span>
+          <span className="rounded-[5px] bg-[#f1f3f2] px-[7px] py-[3px]">运行中 {runningCount}</span>
+          <span className="rounded-[5px] bg-[#f1f3f2] px-[7px] py-[3px]">待更新 {updatingCount}</span>
+          <span className="rounded-[5px] bg-[#f1f3f2] px-[7px] py-[3px]">已停止 {stoppedCount}</span>
         </div>
-        <ul className="edge-model-list">
+        <ul className="edge-model-list m-0 grid list-none gap-[7px] p-0">
           {node.models.map((model) => (
             <li key={model.id}>
-              <button type="button" onClick={() => onSelectModel(model)} aria-label={`查看 ${model.name} 详情`}>
-                <span className="edge-model-list__identity">
-                  <strong>{model.name}</strong>
-                  <small>
+              <button
+                type="button"
+                onClick={() => onSelectModel(model)}
+                aria-label={`查看 ${model.name} 详情`}
+                className="grid min-h-[58px] w-full grid-cols-[minmax(150px,1.35fr)_auto_minmax(82px,0.6fr)_minmax(82px,0.6fr)_minmax(125px,0.9fr)] items-center gap-2.5 rounded-lg border border-[#e3dff0] bg-[#faf9fd] p-2.5 text-left text-[12px] text-text-secondary hover:border-[#cfc4e6] hover:bg-[#f5f2fb] max-[639px]:grid-cols-[1fr_auto]"
+              >
+                <span className="edge-model-list__identity grid min-w-0">
+                  <strong className="text-[13px] text-text">{model.name}</strong>
+                  <small className="text-[12px] text-text-secondary">
                     {model.version} · {model.framework}
                   </small>
                 </span>
                 <StatusTag status={model.status} />
-                <span>
-                  <small>成功率</small>
-                  <b>{model.successRatePercent}%</b>
+                <span className="grid min-w-0">
+                  <small className="text-[12px] text-text-secondary">成功率</small>
+                  <b className="text-[13px] text-text">{model.successRatePercent}%</b>
                 </span>
-                <span>
-                  <small>时延</small>
-                  <b>{model.latencyMs} ms</b>
+                <span className="grid min-w-0">
+                  <small className="text-[12px] text-text-secondary">时延</small>
+                  <b className="text-[13px] text-text">{model.latencyMs} ms</b>
                 </span>
-                <time dateTime={model.lastUpdated}>{formatDateTime(model.lastUpdated)}</time>
+                <time
+                  dateTime={model.lastUpdated}
+                  className="text-[12px] text-text-secondary max-[639px]:col-span-full"
+                >
+                  {formatDateTime(model.lastUpdated)}
+                </time>
               </button>
             </li>
           ))}

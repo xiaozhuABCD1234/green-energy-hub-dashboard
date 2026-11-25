@@ -70,14 +70,19 @@ const chartOption = (
 
 function TrendSurface({ title, summary, option }: { title: string; summary: string; option: EChartsOption }) {
   return (
-    <article className="edge-trend-surface">
-      <header>
-        <div>
-          <h3>{title}</h3>
+    <article className="edge-trend-surface min-h-0 min-w-0 overflow-hidden rounded-[9px] border border-border max-[1023px]:min-h-[280px]">
+      <header className="flex min-h-[44px] items-center justify-between border-b border-border px-2.5 py-2">
+        <div className="flex items-baseline gap-1.5">
+          <h3 className="m-0 text-[13px] text-text">{title}</h3>
         </div>
-        <i>实时</i>
+        <i className="text-[12px] not-italic text-success">实时</i>
       </header>
-      <ChartFrame className="edge-trend-chart" height="100%" summary={summary} option={option} />
+      <ChartFrame
+        className="edge-trend-chart h-[220px] overflow-hidden"
+        height="100%"
+        summary={summary}
+        option={option}
+      />
     </article>
   );
 }
@@ -97,16 +102,16 @@ export function EdgeTrendGrid({
   const labels = createRangeLabels(count, hours, updatedAt);
   const onlineStatus = trends.onlineDevices.map((value) => (value > 0 ? 1 : 0));
   return (
-    <section className="edge-trend-region">
-      <header>
-        <div>
-          <h2>趋势监控</h2>
+    <section className="edge-trend-region mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
+      <header className="mb-[13px] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <h2 className="m-0 text-[18px] text-text">趋势监控</h2>
         </div>
-        <small>
+        <small className="text-[12px] text-text-secondary">
           {rangeLabel} · {labels.at(0)} — {labels.at(-1)} · 实时更新
         </small>
       </header>
-      <div className="edge-trend-grid">
+      <div className="edge-trend-grid grid grid-cols-4 gap-4 max-[1439px]:grid-cols-2 max-[1023px]:grid-cols-1">
         <TrendSurface
           title={`资源利用率趋势（${rangeLabel}）`}
           summary={`资源利用率趋势，${rangeLabel} ${count} 个数据点，CPU、NPU 与内存占用率实时变化`}

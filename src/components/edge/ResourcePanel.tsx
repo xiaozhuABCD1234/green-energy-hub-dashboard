@@ -1,6 +1,7 @@
 import { Activity, Network, Thermometer, Zap } from 'lucide-react';
 import type { EdgeNodeDetail } from '../../types';
 import { DashboardPanel } from '../common';
+import { cn } from '../../utils/cn';
 
 interface GaugeDatum {
   label: string;
@@ -10,26 +11,48 @@ interface GaugeDatum {
   tone: 'cyan' | 'purple' | 'green' | 'blue';
 }
 
+const toneStroke: Record<GaugeDatum['tone'], string> = {
+  blue: 'stroke-info',
+  purple: 'stroke-[#7655b5]',
+  green: 'stroke-success',
+  cyan: 'stroke-[#4f8fc6]',
+};
+
+const toneSparkline: Record<GaugeDatum['tone'], string> = {
+  blue: 'stroke-[#4f8fc6]',
+  purple: 'stroke-[#7655b5]',
+  green: 'stroke-success',
+  cyan: 'stroke-[#4f8fc6]',
+};
+
 function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
   return (
-    <article className={`edge-gauge edge-gauge--${tone}`} aria-label={`${label} ${value}% ${helper}`}>
-      <div className="edge-gauge__ring">
-        <svg viewBox="0 0 42 42" aria-hidden="true">
-          <circle className="edge-gauge__track" cx="21" cy="21" r="15.92" />
+    <article
+      className={cn(
+        'edge-gauge grid justify-items-center gap-[2px] rounded-[10px] border border-border bg-surface-raised px-2.5 pb-2.5 pt-3.5',
+      )}
+      aria-label={`${label} ${value}% ${helper}`}
+    >
+      <div className="relative grid size-[94px] place-items-center">
+        <svg viewBox="0 0 42 42" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
+          <circle className="stroke-[#e7ece9]" cx="21" cy="21" r="15.92" fill="none" strokeWidth="2" />
           <circle
-            className="edge-gauge__value"
+            className={cn(toneStroke[tone], 'rounded-full')}
             cx="21"
             cy="21"
             r="15.92"
             pathLength="100"
             strokeDasharray={`${value} ${100 - value}`}
+            fill="none"
+            strokeWidth="2"
+            strokeLinecap="round"
           />
         </svg>
-        <strong>{value.toFixed(1)}%</strong>
+        <strong className="relative text-[22px] font-[680] text-text">{value.toFixed(1)}%</strong>
       </div>
-      <h3>{label}</h3>
-      <p>{helper}</p>
-      <EdgeSparkline label={label} data={data} />
+      <h3 className="m-0 mt-[5px] text-[13px] text-text">{label}</h3>
+      <p className="m-0 max-w-full truncate text-[12px] text-text-secondary">{helper}</p>
+      <EdgeSparkline label={label} data={data} tone={tone} />
     </article>
   );
 }
@@ -42,7 +65,7 @@ interface RuntimeCardProps {
   icon: 'temperature' | 'power' | 'network';
 }
 
-function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
+function EdgeSparkline({ label, data, tone }: { label: string; data: number[]; tone: GaugeDatum['tone'] }) {
   const recent = data.slice(-20);
   const minimum = Math.min(...recent);
   const maximum = Math.max(...recent);
@@ -57,14 +80,19 @@ function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
 
   return (
     <svg
-      className="edge-runtime-sparkline"
+      className="mt-[7px] block h-[38px] w-full overflow-visible"
       viewBox="0 0 160 42"
       role="img"
       aria-label={`${label}细线趋势，${recent.length} 个数据点，最新 ${recent.at(-1) ?? '无数据'}`}
       preserveAspectRatio="none"
     >
-      <line x1="2" y1="39" x2="158" y2="39" />
-      <polyline points={points} />
+      <line x1="2" y1="39" x2="158" y2="39" className="stroke-[#e5eae7]" strokeWidth="1" />
+      <polyline
+        points={points}
+        fill="none"
+        strokeWidth="1.5"
+        className={cn(toneSparkline[tone], '[vector-effect:non-scaling-stroke]')}
+      />
     </svg>
   );
 }
@@ -72,16 +100,23 @@ function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
 function RuntimeCard({ label, value, note, data, icon }: RuntimeCardProps) {
   const Icon = icon === 'temperature' ? Thermometer : icon === 'power' ? Zap : Network;
   return (
-    <article className="edge-runtime-card">
-      <div className="edge-runtime-card__value">
-        <Icon size={15} />
-        <div>
-          <span>{label}</span>
-          <strong>{value}</strong>
-          <small>{note}</small>
+    <article className="min-w-0 rounded-lg border border-border bg-white p-2.5">
+      <div className="flex items-start gap-2">
+        <Icon size={15} className="mt-0.5 shrink-0 text-info" />
+        <div className="min-w-0">
+          <span className="block text-[12px] text-text-secondary">{label}</span>
+          <strong
+            className={cn(
+              'my-0.5 block font-[650] text-text',
+              icon === 'network' ? 'text-[13px] leading-[1.4]' : 'text-[16px]',
+            )}
+          >
+            {value}
+          </strong>
+          <small className="block text-[12px] text-success">{note}</small>
         </div>
       </div>
-      <EdgeSparkline label={`${label}运行`} data={data} />
+      <EdgeSparkline label={`${label}运行`} data={data} tone={icon === 'network' ? 'green' : 'cyan'} />
     </article>
   );
 }
@@ -121,27 +156,28 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
 
   return (
     <DashboardPanel
-      className="edge-panel edge-resource-panel"
-      title={<h2>核心算力状态</h2>}
+      className="edge-panel edge-resource-panel rounded-lg border border-border bg-surface p-[18px] shadow-panel"
+      headerClassName="min-h-[42px] mb-4 pb-3 border-b border-border"
+      title={<h2 className="m-0 whitespace-nowrap text-[18px] font-[650] text-text">核心算力状态</h2>}
       action={
-        <span className="edge-live-mark">
-          <i />
+        <span className="inline-flex items-center gap-1.5 text-[12px] text-success">
+          <i className="size-[7px] rounded-full bg-success" />
           实时采样
         </span>
       }
     >
-      <div className="edge-resource-layout">
-        <div className="edge-gauge-grid">
+      <div className="grid grid-cols-[minmax(0,2.2fr)_minmax(300px,0.9fr)] gap-4 max-[1199px]:grid-cols-1">
+        <div className="grid grid-cols-4 gap-3 max-[1023px]:grid-cols-2">
           {gauges.map((gauge) => (
             <ResourceGauge key={gauge.label} {...gauge} />
           ))}
         </div>
-        <aside className="edge-runtime-block">
-          <div className="edge-runtime-title">
-            <Activity size={15} />
+        <aside className="rounded-[10px] border border-border bg-surface-raised p-[13px]">
+          <div className="flex min-h-[28px] items-center gap-[7px] text-[13px] font-[620] text-text">
+            <Activity size={15} className="text-info" />
             <span>节点运行态势</span>
           </div>
-          <div className="edge-runtime-grid">
+          <div className="mt-2 grid gap-2 max-[1199px]:grid-cols-3 max-[1023px]:grid-cols-1">
             <RuntimeCard
               label="芯片温度"
               value={`${runtime.temperatureC}°C`}

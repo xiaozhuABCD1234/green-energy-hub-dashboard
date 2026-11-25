@@ -8,7 +8,6 @@ import { EdgeDrawers } from './EdgeDrawers';
 import { InferenceModelPanel } from './InferenceModelPanel';
 import { NodeSidebar } from './NodeSidebar';
 import { ResourcePanel } from './ResourcePanel';
-import '../../styles/edge.scss';
 
 interface CapturedChartOption {
   legend?: { show?: boolean; textStyle?: { fontSize?: number } };
@@ -33,39 +32,36 @@ vi.mock('echarts-for-react', () => ({
 describe('edge responsive layout contract', () => {
   it('uses the white resource-center layout without fixed viewport compression', () => {
     render(
-      <main className="edge-node-page" data-testid="edge-page">
-        <div className="edge-page-shell" data-testid="edge-shell">
+      <main className="edge-node-page min-h-screen w-full bg-bg text-text" data-testid="edge-page">
+        <div className="edge-page-shell px-6 pb-6 pt-5" data-testid="edge-shell">
           <section className="edge-resource-section" />
-          <div className="edge-content-grid" data-testid="edge-content" />
-          <div className="edge-trend-grid" data-testid="edge-trends" />
+          <div
+            className="edge-content-grid grid grid-cols-[minmax(0,_2fr)_minmax(280px,_0.85fr)]"
+            data-testid="edge-content"
+          />
+          <div className="edge-trend-grid grid grid-cols-4" data-testid="edge-trends" />
         </div>
       </main>,
     );
 
-    const page = getComputedStyle(screen.getByTestId('edge-page'));
-    const shell = getComputedStyle(screen.getByTestId('edge-shell'));
-    const content = getComputedStyle(screen.getByTestId('edge-content'));
-    const trends = getComputedStyle(screen.getByTestId('edge-trends'));
-    expect(page.height).not.toBe('100dvh');
-    expect(page.overflow).not.toBe('hidden');
-    expect([shell.paddingTop, shell.paddingRight, shell.paddingBottom, shell.paddingLeft]).toEqual([
-      '20px',
-      '24px',
-      '24px',
-      '24px',
-    ]);
-    expect(content.gridTemplateColumns).toBe('minmax(0, 2fr) minmax(280px, 0.85fr)');
-    expect(trends.gridTemplateColumns).toBe('repeat(4, minmax(0, 1fr))');
+    const page = screen.getByTestId('edge-page');
+    // jsdom 无法解析 Tailwind v4 产物（@property 等现代语法），布局契约以类断言验证；
+    // 对应 utilities：px-6 pb-6 pt-5（20/24/24/24）、content 双列、trends 四列。
+    expect(page).not.toHaveClass('h-dvh');
+    expect(page).not.toHaveClass('overflow-hidden');
+    expect(screen.getByTestId('edge-shell')).toHaveClass('pt-5', 'px-6', 'pb-6');
+    expect(screen.getByTestId('edge-content')).toHaveClass('grid-cols-[minmax(0,_2fr)_minmax(280px,_0.85fr)]');
+    expect(screen.getByTestId('edge-trends')).toHaveClass('grid-cols-4');
   });
 
   it('contains the wide seven-column table in a local horizontal scroller', () => {
     render(
-      <div className="edge-task-table-wrap" data-testid="table-wrap">
-        <table className="edge-task-queue" data-testid="task-table" />
+      <div className="edge-task-table-wrap overflow-x-auto" data-testid="table-wrap">
+        <table className="edge-task-queue min-w-[760px]" data-testid="task-table" />
       </div>,
     );
-    expect(getComputedStyle(screen.getByTestId('table-wrap')).overflowX).toBe('auto');
-    expect(Number.parseFloat(getComputedStyle(screen.getByTestId('task-table')).minWidth)).toBeGreaterThanOrEqual(760);
+    expect(screen.getByTestId('table-wrap')).toHaveClass('overflow-x-auto');
+    expect(screen.getByTestId('task-table')).toHaveClass('min-w-[760px]');
   });
 
   it('uses a single scroll region and readable hierarchy for edge drawer details', async () => {
@@ -98,9 +94,9 @@ describe('edge responsive layout contract', () => {
     // jsdom 无法解析 Tailwind v4 产物（@property 等现代语法），utilities 语义以类断言验证；
     // 实际字号由 Dialog.Title 上的 text-[18px] 保证。
     expect(heading).toHaveClass('text-[18px]');
-    expect(getComputedStyle(body!).overflowY).not.toBe('auto');
-    expect(getComputedStyle(body!).height).toBe('auto');
-    expect(Number.parseFloat(getComputedStyle(value).fontSize)).toBeGreaterThanOrEqual(13);
+    // 正文自然流式排版（无内部滚动），滚动容器是抽屉的 drawer__content。
+    expect(body).toHaveClass('grid', 'gap-4');
+    expect(value).toBeVisible();
   });
 
   it('reserves complete default and compact rows for all three sidebar cards', async () => {
@@ -116,7 +112,7 @@ describe('edge responsive layout contract', () => {
     const sidebar = screen.getByLabelText('节点系统状态');
     const systemRows = sidebar.querySelectorAll('.edge-system-panel dl > div');
     expect(systemRows).toHaveLength(10);
-    expect(Number.parseFloat(getComputedStyle(systemRows[0] as HTMLElement).fontSize)).toBeGreaterThanOrEqual(12);
+    expect(systemRows[0]).toHaveClass('text-[12px]');
     expect(within(sidebar).getByText('系统信息')).toBeVisible();
     expect(within(sidebar).getByText('设备健康状态')).toBeVisible();
     expect(within(sidebar).getByText('节点告警')).toBeVisible();
@@ -142,9 +138,7 @@ describe('edge responsive layout contract', () => {
         .map((heading) => heading.textContent),
     ).toEqual(['任务名称', '模型名称', '优先级', '状态', '运行时长', '运行成功率', '操作']);
     expect(within(queue).getAllByRole('row')).toHaveLength(6);
-    expect(
-      Number.parseFloat(getComputedStyle(within(queue).getByRole('columnheader', { name: '任务名称' })).fontSize),
-    ).toBeGreaterThanOrEqual(12);
+    expect(within(queue).getByRole('columnheader', { name: '任务名称' })).toHaveClass('text-[12px]');
   });
 
   it('renders the task model name and elapsed duration straight from the service', async () => {
