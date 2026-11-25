@@ -9,12 +9,15 @@ import type {
   SystemSummary,
   TopologyNode,
 } from '../types';
+import { withSimulation, type MockFetchOptions } from './simulation';
 
-const clone = <T>(value: T): T => structuredClone(value);
 const clamp = (value: number, minimum: number, maximum: number): number => Math.min(maximum, Math.max(minimum, value));
 
-export async function getSystemSummary(siteId: SiteId = 'enterprise-park'): Promise<SystemSummary> {
-  return clone(summaryBySite[siteId]);
+export async function getSystemSummary(
+  siteId: SiteId = 'enterprise-park',
+  options: MockFetchOptions = {},
+): Promise<SystemSummary> {
+  return withSimulation(() => summaryBySite[siteId]!, options);
 }
 
 export function applySummaryTick(summary: SystemSummary, random: () => number = Math.random): SystemSummary {
@@ -82,26 +85,39 @@ export function applyOverviewAlarmTick(
   return { ...data, alarms: [alarm, ...data.alarms].slice(0, 12) };
 }
 
-export async function getTopology(siteId: SiteId = 'enterprise-park'): Promise<TopologyNode[]> {
-  return clone(topologyBySite[siteId]);
+export async function getTopology(
+  siteId: SiteId = 'enterprise-park',
+  options: MockFetchOptions = {},
+): Promise<TopologyNode[]> {
+  return withSimulation(() => topologyBySite[siteId]!, options);
 }
 
-export async function getDeviceDetail(deviceId: string): Promise<DeviceDetail | undefined> {
-  const device = deviceDetails[deviceId];
-  return device ? clone(device) : undefined;
+export async function getDeviceDetail(
+  deviceId: string,
+  options: MockFetchOptions = {},
+): Promise<DeviceDetail | undefined> {
+  return withSimulation(() => deviceDetails[deviceId], options);
 }
 
-export async function getOverviewData(siteId: SiteId = 'enterprise-park'): Promise<OverviewData> {
-  return clone(overviewBySite[siteId]);
+export async function getOverviewData(
+  siteId: SiteId = 'enterprise-park',
+  options: MockFetchOptions = {},
+): Promise<OverviewData> {
+  return withSimulation(() => overviewBySite[siteId]!, options);
 }
 
-export async function simulateDispatch(request: DispatchRequest): Promise<DispatchRecord> {
-  await new Promise<void>((resolve) => window.setTimeout(resolve, 1000));
-  return {
-    ...request,
-    id: `demo-${request.deviceId}-${Date.now()}`,
-    mode: 'demo',
-    message: '演示模式：未连接真实设备，策略仅生成模拟下发记录。',
-    createdAt: new Date().toISOString(),
-  };
+export async function simulateDispatch(
+  request: DispatchRequest,
+  options: MockFetchOptions = {},
+): Promise<DispatchRecord> {
+  return withSimulation(
+    () => ({
+      ...request,
+      id: `demo-${request.deviceId}-${Date.now()}`,
+      mode: 'demo' as const,
+      message: '演示模式：未连接真实设备，策略仅生成模拟下发记录。',
+      createdAt: new Date().toISOString(),
+    }),
+    { latencyMs: 1_000, ...options },
+  );
 }

@@ -1,8 +1,8 @@
 import { edgeNodes } from '../mock';
 import type { EdgeNodeDetail, EdgeTrends, ModelDeployment } from '../types';
+import { withSimulation, type MockFetchOptions } from './simulation';
 import { boundedNudge } from '../utils/liveUpdate';
 
-const clone = <T>(value: T): T => structuredClone(value);
 const TREND_LIMIT = 120;
 const roundOne = (value: number): number => Number(value.toFixed(1));
 
@@ -75,17 +75,18 @@ export function applyEdgeMetricTick(node: EdgeNodeDetail, random: () => number =
   };
 }
 
-export async function getEdgeNode(nodeId: string): Promise<EdgeNodeDetail | undefined> {
-  const node = edgeNodes[nodeId];
-  return node ? clone(node) : undefined;
+export async function getEdgeNode(nodeId: string, options: MockFetchOptions = {}): Promise<EdgeNodeDetail | undefined> {
+  return withSimulation(() => edgeNodes[nodeId], options);
 }
 
-export async function listEdgeNodes(): Promise<EdgeNodeDetail[]> {
-  return Object.values(edgeNodes).map(clone);
+export async function listEdgeNodes(options: MockFetchOptions = {}): Promise<EdgeNodeDetail[]> {
+  return withSimulation(() => Object.values(edgeNodes), options);
 }
 
-export async function getModelDeployment(nodeId: string, modelId: string): Promise<ModelDeployment | undefined> {
-  const node = edgeNodes[nodeId];
-  const model = node?.models.find((item) => item.id === modelId);
-  return model ? clone(model) : undefined;
+export async function getModelDeployment(
+  nodeId: string,
+  modelId: string,
+  options: MockFetchOptions = {},
+): Promise<ModelDeployment | undefined> {
+  return withSimulation(() => edgeNodes[nodeId]?.models.find((item) => item.id === modelId), options);
 }
