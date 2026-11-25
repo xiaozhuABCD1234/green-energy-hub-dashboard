@@ -1,10 +1,10 @@
-export type HealthStatus = "healthy" | "warning" | "critical";
-export type TaskStatus = "running" | "queued" | "completed" | "failed" | "idle";
-export type ModelStatus = "running" | "waiting" | "updating" | "stopped";
-export type TaskPriority = "high" | "medium" | "low";
+export type HealthStatus = 'healthy' | 'warning' | 'critical';
+export type TaskStatus = 'running' | 'queued' | 'completed' | 'failed' | 'idle';
+export type ModelStatus = 'running' | 'waiting' | 'updating' | 'stopped';
+export type TaskPriority = 'high' | 'medium' | 'low';
 
 export interface ComputeMetric {
-  name: "CPU" | "NPU" | "Memory" | "Storage";
+  name: 'CPU' | 'NPU' | 'Memory' | 'Storage';
   value: number;
   used?: number;
   total?: number;

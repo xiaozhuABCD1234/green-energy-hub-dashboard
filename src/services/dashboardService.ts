@@ -1,9 +1,4 @@
-import {
-  deviceDetails,
-  overviewBySite,
-  summaryBySite,
-  topologyBySite,
-} from "../mock";
+import { deviceDetails, overviewBySite, summaryBySite, topologyBySite } from '../mock';
 import type {
   DeviceDetail,
   DispatchRecord,
@@ -13,28 +8,18 @@ import type {
   SiteId,
   SystemSummary,
   TopologyNode,
-} from "../types";
+} from '../types';
 
 const clone = <T>(value: T): T => structuredClone(value);
-const clamp = (value: number, minimum: number, maximum: number): number =>
-  Math.min(maximum, Math.max(minimum, value));
+const clamp = (value: number, minimum: number, maximum: number): number => Math.min(maximum, Math.max(minimum, value));
 
-export async function getSystemSummary(
-  siteId: SiteId = "enterprise-park",
-): Promise<SystemSummary> {
+export async function getSystemSummary(siteId: SiteId = 'enterprise-park'): Promise<SystemSummary> {
   return clone(summaryBySite[siteId]);
 }
 
-export function applySummaryTick(
-  summary: SystemSummary,
-  random: () => number = Math.random,
-): SystemSummary {
+export function applySummaryTick(summary: SystemSummary, random: () => number = Math.random): SystemSummary {
   const nudge = (amount: number): number => (random() * 2 - 1) * amount;
-  const onlineDevices = clamp(
-    Math.round(summary.onlineDevices + nudge(1)),
-    0,
-    summary.totalDevices,
-  );
+  const onlineDevices = clamp(Math.round(summary.onlineDevices + nudge(1)), 0, summary.totalDevices);
   const warningCount = clamp(
     Math.round((summary.warningCount ?? summary.alarmCount) + nudge(1)),
     0,
@@ -45,37 +30,29 @@ export function applySummaryTick(
     onlineDevices,
     warningCount,
     alarmCount: warningCount,
-    systemEfficiency: Number(
-      clamp(summary.systemEfficiency + nudge(0.3), 80, 99.5).toFixed(1),
-    ),
-    forecastAccuracy: Number(
-      clamp(summary.forecastAccuracy + nudge(0.4), 75, 98).toFixed(1),
-    ),
-    responseLatencyMs: Number(
-      clamp(summary.responseLatencyMs + nudge(4), 12, 250).toFixed(1),
-    ),
+    systemEfficiency: Number(clamp(summary.systemEfficiency + nudge(0.3), 80, 99.5).toFixed(1)),
+    forecastAccuracy: Number(clamp(summary.forecastAccuracy + nudge(0.4), 75, 98).toFixed(1)),
+    responseLatencyMs: Number(clamp(summary.responseLatencyMs + nudge(4), 12, 250).toFixed(1)),
     todayRevenue: Math.max(0, Math.round(summary.todayRevenue + random() * 80)),
     updatedAt: new Date().toISOString(),
   };
 }
 
-const alarmTemplates: Array<
-  Pick<OverviewAlarm, "device" | "cause" | "recommendation">
-> = [
+const alarmTemplates: Array<Pick<OverviewAlarm, 'device' | 'cause' | 'recommendation'>> = [
   {
-    device: "储能 PCS",
-    cause: "PCS通信波动",
-    recommendation: "复核通信网关与 Modbus TCP 心跳状态。",
+    device: '储能 PCS',
+    cause: 'PCS通信波动',
+    recommendation: '复核通信网关与 Modbus TCP 心跳状态。',
   },
   {
-    device: "光伏逆变器",
-    cause: "组串效率偏低",
-    recommendation: "检查组串电流偏差并安排热斑巡检。",
+    device: '光伏逆变器',
+    cause: '组串效率偏低',
+    recommendation: '检查组串电流偏差并安排热斑巡检。',
   },
   {
-    device: "智能并网点",
-    cause: "并网电压波动",
-    recommendation: "复核无功补偿目标与母线电压。",
+    device: '智能并网点',
+    cause: '并网电压波动',
+    recommendation: '复核无功补偿目标与母线电压。',
   },
 ];
 
@@ -88,63 +65,48 @@ export function applyOverviewAlarmTick(
   if (random() >= 0.18) return data;
 
   const levelRoll = random();
-  const level: OverviewAlarm["level"] =
-    levelRoll >= 0.97 ? "critical" : levelRoll >= 0.35 ? "warning" : "info";
-  const template =
-    alarmTemplates[
-      Math.min(
-        alarmTemplates.length - 1,
-        Math.floor(random() * alarmTemplates.length),
-      )
-    ]!;
+  const level: OverviewAlarm['level'] = levelRoll >= 0.97 ? 'critical' : levelRoll >= 0.35 ? 'warning' : 'info';
+  const template = alarmTemplates[Math.min(alarmTemplates.length - 1, Math.floor(random() * alarmTemplates.length))]!;
   const occurredAt = now().toISOString();
   const alarm: OverviewAlarm = {
     id: `live-${occurredAt}`,
     level,
     device: template.device,
     occurredAt,
-    status: "active",
+    status: 'active',
     cause: template.cause,
     recommendation: template.recommendation,
     history: [
       {
         occurredAt,
-        status: "active",
-        note: "模拟遥测连续三个采集周期越过告警阈值。",
+        status: 'active',
+        note: '模拟遥测连续三个采集周期越过告警阈值。',
       },
     ],
   };
   return { ...data, alarms: [alarm, ...data.alarms].slice(0, 12) };
 }
 
-export async function getTopology(
-  siteId: SiteId = "enterprise-park",
-): Promise<TopologyNode[]> {
+export async function getTopology(siteId: SiteId = 'enterprise-park'): Promise<TopologyNode[]> {
   return clone(topologyBySite[siteId]);
 }
 
-export async function getDeviceDetail(
-  deviceId: string,
-): Promise<DeviceDetail | undefined> {
+export async function getDeviceDetail(deviceId: string): Promise<DeviceDetail | undefined> {
   const device = deviceDetails[deviceId];
   return device ? clone(device) : undefined;
 }
 
-export async function getOverviewData(
-  siteId: SiteId = "enterprise-park",
-): Promise<OverviewData> {
+export async function getOverviewData(siteId: SiteId = 'enterprise-park'): Promise<OverviewData> {
   return clone(overviewBySite[siteId]);
 }
 
-export async function simulateDispatch(
-  request: DispatchRequest,
-): Promise<DispatchRecord> {
+export async function simulateDispatch(request: DispatchRequest): Promise<DispatchRecord> {
   await new Promise<void>((resolve) => window.setTimeout(resolve, 1000));
   return {
     ...request,
     id: `demo-${request.deviceId}-${Date.now()}`,
-    mode: "demo",
-    message: "演示模式：未连接真实设备，策略仅生成模拟下发记录。",
+    mode: 'demo',
+    message: '演示模式：未连接真实设备，策略仅生成模拟下发记录。',
     createdAt: new Date().toISOString(),
   };
 }

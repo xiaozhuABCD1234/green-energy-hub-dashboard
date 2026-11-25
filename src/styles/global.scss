@@ -1,4 +1,4 @@
-@use "./tokens";
+@use './tokens';
 
 * {
   box-sizing: border-box;
@@ -9,8 +9,7 @@ body {
   margin: 0;
   color: var(--color-text);
   background: var(--color-bg);
-  font-family:
-    Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 
 a {
@@ -25,7 +24,7 @@ textarea {
 }
 button,
 select,
-input:not([type="checkbox"]):not([type="radio"]) {
+input:not([type='checkbox']):not([type='radio']) {
   min-height: 36px;
 }
 button {

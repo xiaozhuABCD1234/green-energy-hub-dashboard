@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from "react";
-import { Bell, Expand, Minimize, UserRound, X } from "lucide-react";
-import { NavLink } from "react-router-dom";
-import { sites } from "../../mock";
-import { useDashboardStore } from "../../store";
-import { LiveClock } from "./LiveClock";
-import { useOverlayFocusTrap } from "./useOverlayFocusTrap";
+import { useEffect, useRef, useState } from 'react';
+import { Bell, Expand, Minimize, UserRound, X } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { sites } from '../../mock';
+import { useDashboardStore } from '../../store';
+import { LiveClock } from './LiveClock';
+import { useOverlayFocusTrap } from './useOverlayFocusTrap';
 
 const tierNames = {
-  enterprise: "Enterprise 企业版",
-  pro: "Pro 专业版",
-  lite: "Lite 轻量版",
+  enterprise: 'Enterprise 企业版',
+  pro: 'Pro 专业版',
+  lite: 'Lite 轻量版',
 } as const;
 
 export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
@@ -18,22 +18,16 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const notificationRef = useRef<HTMLElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
-  const [isFullscreen, setIsFullscreen] = useState(() =>
-    Boolean(document.fullscreenElement),
-  );
+  const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
   const activeSite = sites.find((site) => site.id === siteId) ?? sites[0]!;
 
-  useOverlayFocusTrap(notificationsOpen, notificationRef, () =>
-    setNotificationsOpen(false),
-  );
+  useOverlayFocusTrap(notificationsOpen, notificationRef, () => setNotificationsOpen(false));
   useOverlayFocusTrap(userMenuOpen, userMenuRef, () => setUserMenuOpen(false));
 
   useEffect(() => {
-    const syncFullscreenState = () =>
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () =>
-      document.removeEventListener("fullscreenchange", syncFullscreenState);
+    const syncFullscreenState = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', syncFullscreenState);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreenState);
   }, []);
 
   const toggleFullscreen = async () => {
@@ -45,17 +39,13 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <div
-      className={`app-header__tools${compact ? " app-header__tools--compact" : ""}`}
-    >
+    <div className={`app-header__tools${compact ? ' app-header__tools--compact' : ''}`}>
       <label className="app-header__site">
         <span>场站</span>
         <select
           aria-label="场站切换"
           value={siteId}
-          onChange={(event) =>
-            void setSite(event.target.value as typeof siteId)
-          }
+          onChange={(event) => void setSite(event.target.value as typeof siteId)}
         >
           {sites.map((site) => (
             <option key={site.id} value={site.id}>
@@ -64,9 +54,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
           ))}
         </select>
       </label>
-      <span className="app-header__tier">
-        {tierNames[activeSite.productTier]}
-      </span>
+      <span className="app-header__tier">{tierNames[activeSite.productTier]}</span>
       <LiveClock />
 
       <div className="app-header__popover-anchor">
@@ -101,11 +89,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
             >
               <header>
                 <strong>通知中心</strong>
-                <button
-                  type="button"
-                  aria-label="关闭通知"
-                  onClick={() => setNotificationsOpen(false)}
-                >
+                <button type="button" aria-label="关闭通知" onClick={() => setNotificationsOpen(false)}>
                   <X size={15} />
                 </button>
               </header>
@@ -119,10 +103,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
                   今日能源预测已更新<time>07:30</time>
                 </li>
               </ul>
-              <NavLink
-                to="/alarms?view=notifications"
-                onClick={() => setNotificationsOpen(false)}
-              >
+              <NavLink to="/alarms?view=notifications" onClick={() => setNotificationsOpen(false)}>
                 查看全部告警
               </NavLink>
             </section>
@@ -133,8 +114,8 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         className="icon-button"
-        aria-label={isFullscreen ? "退出全屏" : "进入全屏"}
-        title={isFullscreen ? "退出全屏" : "进入全屏"}
+        aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
+        title={isFullscreen ? '退出全屏' : '进入全屏'}
         onClick={() => void toggleFullscreen()}
       >
         {isFullscreen ? <Minimize size={17} /> : <Expand size={17} />}
@@ -163,17 +144,8 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
               aria-label="账户遮罩"
               onClick={() => setUserMenuOpen(false)}
             />
-            <div
-              ref={userMenuRef}
-              id="app-user-menu"
-              className="app-header__user-menu"
-              role="menu"
-            >
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => setUserMenuOpen(false)}
-              >
+            <div ref={userMenuRef} id="app-user-menu" className="app-header__user-menu" role="menu">
+              <button type="button" role="menuitem" onClick={() => setUserMenuOpen(false)}>
                 演示账户 · 只读数据
               </button>
             </div>

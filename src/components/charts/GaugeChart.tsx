@@ -1,4 +1,4 @@
-import { ChartFrame } from "./ChartFrame";
+import { ChartFrame } from './ChartFrame';
 
 interface GaugeChartProps {
   value: number;
@@ -7,13 +7,7 @@ interface GaugeChartProps {
   unit?: string;
   max?: number;
 }
-export function GaugeChart({
-  value,
-  title,
-  height = 220,
-  unit = "%",
-  max = 100,
-}: GaugeChartProps) {
+export function GaugeChart({ value, title, height = 220, unit = '%', max = 100 }: GaugeChartProps) {
   const summary = `${title}仪表盘，当前${value}${unit}，满量程${max}${unit}`;
   return (
     <ChartFrame
@@ -22,7 +16,7 @@ export function GaugeChart({
       option={{
         series: [
           {
-            type: "gauge",
+            type: 'gauge',
             max,
             detail: { formatter: `{value}${unit}` },
             data: [{ value, name: title }],

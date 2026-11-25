@@ -1,26 +1,21 @@
-import { useEffect, useState, type PropsWithChildren } from "react";
-import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { AppHeader, AppLayout } from "./components/common";
-import {
-  applyDashboardTheme,
-  readDashboardPreferences,
-} from "./config/dashboardPreferences";
-import { AlarmPage } from "./pages/AlarmPage";
-import { AnalyticsPage } from "./pages/AnalyticsPage";
-import { DevicePage } from "./pages/DevicePage";
-import { DispatchPage } from "./pages/DispatchPage";
-import { EdgeNodePage } from "./pages/EdgeNodePage";
-import { OperationPage } from "./pages/OperationPage";
-import { OverviewPage } from "./pages/OverviewPage";
-import { SettingsPage } from "./pages/SettingsPage";
-import { useDashboardStore } from "./store";
+import { useEffect, useState, type PropsWithChildren } from 'react';
+import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { AppHeader, AppLayout } from './components/common';
+import { applyDashboardTheme, readDashboardPreferences } from './config/dashboardPreferences';
+import { AlarmPage } from './pages/AlarmPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
+import { DevicePage } from './pages/DevicePage';
+import { DispatchPage } from './pages/DispatchPage';
+import { EdgeNodePage } from './pages/EdgeNodePage';
+import { OperationPage } from './pages/OperationPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { useDashboardStore } from './store';
 
 function DashboardPreferencesBootstrap({ children }: PropsWithChildren) {
   const [preferences] = useState(readDashboardPreferences);
   const [ready, setReady] = useState(false);
-  const setRefreshSeconds = useDashboardStore(
-    (state) => state.setRefreshSeconds,
-  );
+  const setRefreshSeconds = useDashboardStore((state) => state.setRefreshSeconds);
   const setSite = useDashboardStore((state) => state.setSite);
 
   useEffect(() => {

@@ -12,11 +12,11 @@ import {
   Router,
   ServerCog,
   Wifi,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
-import type { EdgeNodeDetail } from "../../types";
-import { EdgePanel } from "./EdgePanel";
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import type { EdgeNodeDetail } from '../../types';
+import { EdgePanel } from './EdgePanel';
 
 interface NodeSidebarProps {
   node: EdgeNodeDetail;
@@ -36,12 +36,11 @@ const formatUptime = (seconds: number): string => {
   const hours = Math.floor(remainder / 3_600);
   const minutes = Math.floor((remainder % 3_600) / 60);
   const remainingSeconds = remainder % 60;
-  const pad = (value: number): string => String(value).padStart(2, "0");
+  const pad = (value: number): string => String(value).padStart(2, '0');
   return `${days}天 ${pad(hours)}:${pad(minutes)}:${pad(remainingSeconds)}`;
 };
 
-const formatModelUpdatedAt = (value: string): string =>
-  value.slice(0, 16).replace("T", " ");
+const formatModelUpdatedAt = (value: string): string => value.slice(0, 16).replace('T', ' ');
 
 function HealthShield() {
   return (
@@ -53,48 +52,34 @@ function HealthShield() {
         </radialGradient>
       </defs>
       <circle className="edge-health-shield__halo" cx="42" cy="42" r="35" />
-      <circle
-        className="edge-health-shield__ticks"
-        cx="42"
-        cy="42"
-        r="31"
-        pathLength="24"
-        strokeDasharray="1 1"
-      />
-      <path
-        className="edge-health-shield__body"
-        d="M42 17 62 25v16c0 13-8 22-20 28-12-6-20-15-20-28V25Z"
-      />
+      <circle className="edge-health-shield__ticks" cx="42" cy="42" r="31" pathLength="24" strokeDasharray="1 1" />
+      <path className="edge-health-shield__body" d="M42 17 62 25v16c0 13-8 22-20 28-12-6-20-15-20-28V25Z" />
       <path className="edge-health-shield__check" d="m32 42 7 7 14-15" />
     </svg>
   );
 }
 
-export function NodeSidebar({
-  node,
-  alarmCount,
-  onOpenHealth,
-}: NodeSidebarProps) {
+export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps) {
   const systemRows: SystemRow[] = [
-    { label: "系统名称", value: node.system.systemName, Icon: ServerCog },
-    { label: "发行版本", value: node.system.distribution, Icon: PackageCheck },
-    { label: "内核版本", value: node.system.kernelVersion, Icon: Binary },
+    { label: '系统名称', value: node.system.systemName, Icon: ServerCog },
+    { label: '发行版本', value: node.system.distribution, Icon: PackageCheck },
+    { label: '内核版本', value: node.system.kernelVersion, Icon: Binary },
     {
-      label: "运行时长",
+      label: '运行时长',
       value: formatUptime(node.system.uptimeSeconds),
       Icon: Clock3,
     },
-    { label: "进程数量", value: String(node.system.processCount), Icon: Cpu },
-    { label: "IP地址", value: node.system.ipAddress, Icon: Router },
+    { label: '进程数量', value: String(node.system.processCount), Icon: Cpu },
+    { label: 'IP地址', value: node.system.ipAddress, Icon: Router },
     {
-      label: "网络质量",
+      label: '网络质量',
       value: `优 ${node.system.networkQualityPercent}%`,
       Icon: Wifi,
     },
-    { label: "设备编号", value: node.system.deviceNumber, Icon: BadgeInfo },
-    { label: "软件版本", value: node.system.softwareVersion, Icon: Network },
+    { label: '设备编号', value: node.system.deviceNumber, Icon: BadgeInfo },
+    { label: '软件版本', value: node.system.softwareVersion, Icon: Network },
     {
-      label: "模型更新时间",
+      label: '模型更新时间',
       value: formatModelUpdatedAt(node.system.lastModelUpdatedAt),
       Icon: RefreshCw,
     },
@@ -102,11 +87,7 @@ export function NodeSidebar({
 
   return (
     <aside className="edge-sidebar" aria-label="节点系统状态">
-      <EdgePanel
-        className="edge-system-panel"
-        title="系统信息"
-        action={<ServerCog size={14} />}
-      >
+      <EdgePanel className="edge-system-panel" title="系统信息" action={<ServerCog size={14} />}>
         <dl>
           {systemRows.map(({ label, value, Icon }) => (
             <div key={label}>
@@ -120,11 +101,7 @@ export function NodeSidebar({
         </dl>
       </EdgePanel>
 
-      <EdgePanel
-        className="edge-health-panel"
-        title="设备健康状态"
-        action={<HeartPulse size={14} />}
-      >
+      <EdgePanel className="edge-health-panel" title="设备健康状态" action={<HeartPulse size={14} />}>
         <button
           type="button"
           className="edge-health-score"
@@ -157,18 +134,12 @@ export function NodeSidebar({
         </div>
       </EdgePanel>
 
-      <EdgePanel
-        className="edge-alarm-panel"
-        title="节点告警"
-        action={<BellRing size={14} />}
-      >
+      <EdgePanel className="edge-alarm-panel" title="节点告警" action={<BellRing size={14} />}>
         <div className="edge-alarm-summary">
           <strong>{alarmCount}</strong>
           <span>
             <b>当前活动告警</b>
-            <small>
-              {alarmCount === 0 ? "设备运行平稳" : "请及时处置异常"}
-            </small>
+            <small>{alarmCount === 0 ? '设备运行平稳' : '请及时处置异常'}</small>
           </span>
         </div>
         <Link to="/alarms" aria-label="进入节点告警中心">

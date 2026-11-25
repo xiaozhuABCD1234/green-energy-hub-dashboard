@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { Droplets, MapPin, Thermometer } from "lucide-react";
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Droplets, MapPin, Thermometer } from 'lucide-react';
+import { useParams } from 'react-router-dom';
 import {
   BusinessTaskBand,
   EdgeDrawers,
@@ -9,33 +9,28 @@ import {
   InferenceModelPanel,
   NodeSidebar,
   ResourcePanel,
-} from "../components/edge";
-import { StateNotice } from "../components/common";
-import {
-  applyEdgeMetricTick,
-  applyEdgeNodeTick,
-  getEdgeNode,
-} from "../services";
-import type { BusinessTask, EdgeNodeDetail, ModelDeployment } from "../types";
-import { createBoundedInterval } from "../utils/liveUpdate";
-import "../styles/edge.scss";
+} from '../components/edge';
+import { StateNotice } from '../components/common';
+import { applyEdgeMetricTick, applyEdgeNodeTick, getEdgeNode } from '../services';
+import type { BusinessTask, EdgeNodeDetail, ModelDeployment } from '../types';
+import { createBoundedInterval } from '../utils/liveUpdate';
+import '../styles/edge.scss';
 
 const formatUpdatedTime = (value: string): string => {
   const date = new Date(value);
-  const pad = (part: number): string => String(part).padStart(2, "0");
+  const pad = (part: number): string => String(part).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 };
 
 export function EdgeNodePage() {
-  const { nodeId = "edge-01" } = useParams<{ nodeId: string }>();
+  const { nodeId = 'edge-01' } = useParams<{ nodeId: string }>();
   const [node, setNode] = useState<EdgeNodeDetail>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
   const [refreshSeconds, setRefreshSeconds] = useState(5);
-  const [timeRange, setTimeRange] = useState<"1h" | "6h" | "24h">("1h");
+  const [timeRange, setTimeRange] = useState<'1h' | '6h' | '24h'>('1h');
   const [selectedModel, setSelectedModel] = useState<ModelDeployment>();
-  const [selectedBusinessTask, setSelectedBusinessTask] =
-    useState<BusinessTask>();
+  const [selectedBusinessTask, setSelectedBusinessTask] = useState<BusinessTask>();
   const [healthOpen, setHealthOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const activeNodeId = node?.id;
@@ -54,12 +49,7 @@ export function EdgeNodePage() {
         setNode(result);
       })
       .catch((nextError: unknown) => {
-        if (active)
-          setError(
-            nextError instanceof Error
-              ? nextError.message
-              : "边缘节点数据加载失败",
-          );
+        if (active) setError(nextError instanceof Error ? nextError.message : '边缘节点数据加载失败');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -94,19 +84,14 @@ export function EdgeNodePage() {
   if (error || !node)
     return (
       <main className="edge-node-page">
-        <StateNotice type="error" description={error ?? "边缘节点不可用"} />
+        <StateNotice type="error" description={error ?? '边缘节点不可用'} />
       </main>
     );
 
-  const alarmCount = node.health.components.filter(
-    (component) => component.status !== "healthy",
-  ).length;
+  const alarmCount = node.health.components.filter((component) => component.status !== 'healthy').length;
 
   return (
-    <main
-      className="edge-node-page"
-      aria-label={`${node.name} 边缘AI算力节点监控`}
-    >
+    <main className="edge-node-page" aria-label={`${node.name} 边缘AI算力节点监控`}>
       <div className="edge-page-shell">
         <EdgeHeader
           nodeId={node.id}
@@ -125,21 +110,10 @@ export function EdgeNodePage() {
         </section>
         <div className="edge-content-grid">
           <InferenceModelPanel node={node} onSelectModel={setSelectedModel} />
-          <NodeSidebar
-            node={node}
-            alarmCount={alarmCount}
-            onOpenHealth={() => setHealthOpen(true)}
-          />
+          <NodeSidebar node={node} alarmCount={alarmCount} onOpenHealth={() => setHealthOpen(true)} />
         </div>
-        <BusinessTaskBand
-          tasks={node.businessTasks}
-          onSelectTask={setSelectedBusinessTask}
-        />
-        <EdgeTrendGrid
-          trends={node.trends}
-          updatedAt={node.lastUpdated}
-          timeRange={timeRange}
-        />
+        <BusinessTaskBand tasks={node.businessTasks} onSelectTask={setSelectedBusinessTask} />
+        <EdgeTrendGrid trends={node.trends} updatedAt={node.lastUpdated} timeRange={timeRange} />
 
         <footer className="edge-status-bar">
           <span>

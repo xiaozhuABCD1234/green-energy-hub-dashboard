@@ -1,9 +1,5 @@
-import { Drawer, StatusTag } from "../common";
-import type {
-  BusinessTask,
-  EdgeNodeDetail,
-  ModelDeployment,
-} from "../../types";
+import { Drawer, StatusTag } from '../common';
+import type { BusinessTask, EdgeNodeDetail, ModelDeployment } from '../../types';
 
 interface EdgeDrawersProps {
   node: EdgeNodeDetail;
@@ -30,11 +26,7 @@ export function EdgeDrawers({
 }: EdgeDrawersProps) {
   return (
     <>
-      <Drawer
-        open={Boolean(selectedModel)}
-        title={`${selectedModel?.name ?? ""} 模型详情`}
-        onClose={onCloseModel}
-      >
+      <Drawer open={Boolean(selectedModel)} title={`${selectedModel?.name ?? ''} 模型详情`} onClose={onCloseModel}>
         {selectedModel && (
           <div className="edge-drawer-body auxiliary-drawer-content">
             <div className="edge-drawer-identity">
@@ -48,7 +40,7 @@ export function EdgeDrawers({
             <dl className="edge-drawer-data">
               <div>
                 <dt>输入特征</dt>
-                <dd>{selectedModel.inputFeatures.join("、")}</dd>
+                <dd>{selectedModel.inputFeatures.join('、')}</dd>
               </div>
               <div>
                 <dt>推理周期</dt>
@@ -68,14 +60,12 @@ export function EdgeDrawers({
               </div>
               <div>
                 <dt>模型更新时间</dt>
-                <dd>
-                  {selectedModel.lastUpdated.slice(0, 16).replace("T", " ")}
-                </dd>
+                <dd>{selectedModel.lastUpdated.slice(0, 16).replace('T', ' ')}</dd>
               </div>
               <div>
                 <dt>部署时间</dt>
                 <dd>
-                  {new Date(selectedModel.deployedAt).toLocaleString("zh-CN", {
+                  {new Date(selectedModel.deployedAt).toLocaleString('zh-CN', {
                     hour12: false,
                   })}
                 </dd>
@@ -87,7 +77,7 @@ export function EdgeDrawers({
 
       <Drawer
         open={Boolean(selectedBusinessTask)}
-        title={`${selectedBusinessTask?.name ?? ""}业务详情`}
+        title={`${selectedBusinessTask?.name ?? ''}业务详情`}
         onClose={onCloseBusinessTask}
       >
         {selectedBusinessTask && (
@@ -113,11 +103,7 @@ export function EdgeDrawers({
               </div>
               <div>
                 <dt>更新时间</dt>
-                <dd>
-                  {selectedBusinessTask.updatedAt
-                    .slice(0, 16)
-                    .replace("T", " ")}
-                </dd>
+                <dd>{selectedBusinessTask.updatedAt.slice(0, 16).replace('T', ' ')}</dd>
               </div>
             </dl>
           </div>
@@ -151,9 +137,7 @@ export function EdgeDrawers({
 
       <Drawer open={settingsOpen} title="节点设置" onClose={onCloseSettings}>
         <div className="edge-drawer-body auxiliary-drawer-content">
-          <p className="edge-settings-note">
-            当前页面连接共享模拟服务。设置项仅展示节点配置，不会下发真实设备。
-          </p>
+          <p className="edge-settings-note">当前页面连接共享模拟服务。设置项仅展示节点配置，不会下发真实设备。</p>
           <dl className="edge-drawer-data">
             <div>
               <dt>节点名称</dt>

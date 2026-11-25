@@ -1,19 +1,11 @@
-import { Cpu, Layers3 } from "lucide-react";
-import { StatusTag } from "../common/StatusTag";
-import type { EdgeNodeDetail, ModelDeployment } from "../../types";
-import { EdgePanel } from "./EdgePanel";
+import { Cpu, Layers3 } from 'lucide-react';
+import { StatusTag } from '../common/StatusTag';
+import type { EdgeNodeDetail, ModelDeployment } from '../../types';
+import { EdgePanel } from './EdgePanel';
 
-function SummaryMetric({
-  label,
-  value,
-  unit = "",
-}: {
-  label: string;
-  value: number;
-  unit?: string;
-}) {
+function SummaryMetric({ label, value, unit = '' }: { label: string; value: number; unit?: string }) {
   return (
-    <article aria-label={`${label} ${value}${unit ? ` ${unit}` : ""}`}>
+    <article aria-label={`${label} ${value}${unit ? ` ${unit}` : ''}`}>
       <span>{label}</span>
       <strong>{value}</strong>
       <small>{unit}</small>
@@ -26,22 +18,13 @@ interface InferenceModelPanelProps {
   onSelectModel: (model: ModelDeployment) => void;
 }
 
-export function InferenceModelPanel({
-  node,
-  onSelectModel,
-}: InferenceModelPanelProps) {
+export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanelProps) {
   const summary = node.taskSummary;
   const deployedCount = node.models.length;
-  const runningCount = node.models.filter(
-    (model) => model.status === "running",
-  ).length;
-  const updatingCount = node.models.filter(
-    (model) => model.status === "updating",
-  ).length;
-  const stoppedCount = node.models.filter(
-    (model) => model.status === "stopped",
-  ).length;
-  const priorityLabels = { high: "高", medium: "中", low: "低" } as const;
+  const runningCount = node.models.filter((model) => model.status === 'running').length;
+  const updatingCount = node.models.filter((model) => model.status === 'updating').length;
+  const stoppedCount = node.models.filter((model) => model.status === 'stopped').length;
+  const priorityLabels = { high: '高', medium: '中', low: '低' } as const;
 
   return (
     <EdgePanel
@@ -60,11 +43,7 @@ export function InferenceModelPanel({
         <SummaryMetric label="已完成" value={summary.completed} />
         <SummaryMetric label="失败" value={summary.failed} />
         <SummaryMetric label="平均时延" value={summary.latencyMs} unit="ms" />
-        <SummaryMetric
-          label="推理吞吐"
-          value={summary.throughputPerSecond}
-          unit="次/s"
-        />
+        <SummaryMetric label="推理吞吐" value={summary.throughputPerSecond} unit="次/s" />
       </div>
 
       <section className="edge-task-section" aria-labelledby="edge-task-title">
@@ -90,25 +69,17 @@ export function InferenceModelPanel({
             <tbody>
               {node.inferenceTasks.slice(0, 5).map((task) => {
                 const model =
-                  node.models.find(
-                    (candidate) => candidate.id === task.modelId,
-                  ) ??
-                  node.models.find(
-                    (candidate) => candidate.name === task.model,
-                  );
+                  node.models.find((candidate) => candidate.id === task.modelId) ??
+                  node.models.find((candidate) => candidate.name === task.model);
                 return (
                   <tr key={task.id}>
                     <td>
-                      <i
-                        className={`edge-task-dot edge-task-dot--${task.status}`}
-                      />
+                      <i className={`edge-task-dot edge-task-dot--${task.status}`} />
                       {task.name}
                     </td>
                     <td>{task.model}</td>
                     <td>
-                      <span
-                        className={`edge-task-priority edge-task-priority--${task.priority}`}
-                      >
+                      <span className={`edge-task-priority edge-task-priority--${task.priority}`}>
                         {priorityLabels[task.priority]}
                       </span>
                     </td>
@@ -116,8 +87,7 @@ export function InferenceModelPanel({
                       <StatusTag status={task.status} />
                     </td>
                     <td>
-                      {task.status === "queued" ? "等待" : "运行"}{" "}
-                      {task.elapsed}
+                      {task.status === 'queued' ? '等待' : '运行'} {task.elapsed}
                     </td>
                     <td>
                       <span
@@ -126,9 +96,7 @@ export function InferenceModelPanel({
                       >
                         <b>{task.successRatePercent}%</b>
                         <i>
-                          <em
-                            style={{ width: `${task.successRatePercent}%` }}
-                          />
+                          <em style={{ width: `${task.successRatePercent}%` }} />
                         </i>
                       </span>
                     </td>
@@ -168,11 +136,7 @@ export function InferenceModelPanel({
         <ul className="edge-model-list">
           {node.models.map((model) => (
             <li key={model.id}>
-              <button
-                type="button"
-                onClick={() => onSelectModel(model)}
-                aria-label={`查看 ${model.name} 详情`}
-              >
+              <button type="button" onClick={() => onSelectModel(model)} aria-label={`查看 ${model.name} 详情`}>
                 <span className="edge-model-list__identity">
                   <strong>{model.name}</strong>
                   <small>
@@ -188,9 +152,7 @@ export function InferenceModelPanel({
                   <small>时延</small>
                   <b>{model.latencyMs} ms</b>
                 </span>
-                <time dateTime={model.lastUpdated}>
-                  {model.lastUpdated.slice(0, 16).replace("T", " ")}
-                </time>
+                <time dateTime={model.lastUpdated}>{model.lastUpdated.slice(0, 16).replace('T', ' ')}</time>
               </button>
             </li>
           ))}

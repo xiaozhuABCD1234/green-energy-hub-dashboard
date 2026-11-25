@@ -1,5 +1,5 @@
-import type { ComponentType, ReactNode } from "react";
-import { Link } from "react-router-dom";
+import type { ComponentType, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BatteryCharging,
   BatteryMedium,
@@ -8,12 +8,8 @@ import {
   ServerCog,
   UtilityPole,
   Zap,
-} from "lucide-react";
-import type {
-  OverviewAssets,
-  OverviewEnvironment,
-  TopologyNode,
-} from "../../types";
+} from 'lucide-react';
+import type { OverviewAssets, OverviewEnvironment, TopologyNode } from '../../types';
 
 interface EnergyTopologyProps {
   nodes: TopologyNode[];
@@ -24,33 +20,24 @@ interface EnergyTopologyProps {
 
 interface CampusDeviceProps {
   className: string;
-  icon: ComponentType<{ "aria-hidden"?: boolean }>;
+  icon: ComponentType<{ 'aria-hidden'?: boolean }>;
   label: string;
   value?: ReactNode;
   node?: TopologyNode;
-  onSelect: EnergyTopologyProps["onSelect"];
+  onSelect: EnergyTopologyProps['onSelect'];
 }
 
-const statusLabels: Record<TopologyNode["status"], string> = {
-  online: "在线",
-  warning: "注意",
-  offline: "离线",
-  fault: "故障",
+const statusLabels: Record<TopologyNode['status'], string> = {
+  online: '在线',
+  warning: '注意',
+  offline: '离线',
+  fault: '故障',
 };
 
 const formatNodeValue = (node?: TopologyNode): string =>
-  !node || node.value === undefined
-    ? "运行正常"
-    : `${node.value.toLocaleString("zh-CN")} ${node.unit ?? ""}`.trim();
+  !node || node.value === undefined ? '运行正常' : `${node.value.toLocaleString('zh-CN')} ${node.unit ?? ''}`.trim();
 
-function CampusDevice({
-  className,
-  icon: Icon,
-  label,
-  value,
-  node,
-  onSelect,
-}: CampusDeviceProps) {
+function CampusDevice({ className, icon: Icon, label, value, node, onSelect }: CampusDeviceProps) {
   const content = (
     <>
       <span className="campus-device__icon">
@@ -61,11 +48,7 @@ function CampusDevice({
         <small>{value ?? formatNodeValue(node)}</small>
       </span>
       {node && (
-        <em
-          className={`campus-device__status campus-device__status--${node.status}`}
-        >
-          {statusLabels[node.status]}
-        </em>
+        <em className={`campus-device__status campus-device__status--${node.status}`}>{statusLabels[node.status]}</em>
       )}
     </>
   );
@@ -86,85 +69,37 @@ function CampusDevice({
 function SolarField({ index }: { index: number }) {
   const x = 45 + index * 303;
   return (
-    <g
-      className="campus-solar-field campus-solar-rack"
-      transform={`translate(${x} 64)`}
-    >
-      <path
-        className="campus-solar-shadow"
-        d="M10 102 244 102 267 119 31 119Z"
-      />
+    <g className="campus-solar-field campus-solar-rack" transform={`translate(${x} 64)`}>
+      <path className="campus-solar-shadow" d="M10 102 244 102 267 119 31 119Z" />
       <path className="campus-solar-stand" d="M34 94v38m190-38v38M21 132h222" />
       <path className="campus-solar-panel" d="M0 88 42 0h220l-33 88Z" />
       {[1, 2, 3].map((row) => (
-        <path
-          key={`row-${row}`}
-          d={`M${row * 10.5} ${88 - row * 22}H${238 + row * 8}`}
-        />
+        <path key={`row-${row}`} d={`M${row * 10.5} ${88 - row * 22}H${238 + row * 8}`} />
       ))}
       {[1, 2, 3, 4, 5].map((column) => (
-        <path
-          key={`column-${column}`}
-          d={`M${column * 42 + 4} 88  ${column * 42 + 35} 0`}
-        />
+        <path key={`column-${column}`} d={`M${column * 42 + 4} 88  ${column * 42 + 35} 0`} />
       ))}
       <path className="campus-solar-highlight" d="M8 82 46 7h207" />
     </g>
   );
 }
 
-function EquipmentCabinet({
-  x,
-  y,
-  scale = 1,
-  wide = false,
-}: {
-  x: number;
-  y: number;
-  scale?: number;
-  wide?: boolean;
-}) {
+function EquipmentCabinet({ x, y, scale = 1, wide = false }: { x: number; y: number; scale?: number; wide?: boolean }) {
   const width = wide ? 94 : 66;
   return (
-    <g
-      className="campus-equipment-cabinet"
-      transform={`translate(${x} ${y}) scale(${scale})`}
-    >
-      <path
-        className="campus-cabinet-shadow"
-        d={`M-8 ${91} ${width + 19} 91 ${width + 29} 98 2 98Z`}
-      />
-      <path
-        className="campus-cabinet-top"
-        d={`M0 12 15 0h${width}L${width} 12Z`}
-      />
-      <path
-        className="campus-cabinet-side"
-        d={`M${width} 12  ${width + 15} 0v76L${width} 88Z`}
-      />
+    <g className="campus-equipment-cabinet" transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path className="campus-cabinet-shadow" d={`M-8 ${91} ${width + 19} 91 ${width + 29} 98 2 98Z`} />
+      <path className="campus-cabinet-top" d={`M0 12 15 0h${width}L${width} 12Z`} />
+      <path className="campus-cabinet-side" d={`M${width} 12  ${width + 15} 0v76L${width} 88Z`} />
       <path className="campus-cabinet-front" d={`M0 12h${width}v76H0Z`} />
-      <rect
-        className="campus-cabinet-screen"
-        x="10"
-        y="23"
-        width="12"
-        height="7"
-        rx="1"
-      />
+      <rect className="campus-cabinet-screen" x="10" y="23" width="12" height="7" rx="1" />
       <path
         className="campus-cabinet-vents"
         d={`M9 43h${width - 18}M9 50h${width - 18}M9 57h${width - 18}M9 70h${width - 18}`}
       />
       {wide && (
         <>
-          <rect
-            className="campus-cabinet-door"
-            x="45"
-            y="18"
-            width="37"
-            height="59"
-            rx="2"
-          />
+          <rect className="campus-cabinet-door" x="45" y="18" width="37" height="59" rx="2" />
           <circle className="campus-cabinet-meter" cx="63" cy="37" r="8" />
         </>
       )}
@@ -175,18 +110,12 @@ function EquipmentCabinet({
 function GridTower() {
   return (
     <g className="campus-grid-tower-art" transform="translate(873 235)">
-      <path
-        className="campus-tower-shadow"
-        d="M-32 158 48 158 65 169-18 169Z"
-      />
+      <path className="campus-tower-shadow" d="M-32 158 48 158 65 169-18 169Z" />
       <path
         className="campus-tower-frame"
         d="M7 0-30 158M7 0l40 158M-22 126h59M-15 96h45M-9 65h33M-2 34h18M-30 158 30 96-15 96 37 158M-15 126 24 65-9 65 37 126M-34 49H48M-25 58-6 34M39 58 18 34"
       />
-      <path
-        className="campus-tower-wire"
-        d="M-34 49C-85 40-120 43-160 55M48 49c55-10 91-7 125 4"
-      />
+      <path className="campus-tower-wire" d="M-34 49C-85 40-120 43-160 55M48 49c55-10 91-7 125 4" />
     </g>
   );
 }
@@ -195,10 +124,7 @@ function Trees() {
   return (
     <g className="campus-trees">
       {[35, 78, 124, 178, 820, 862, 914, 952].map((x, index) => (
-        <g
-          key={x}
-          transform={`translate(${x} ${index < 4 ? 66 + (index % 2) * 7 : 61 + (index % 2) * 8})`}
-        >
+        <g key={x} transform={`translate(${x} ${index < 4 ? 66 + (index % 2) * 7 : 61 + (index % 2) * 8})`}>
           <path d="M0 15v21" />
           <circle cx="0" cy="9" r={index % 3 === 0 ? 10 : 8} />
         </g>
@@ -207,19 +133,14 @@ function Trees() {
   );
 }
 
-export function EnergyTopology({
-  nodes,
-  environment,
-  assets,
-  onSelect,
-}: EnergyTopologyProps) {
-  const pvNodes = nodes.filter((node) => node.kind === "pv");
-  const inverterNodes = nodes.filter((node) => node.kind === "inverter");
-  const storageNode = nodes.find((node) => node.kind === "storage");
-  const pcsNode = nodes.find((node) => node.kind === "pcs");
-  const loadNode = nodes.find((node) => node.kind === "load");
-  const gridNode = nodes.find((node) => node.kind === "grid");
-  const edgeNode = nodes.find((node) => node.kind === "edge");
+export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyTopologyProps) {
+  const pvNodes = nodes.filter((node) => node.kind === 'pv');
+  const inverterNodes = nodes.filter((node) => node.kind === 'inverter');
+  const storageNode = nodes.find((node) => node.kind === 'storage');
+  const pcsNode = nodes.find((node) => node.kind === 'pcs');
+  const loadNode = nodes.find((node) => node.kind === 'load');
+  const gridNode = nodes.find((node) => node.kind === 'grid');
+  const edgeNode = nodes.find((node) => node.kind === 'edge');
   const gridDirectionClass = `grid-${assets.gridFlowDirection}`;
   const storageDirectionClass = `storage-${assets.storageMode}`;
 
@@ -227,21 +148,15 @@ export function EnergyTopology({
     <div className="energy-topology">
       <div className="energy-topology__environment" aria-label="园区环境数据">
         <span>
-          {environment.weather} · 辐照{" "}
-          {environment.irradianceWm2.toLocaleString("zh-CN")} W/m²
+          {environment.weather} · 辐照 {environment.irradianceWm2.toLocaleString('zh-CN')} W/m²
         </span>
         <span>
-          {environment.temperatureRangeC[0]}–{environment.temperatureRangeC[1]}℃
-          · 湿度 {environment.humidityPercent}%
+          {environment.temperatureRangeC[0]}–{environment.temperatureRangeC[1]}℃ · 湿度 {environment.humidityPercent}%
         </span>
         <span>风速 {environment.windSpeedMs} m/s</span>
       </div>
 
-      <div
-        className="topology-campus"
-        role="group"
-        aria-label="园区源网荷储能源拓扑"
-      >
+      <div className="topology-campus" role="group" aria-label="园区源网荷储能源拓扑">
         <div className="topology-campus__summary" aria-label="园区能源总览">
           <span>
             <SolarPanel aria-hidden={true} />
@@ -262,11 +177,7 @@ export function EnergyTopology({
           </span>
         </div>
 
-        <svg
-          className="topology-campus__scene"
-          viewBox="0 0 1000 620"
-          aria-hidden="true"
-        >
+        <svg className="topology-campus__scene" viewBox="0 0 1000 620" aria-hidden="true">
           <defs>
             <linearGradient id="campus-ground" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#edf5e4" />
@@ -281,43 +192,19 @@ export function EnergyTopology({
               <stop offset="0" stopColor="#fff" />
               <stop offset="1" stopColor="#dfe4e2" />
             </linearGradient>
-            <filter
-              id="campus-soft-shadow"
-              x="-30%"
-              y="-30%"
-              width="160%"
-              height="180%"
-            >
-              <feDropShadow
-                dx="0"
-                dy="5"
-                stdDeviation="5"
-                floodColor="#729077"
-                floodOpacity=".18"
-              />
+            <filter id="campus-soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#729077" floodOpacity=".18" />
             </filter>
           </defs>
-          <path
-            className="campus-plot-tile campus-plot-tile--a"
-            d="M25 68 321 68 331 431 60 456Z"
-          />
-          <path
-            className="campus-plot-tile campus-plot-tile--b"
-            d="M337 68 654 68 654 430 347 431Z"
-          />
-          <path
-            className="campus-plot-tile campus-plot-tile--c"
-            d="M670 68 958 68 938 455 670 430Z"
-          />
+          <path className="campus-plot-tile campus-plot-tile--a" d="M25 68 321 68 331 431 60 456Z" />
+          <path className="campus-plot-tile campus-plot-tile--b" d="M337 68 654 68 654 430 347 431Z" />
+          <path className="campus-plot-tile campus-plot-tile--c" d="M670 68 958 68 938 455 670 430Z" />
           <g className="campus-road-network">
             <path
               className="campus-road"
               d="M45 268 949 268 946 312 50 312ZM323 68h25l16 384-29 3ZM654 68h20l-4 387-22-2Z"
             />
-            <path
-              className="campus-road-mark"
-              d="M62 290H935M335 82l15 359M664 82l-4 359"
-            />
+            <path className="campus-road-mark" d="M62 290H935M335 82l15 359M664 82l-4 359" />
           </g>
           <Trees />
           {[0, 1, 2].map((index) => (
@@ -344,10 +231,7 @@ export function EnergyTopology({
             className={`campus-flow campus-flow--ac energy-flow energy-flow--${gridDirectionClass}`}
             d="M514 379H870V426"
           />
-          <path
-            className="campus-flow campus-flow--ac energy-flow energy-flow--ac"
-            d="M514 379V435M514 379H718V429"
-          />
+          <path className="campus-flow campus-flow--ac energy-flow energy-flow--ac" d="M514 379V435M514 379H718V429" />
           <path
             className="campus-flow campus-flow--communication energy-flow energy-flow--communication"
             d="M239 449H718M514 379V499"
@@ -363,7 +247,7 @@ export function EnergyTopology({
               className={`campus-device--solar campus-device--solar-${suffix.toLowerCase()}`}
               icon={SolarPanel}
               label={node?.name ?? `光伏阵列 ${suffix}`}
-              value={node ? formatNodeValue(node) : "协同运行"}
+              value={node ? formatNodeValue(node) : '协同运行'}
               node={node}
               onSelect={onSelect}
             />
@@ -378,7 +262,7 @@ export function EnergyTopology({
               className={`campus-device--inverter campus-device--inverter-${suffix.toLowerCase()}`}
               icon={Zap}
               label={node?.name ?? `逆变器 ${suffix}`}
-              value={node ? formatNodeValue(node) : "运行正常"}
+              value={node ? formatNodeValue(node) : '运行正常'}
               node={node}
               onSelect={onSelect}
             />
@@ -399,9 +283,7 @@ export function EnergyTopology({
               <strong>边缘 AI 节点</strong>
               <small>{assets.edgeLatencyMs} ms · 查看节点</small>
             </span>
-            <em
-              className={`campus-device__status campus-device__status--${edgeNode.status}`}
-            >
+            <em className={`campus-device__status campus-device__status--${edgeNode.status}`}>
               {statusLabels[edgeNode.status]}
             </em>
           </Link>
@@ -434,7 +316,7 @@ export function EnergyTopology({
           className="campus-device--grid-point"
           icon={UtilityPole}
           label="并网点"
-          value={`${assets.gridPowerKw.toLocaleString("zh-CN")} kW`}
+          value={`${assets.gridPowerKw.toLocaleString('zh-CN')} kW`}
           node={gridNode}
           onSelect={onSelect}
         />
@@ -449,9 +331,7 @@ export function EnergyTopology({
         <aside className="energy-topology__grid-live" aria-label="实时并网数据">
           <header>
             <span>实时并网</span>
-            <b>
-              {assets.gridFlowDirection === "import" ? "电网受电" : "余电上网"}
-            </b>
+            <b>{assets.gridFlowDirection === 'import' ? '电网受电' : '余电上网'}</b>
           </header>
           <dl>
             <div>
@@ -471,11 +351,11 @@ export function EnergyTopology({
         <div className="topology-campus__flow-status" aria-label="当前能源流向">
           <span>
             <i className="energy-flow-key energy-flow-key--grid" />
-            {assets.gridFlowDirection === "import" ? "电网购电" : "余电上网"}
+            {assets.gridFlowDirection === 'import' ? '电网购电' : '余电上网'}
           </span>
           <span>
             <i className="energy-flow-key energy-flow-key--storage" />
-            {assets.storageMode === "charging" ? "储能充电" : "储能放电"}
+            {assets.storageMode === 'charging' ? '储能充电' : '储能放电'}
           </span>
         </div>
       </div>

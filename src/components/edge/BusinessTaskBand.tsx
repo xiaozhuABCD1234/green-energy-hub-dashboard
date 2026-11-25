@@ -1,23 +1,14 @@
-import {
-  BrainCircuit,
-  ChartSpline,
-  Cuboid,
-  SlidersHorizontal,
-  Sun,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import type { BusinessTask } from "../../types";
-import { StatusTag } from "../common";
+import { BrainCircuit, ChartSpline, Cuboid, SlidersHorizontal, Sun } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import type { BusinessTask } from '../../types';
+import { StatusTag } from '../common';
 
 interface BusinessTaskBandProps {
   tasks: BusinessTask[];
   onSelectTask: (task: BusinessTask) => void;
 }
 
-export function BusinessTaskBand({
-  tasks,
-  onSelectTask,
-}: BusinessTaskBandProps) {
+export function BusinessTaskBand({ tasks, onSelectTask }: BusinessTaskBandProps) {
   const icons: LucideIcon[] = [Sun, ChartSpline, Cuboid, SlidersHorizontal];
 
   return (

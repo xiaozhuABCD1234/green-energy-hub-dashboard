@@ -1,4 +1,4 @@
-import type { CSSProperties, PropsWithChildren, ReactNode } from "react";
+import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 interface EdgePanelProps extends PropsWithChildren {
   title: string;
@@ -7,13 +7,7 @@ interface EdgePanelProps extends PropsWithChildren {
   style?: CSSProperties;
 }
 
-export function EdgePanel({
-  title,
-  className = "",
-  action,
-  style,
-  children,
-}: EdgePanelProps) {
+export function EdgePanel({ title, className = '', action, style, children }: EdgePanelProps) {
   return (
     <section className={`edge-panel ${className}`.trim()} style={style}>
       <header className="edge-panel__header">

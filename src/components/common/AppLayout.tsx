@@ -1,13 +1,13 @@
-import { useRef, useState } from "react";
-import { Menu } from "lucide-react";
-import { Outlet, useLocation } from "react-router-dom";
-import { AppSidebar } from "./AppSidebar";
-import { OverviewTopHeader } from "./OverviewTopHeader";
-import { useOverlayFocusTrap } from "./useOverlayFocusTrap";
+import { useRef, useState } from 'react';
+import { Menu } from 'lucide-react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { AppSidebar } from './AppSidebar';
+import { OverviewTopHeader } from './OverviewTopHeader';
+import { useOverlayFocusTrap } from './useOverlayFocusTrap';
 
 export function AppLayout() {
   const { pathname } = useLocation();
-  const isOverview = pathname === "/overview";
+  const isOverview = pathname === '/overview';
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileSidebarRef = useRef<HTMLElement>(null);
@@ -17,7 +17,7 @@ export function AppLayout() {
 
   return (
     <div
-      className={`app-layout${collapsed ? " is-sidebar-collapsed" : ""}${isOverview ? " app-layout--overview-wide" : ""}`}
+      className={`app-layout${collapsed ? ' is-sidebar-collapsed' : ''}${isOverview ? ' app-layout--overview-wide' : ''}`}
     >
       {isOverview ? (
         <OverviewTopHeader />
@@ -31,12 +31,7 @@ export function AppLayout() {
         />
       )}
       {!isOverview && mobileOpen && (
-        <button
-          className="app-sidebar__backdrop"
-          type="button"
-          aria-label="菜单遮罩"
-          onClick={closeMobileMenu}
-        />
+        <button className="app-sidebar__backdrop" type="button" aria-label="菜单遮罩" onClick={closeMobileMenu} />
       )}
       <div className="app-workspace">
         {!isOverview && (

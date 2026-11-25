@@ -1,12 +1,11 @@
-@use "./tokens";
+@use './tokens';
 
 .edge-node-page {
   width: 100%;
   min-height: 100vh;
   color: var(--color-text);
   background: var(--color-bg);
-  font-family:
-    Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 
 .edge-loading {
@@ -730,7 +729,7 @@
   height: 4px;
   border-radius: 999px;
   background: #e5ece8;
-  content: "";
+  content: '';
 }
 .edge-health-bars > span > i {
   height: 4px;
@@ -1138,8 +1137,8 @@
 @media (min-width: 1200px) and (max-width: 1439px) {
   .edge-sidebar {
     grid-template-areas:
-      "system health"
-      "system alarm";
+      'system health'
+      'system alarm';
     grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
     align-items: start;
   }

@@ -1,4 +1,4 @@
-@use "./tokens";
+@use './tokens';
 
 .overview-chart {
   width: 100%;
@@ -103,7 +103,7 @@
   background: transparent;
 }
 
-.period-tabs button[aria-pressed="true"] {
+.period-tabs button[aria-pressed='true'] {
   color: #34daf5;
   border-color: rgba(52, 218, 245, 0.36);
   background: rgba(30, 158, 186, 0.12);
@@ -628,7 +628,7 @@ button.topology-node:focus-visible {
 .overview-metric--forecastAccuracy strong {
   margin-right: 4px;
   color: var(--color-text);
-  font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: clamp(22px, 1.6vw, 28px);
   font-weight: 700;
   line-height: 1.15;
@@ -706,7 +706,7 @@ button.topology-node:focus-visible {
   background: transparent;
 }
 
-.period-tabs button[aria-pressed="true"] {
+.period-tabs button[aria-pressed='true'] {
   color: var(--color-primary);
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
@@ -760,7 +760,7 @@ button.topology-node:focus-visible {
   width: 3px;
   border-radius: 2px;
   background: var(--color-info);
-  content: "";
+  content: '';
 }
 
 .overview-alarm-row--critical::before {
@@ -1097,7 +1097,7 @@ button.topology-node:focus-visible {
 }
 .dispatch-overview__values strong {
   color: var(--color-text);
-  font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: clamp(22px, 1.6vw, 28px);
 }
 .dispatch-overview__values small {
@@ -1173,12 +1173,7 @@ button.topology-node:focus-visible {
   stroke-width: 4;
 }
 .campus-solar-field
-  > path:not(
-    .campus-solar-shadow,
-    .campus-solar-stand,
-    .campus-solar-panel,
-    .campus-solar-highlight
-  ) {
+  > path:not(.campus-solar-shadow, .campus-solar-stand, .campus-solar-panel, .campus-solar-highlight) {
   fill: none;
   stroke: rgba(255, 255, 255, 0.82);
   stroke-width: 1.4;

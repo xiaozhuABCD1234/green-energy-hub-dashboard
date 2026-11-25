@@ -1,5 +1,5 @@
-import { useRef, type ReactNode } from "react";
-import { useOverlayFocusTrap } from "./useOverlayFocusTrap";
+import { useRef, type ReactNode } from 'react';
+import { useOverlayFocusTrap } from './useOverlayFocusTrap';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -13,7 +13,7 @@ export function ConfirmDialog({
   open,
   title,
   children,
-  confirmLabel = "确认",
+  confirmLabel = '确认',
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -33,18 +33,10 @@ export function ConfirmDialog({
         <h2>{title}</h2>
         <div className="confirm-dialog__body">{children}</div>
         <footer>
-          <button
-            className="confirm-dialog__cancel"
-            type="button"
-            onClick={onCancel}
-          >
+          <button className="confirm-dialog__cancel" type="button" onClick={onCancel}>
             取消
           </button>
-          <button
-            className="confirm-dialog__confirm"
-            type="button"
-            onClick={onConfirm}
-          >
+          <button className="confirm-dialog__confirm" type="button" onClick={onConfirm}>
             {confirmLabel}
           </button>
         </footer>

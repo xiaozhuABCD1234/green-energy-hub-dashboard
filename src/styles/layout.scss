@@ -353,7 +353,7 @@
   bottom: 0;
   left: 4px;
   height: 2px;
-  content: "";
+  content: '';
   background: transparent;
 }
 .overview-top-header__navigation a:hover,
@@ -395,7 +395,7 @@
 @media (max-width: 1199px) {
   .overview-top-header {
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "brand tools" "nav nav";
+    grid-template-areas: 'brand tools' 'nav nav';
     gap: 0 12px;
     padding-top: 8px;
   }

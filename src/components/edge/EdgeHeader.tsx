@@ -1,16 +1,16 @@
-import { useRef, useState } from "react";
-import { ArrowLeft, Bell, Settings, UserRound } from "lucide-react";
-import { Link } from "react-router-dom";
-import { LiveClock, PageHeader } from "../common";
-import { useOverlayFocusTrap } from "../common/useOverlayFocusTrap";
+import { useRef, useState } from 'react';
+import { ArrowLeft, Bell, Settings, UserRound } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { LiveClock, PageHeader } from '../common';
+import { useOverlayFocusTrap } from '../common/useOverlayFocusTrap';
 
 interface EdgeHeaderProps {
   nodeId: string;
   nodeName: string;
   platform: string;
   alarmCount: number;
-  timeRange: "1h" | "6h" | "24h";
-  onTimeRangeChange: (range: "1h" | "6h" | "24h") => void;
+  timeRange: '1h' | '6h' | '24h';
+  onTimeRangeChange: (range: '1h' | '6h' | '24h') => void;
   refreshSeconds: number;
   onRefreshSecondsChange: (seconds: number) => void;
   onSettings: () => void;
@@ -58,9 +58,7 @@ export function EdgeHeader({
             <select
               aria-label="趋势时间范围"
               value={timeRange}
-              onChange={(event) =>
-                onTimeRangeChange(event.target.value as "1h" | "6h" | "24h")
-              }
+              onChange={(event) => onTimeRangeChange(event.target.value as '1h' | '6h' | '24h')}
             >
               <option value="1h">最近 1 小时</option>
               <option value="6h">最近 6 小时</option>
@@ -72,9 +70,7 @@ export function EdgeHeader({
             <select
               aria-label="自动刷新周期"
               value={refreshSeconds}
-              onChange={(event) =>
-                onRefreshSecondsChange(Number(event.target.value))
-              }
+              onChange={(event) => onRefreshSecondsChange(Number(event.target.value))}
             >
               <option value={5}>5 秒</option>
               <option value={10}>10 秒</option>
@@ -82,11 +78,7 @@ export function EdgeHeader({
               <option value={60}>60 秒</option>
             </select>
           </label>
-          <Link
-            className="edge-page-header__alarm"
-            to="/alarms"
-            aria-label={`查看节点告警，共 ${alarmCount} 条`}
-          >
+          <Link className="edge-page-header__alarm" to="/alarms" aria-label={`查看节点告警，共 ${alarmCount} 条`}>
             <Bell size={16} />
             <span>告警</span>
             <strong>{alarmCount}</strong>
@@ -114,17 +106,8 @@ export function EdgeHeader({
                   aria-label="账户遮罩"
                   onClick={() => setUserOpen(false)}
                 />
-                <div
-                  ref={userMenuRef}
-                  id="edge-user-menu"
-                  role="menu"
-                  className="edge-page-header__user-menu"
-                >
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => setUserOpen(false)}
-                  >
+                <div ref={userMenuRef} id="edge-user-menu" role="menu" className="edge-page-header__user-menu">
+                  <button type="button" role="menuitem" onClick={() => setUserOpen(false)}>
                     演示账户 · 只读数据
                   </button>
                 </div>

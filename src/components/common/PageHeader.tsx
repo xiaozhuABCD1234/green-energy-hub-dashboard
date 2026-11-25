@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 interface PageHeaderProps {
   title: string;
@@ -9,14 +9,7 @@ interface PageHeaderProps {
   className?: string;
 }
 
-export function PageHeader({
-  title,
-  subtitle,
-  leading,
-  status,
-  actions,
-  className = "",
-}: PageHeaderProps) {
+export function PageHeader({ title, subtitle, leading, status, actions, className = '' }: PageHeaderProps) {
   return (
     <header className={`page-header ${className}`.trim()}>
       <div className="page-header__heading">

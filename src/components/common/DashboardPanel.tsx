@@ -1,4 +1,4 @@
-import type { PropsWithChildren, ReactNode } from "react";
+import type { PropsWithChildren, ReactNode } from 'react';
 
 interface DashboardPanelProps extends PropsWithChildren {
   title?: ReactNode;
@@ -6,12 +6,7 @@ interface DashboardPanelProps extends PropsWithChildren {
   action?: ReactNode;
 }
 
-export function DashboardPanel({
-  title,
-  action,
-  className = "",
-  children,
-}: DashboardPanelProps) {
+export function DashboardPanel({ title, action, className = '', children }: DashboardPanelProps) {
   return (
     <section className={`dashboard-panel ${className}`.trim()}>
       {(title || action) && (

@@ -1,11 +1,11 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { createBoundedInterval } from "./liveUpdate";
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createBoundedInterval } from './liveUpdate';
 
 afterEach(() => vi.useRealTimers());
 
-describe("createBoundedInterval", () => {
+describe('createBoundedInterval', () => {
   it.each([Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
-    "uses a safe fallback instead of a 0ms loop for %s",
+    'uses a safe fallback instead of a 0ms loop for %s',
     (invalidDelay) => {
       vi.useFakeTimers();
       const callback = vi.fn();

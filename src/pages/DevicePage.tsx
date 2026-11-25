@@ -1,28 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
-import { Eye } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
-import {
-  DashboardPanel,
-  Drawer,
-  SectionTitle,
-  StatusTag,
-} from "../components/common";
-import { getDeviceDetail } from "../services";
-import { useDashboardStore } from "../store";
-import type { DeviceDetail } from "../types";
+import { useEffect, useMemo, useState } from 'react';
+import { Eye } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { DashboardPanel, Drawer, SectionTitle, StatusTag } from '../components/common';
+import { getDeviceDetail } from '../services';
+import { useDashboardStore } from '../store';
+import type { DeviceDetail } from '../types';
 
-const statusFilters = ["all", "online", "warning", "offline", "fault"] as const;
+const statusFilters = ['all', 'online', 'warning', 'offline', 'fault'] as const;
 type StatusFilter = (typeof statusFilters)[number];
 
 const normalizeStatusFilter = (value: string | null): StatusFilter =>
-  statusFilters.includes(value as StatusFilter)
-    ? (value as StatusFilter)
-    : "all";
+  statusFilters.includes(value as StatusFilter) ? (value as StatusFilter) : 'all';
 
 export function DevicePage() {
   const { siteId, topology, loading, load } = useDashboardStore();
   const [searchParams, setSearchParams] = useSearchParams();
-  const statusFilter = normalizeStatusFilter(searchParams.get("status"));
+  const statusFilter = normalizeStatusFilter(searchParams.get('status'));
   const [detail, setDetail] = useState<DeviceDetail>();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -31,18 +24,14 @@ export function DevicePage() {
   }, [load, siteId]);
 
   const filteredDevices = useMemo(
-    () =>
-      topology.filter(
-        (device) =>
-          statusFilter === "all" || String(device.status) === statusFilter,
-      ),
+    () => topology.filter((device) => statusFilter === 'all' || String(device.status) === statusFilter),
     [statusFilter, topology],
   );
 
   const changeStatusFilter = (nextStatus: StatusFilter) => {
     const nextParams = new URLSearchParams(searchParams);
-    if (nextStatus === "all") nextParams.delete("status");
-    else nextParams.set("status", nextStatus);
+    if (nextStatus === 'all') nextParams.delete('status');
+    else nextParams.set('status', nextStatus);
     setSearchParams(nextParams);
   };
 
@@ -53,11 +42,7 @@ export function DevicePage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle
-        as="h1"
-        title="设备管理"
-        subtitle="设备台账、状态筛选与遥测详情"
-      />
+      <SectionTitle as="h1" title="设备管理" subtitle="设备台账、状态筛选与遥测详情" />
       <DashboardPanel
         className="auxiliary-panel auxiliary-card"
         title={<h2>设备台账</h2>}
@@ -67,9 +52,7 @@ export function DevicePage() {
             <select
               aria-label="设备状态筛选"
               value={statusFilter}
-              onChange={(event) =>
-                changeStatusFilter(event.target.value as StatusFilter)
-              }
+              onChange={(event) => changeStatusFilter(event.target.value as StatusFilter)}
             >
               <option value="all">全部状态</option>
               <option value="online">在线</option>
@@ -103,7 +86,7 @@ export function DevicePage() {
                     <StatusTag status={device.status} />
                   </td>
                   <td>
-                    {device.value ?? "—"} {device.unit ?? ""}
+                    {device.value ?? '—'} {device.unit ?? ''}
                   </td>
                   <td>
                     <button
@@ -130,11 +113,7 @@ export function DevicePage() {
         </div>
       </DashboardPanel>
 
-      <Drawer
-        open={drawerOpen}
-        title="设备详情"
-        onClose={() => setDrawerOpen(false)}
-      >
+      <Drawer open={drawerOpen} title="设备详情" onClose={() => setDrawerOpen(false)}>
         {detail && (
           <div className="detail-stack">
             <div className="detail-identity">
@@ -173,9 +152,7 @@ export function DevicePage() {
                 <dd>{detail.firmwareVersion}</dd>
               </div>
             </dl>
-            <p className="data-provenance">
-              以上为本地模拟遥测，不代表真实设备状态。
-            </p>
+            <p className="data-provenance">以上为本地模拟遥测，不代表真实设备状态。</p>
           </div>
         )}
       </Drawer>

@@ -1,21 +1,18 @@
-import { Activity, Network, Thermometer, Zap } from "lucide-react";
-import type { EdgeNodeDetail } from "../../types";
-import { EdgePanel } from "./EdgePanel";
+import { Activity, Network, Thermometer, Zap } from 'lucide-react';
+import type { EdgeNodeDetail } from '../../types';
+import { EdgePanel } from './EdgePanel';
 
 interface GaugeDatum {
   label: string;
   value: number;
   helper: string;
   data: number[];
-  tone: "cyan" | "purple" | "green" | "blue";
+  tone: 'cyan' | 'purple' | 'green' | 'blue';
 }
 
 function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
   return (
-    <article
-      className={`edge-gauge edge-gauge--${tone}`}
-      aria-label={`${label} ${value}% ${helper}`}
-    >
+    <article className={`edge-gauge edge-gauge--${tone}`} aria-label={`${label} ${value}% ${helper}`}>
       <div className="edge-gauge__ring">
         <svg viewBox="0 0 42 42" aria-hidden="true">
           <circle className="edge-gauge__track" cx="21" cy="21" r="15.92" />
@@ -42,7 +39,7 @@ interface RuntimeCardProps {
   value: string;
   note: string;
   data: number[];
-  icon: "temperature" | "power" | "network";
+  icon: 'temperature' | 'power' | 'network';
 }
 
 function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
@@ -52,19 +49,18 @@ function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
   const range = Math.max(1, maximum - minimum);
   const points = recent
     .map((value, index) => {
-      const x =
-        recent.length <= 1 ? 2 : 2 + index * (156 / (recent.length - 1));
+      const x = recent.length <= 1 ? 2 : 2 + index * (156 / (recent.length - 1));
       const y = 38 - ((value - minimum) / range) * 34;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     })
-    .join(" ");
+    .join(' ');
 
   return (
     <svg
       className="edge-runtime-sparkline"
       viewBox="0 0 160 42"
       role="img"
-      aria-label={`${label}细线趋势，${recent.length} 个数据点，最新 ${recent.at(-1) ?? "无数据"}`}
+      aria-label={`${label}细线趋势，${recent.length} 个数据点，最新 ${recent.at(-1) ?? '无数据'}`}
       preserveAspectRatio="none"
     >
       <line x1="2" y1="39" x2="158" y2="39" />
@@ -74,8 +70,7 @@ function EdgeSparkline({ label, data }: { label: string; data: number[] }) {
 }
 
 function RuntimeCard({ label, value, note, data, icon }: RuntimeCardProps) {
-  const Icon =
-    icon === "temperature" ? Thermometer : icon === "power" ? Zap : Network;
+  const Icon = icon === 'temperature' ? Thermometer : icon === 'power' ? Zap : Network;
   return (
     <article className="edge-runtime-card">
       <div className="edge-runtime-card__value">
@@ -95,32 +90,32 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
   const { resources, runtime, trends } = node;
   const gauges: GaugeDatum[] = [
     {
-      label: "CPU利用率",
+      label: 'CPU利用率',
       value: resources.cpuPercent,
       helper: `${resources.cpuEquivalentCores} / ${resources.cpuTotalCores} 核`,
       data: trends.cpuPercent,
-      tone: "blue",
+      tone: 'blue',
     },
     {
-      label: "NPU利用率",
+      label: 'NPU利用率',
       value: resources.npuPercent,
       helper: resources.npuModel,
       data: trends.npuPercent,
-      tone: "purple",
+      tone: 'purple',
     },
     {
-      label: "内存占用",
+      label: '内存占用',
       value: resources.memoryPercent,
       helper: `${resources.memoryUsedGb} / ${resources.memoryTotalGb} GB`,
       data: trends.memoryPercent,
-      tone: "green",
+      tone: 'green',
     },
     {
-      label: "存储占用",
+      label: '存储占用',
       value: resources.storagePercent,
       helper: `${resources.storageUsedGb} / ${resources.storageTotalGb} GB`,
       data: trends.storagePercent,
-      tone: "cyan",
+      tone: 'cyan',
     },
   ];
 

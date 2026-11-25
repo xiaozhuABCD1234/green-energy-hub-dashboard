@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { ConfirmDialog, Drawer, StatusTag } from "../common";
-import { TrendLineChart } from "../charts";
-import { simulateDispatch } from "../../services";
-import type { DeviceDetail, DispatchRequest } from "../../types";
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ConfirmDialog, Drawer, StatusTag } from '../common';
+import { TrendLineChart } from '../charts';
+import { simulateDispatch } from '../../services';
+import type { DeviceDetail, DispatchRequest } from '../../types';
 
 interface DeviceDetailDrawerProps {
   open: boolean;
@@ -25,10 +25,10 @@ export function DeviceDetailDrawer({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [dispatching, setDispatching] = useState(false);
   const [result, setResult] = useState<string>();
-  const [strategy, setStrategy] = useState("削峰填谷");
+  const [strategy, setStrategy] = useState('削峰填谷');
   const [validMinutes, setValidMinutes] = useState(30);
 
-  const title = `${displayName ?? detail?.name ?? "设备"}详情`;
+  const title = `${displayName ?? detail?.name ?? '设备'}详情`;
   const request = useMemo<DispatchRequest | undefined>(
     () =>
       deviceId
@@ -48,12 +48,10 @@ export function DeviceDetailDrawer({
     try {
       const record = await simulateDispatch(request);
       onRecord(record);
-      setResult(
-        `模拟记录已生成：${record.strategy} · ${record.validMinutes} 分钟`,
-      );
+      setResult(`模拟记录已生成：${record.strategy} · ${record.validMinutes} 分钟`);
       setConfirmOpen(false);
     } catch (error: unknown) {
-      setResult(error instanceof Error ? error.message : "模拟下发失败");
+      setResult(error instanceof Error ? error.message : '模拟下发失败');
     } finally {
       setDispatching(false);
     }
@@ -107,15 +105,13 @@ export function DeviceDetailDrawer({
                       <small>%</small>
                     </article>
                   )}
-                  {detail.kind === "inverter" &&
-                    detail.value !== undefined &&
-                    detail.unit === "%" && (
-                      <article>
-                        <span>转换效率</span>
-                        <strong>{detail.value}</strong>
-                        <small>{detail.unit}</small>
-                      </article>
-                    )}
+                  {detail.kind === 'inverter' && detail.value !== undefined && detail.unit === '%' && (
+                    <article>
+                      <span>转换效率</span>
+                      <strong>{detail.value}</strong>
+                      <small>{detail.unit}</small>
+                    </article>
+                  )}
                 </div>
               </section>
 
@@ -133,14 +129,9 @@ export function DeviceDetailDrawer({
                 <h3>设备告警</h3>
                 {detail.alarms.length > 0 ? (
                   detail.alarms.map((alarm) => (
-                    <article
-                      className={`device-alarm device-alarm--${alarm.level}`}
-                      key={alarm.id}
-                    >
+                    <article className={`device-alarm device-alarm--${alarm.level}`} key={alarm.id}>
                       <strong>{alarm.message}</strong>
-                      <time dateTime={alarm.occurredAt}>
-                        {new Date(alarm.occurredAt).toLocaleString("zh-CN")}
-                      </time>
+                      <time dateTime={alarm.occurredAt}>{new Date(alarm.occurredAt).toLocaleString('zh-CN')}</time>
                     </article>
                   ))
                 ) : (
@@ -154,24 +145,18 @@ export function DeviceDetailDrawer({
                   <div>
                     <dt>协议 / 地址</dt>
                     <dd>
-                      {detail.communications.protocol} ·{" "}
-                      {detail.communications.address}
+                      {detail.communications.protocol} · {detail.communications.address}
                     </dd>
                   </div>
                   <div>
                     <dt>链路质量</dt>
                     <dd>
-                      {detail.communications.signalStrength}% ·{" "}
-                      {detail.communications.connected ? "已连接" : "未连接"}
+                      {detail.communications.signalStrength}% · {detail.communications.connected ? '已连接' : '未连接'}
                     </dd>
                   </div>
                   <div>
                     <dt>最后心跳</dt>
-                    <dd>
-                      {new Date(
-                        detail.communications.lastHeartbeat,
-                      ).toLocaleString("zh-CN")}
-                    </dd>
+                    <dd>{new Date(detail.communications.lastHeartbeat).toLocaleString('zh-CN')}</dd>
                   </div>
                   <div>
                     <dt>型号 / 固件</dt>
@@ -183,10 +168,7 @@ export function DeviceDetailDrawer({
               </section>
 
               {detail.edgeNodeId && (
-                <Link
-                  className="device-node-link"
-                  to={`/edge-nodes/${detail.edgeNodeId}`}
-                >
+                <Link className="device-node-link" to={`/edge-nodes/${detail.edgeNodeId}`}>
                   进入节点监控
                 </Link>
               )}
@@ -203,10 +185,7 @@ export function DeviceDetailDrawer({
               <div className="demo-controls__fields">
                 <label>
                   调度策略
-                  <select
-                    value={strategy}
-                    onChange={(event) => setStrategy(event.target.value)}
-                  >
+                  <select value={strategy} onChange={(event) => setStrategy(event.target.value)}>
                     <option>削峰填谷</option>
                     <option>光伏消纳优先</option>
                     <option>需量控制</option>
@@ -214,23 +193,14 @@ export function DeviceDetailDrawer({
                 </label>
                 <label>
                   有效时长
-                  <select
-                    value={validMinutes}
-                    onChange={(event) =>
-                      setValidMinutes(Number(event.target.value))
-                    }
-                  >
+                  <select value={validMinutes} onChange={(event) => setValidMinutes(Number(event.target.value))}>
                     <option value={15}>15 分钟</option>
                     <option value={30}>30 分钟</option>
                     <option value={60}>60 分钟</option>
                   </select>
                 </label>
               </div>
-              <button
-                type="button"
-                className="demo-controls__submit"
-                onClick={() => setConfirmOpen(true)}
-              >
+              <button type="button" className="demo-controls__submit" onClick={() => setConfirmOpen(true)}>
                 模拟下发策略
               </button>
               {result && (
@@ -245,7 +215,7 @@ export function DeviceDetailDrawer({
       <ConfirmDialog
         open={confirmOpen}
         title="确认模拟下发"
-        confirmLabel={dispatching ? "生成记录中…" : "确认模拟"}
+        confirmLabel={dispatching ? '生成记录中…' : '确认模拟'}
         onCancel={() => !dispatching && setConfirmOpen(false)}
         onConfirm={() => {
           void confirmDispatch();
@@ -269,8 +239,7 @@ export function DeviceDetailDrawer({
           </div>
         </dl>
         <p>
-          当前系统<strong>未连接真实设备</strong>。确认后将等待约 1
-          秒，仅生成一条模拟下发记录，不会控制现场设备。
+          当前系统<strong>未连接真实设备</strong>。确认后将等待约 1 秒，仅生成一条模拟下发记录，不会控制现场设备。
         </p>
       </ConfirmDialog>
     </>

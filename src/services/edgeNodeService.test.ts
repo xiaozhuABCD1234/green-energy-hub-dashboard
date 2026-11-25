@@ -1,11 +1,8 @@
-import { describe, expect, it } from "vitest";
-import type { ComputeMetric, EdgeNodeDetail, ModelStatus } from "../types";
-import * as edgeNodeService from "./edgeNodeService";
+import { describe, expect, it } from 'vitest';
+import type { ComputeMetric, EdgeNodeDetail, ModelStatus } from '../types';
+import * as edgeNodeService from './edgeNodeService';
 
-type ApplyMetricTick = (
-  node: EdgeNodeDetail,
-  random?: () => number,
-) => EdgeNodeDetail;
+type ApplyMetricTick = (node: EdgeNodeDetail, random?: () => number) => EdgeNodeDetail;
 
 const getMetricTick = (): ApplyMetricTick | undefined =>
   (
@@ -14,53 +11,48 @@ const getMetricTick = (): ApplyMetricTick | undefined =>
     }
   ).applyEdgeMetricTick;
 
-const readNode = async (nodeId = "edge-01"): Promise<EdgeNodeDetail> => {
+const readNode = async (nodeId = 'edge-01'): Promise<EdgeNodeDetail> => {
   const node = await edgeNodeService.getEdgeNode(nodeId);
   if (!node) throw new Error(`${nodeId} fixture missing`);
   return node;
 };
 
-describe("edgeNodeService strict contracts", () => {
-  it("exports the Section 11 compute metric shape", () => {
+describe('edgeNodeService strict contracts', () => {
+  it('exports the Section 11 compute metric shape', () => {
     const metrics: ComputeMetric[] = [
-      { name: "CPU", value: 31.5, used: 2.52, total: 8, unit: "核" },
-      { name: "NPU", value: 68.7 },
-      { name: "Memory", value: 47.1, used: 3.77, total: 8, unit: "GB" },
-      { name: "Storage", value: 39.6, used: 95.2, total: 240, unit: "GB" },
+      { name: 'CPU', value: 31.5, used: 2.52, total: 8, unit: '核' },
+      { name: 'NPU', value: 68.7 },
+      { name: 'Memory', value: 47.1, used: 3.77, total: 8, unit: 'GB' },
+      { name: 'Storage', value: 39.6, used: 95.2, total: 240, unit: 'GB' },
     ];
-    const modelStatuses: ModelStatus[] = [
-      "running",
-      "waiting",
-      "stopped",
-      "updating",
-    ];
+    const modelStatuses: ModelStatus[] = ['running', 'waiting', 'stopped', 'updating'];
 
     expect(metrics.map(({ name, value }) => [name, value])).toEqual([
-      ["CPU", 31.5],
-      ["NPU", 68.7],
-      ["Memory", 47.1],
-      ["Storage", 39.6],
+      ['CPU', 31.5],
+      ['NPU', 68.7],
+      ['Memory', 47.1],
+      ['Storage', 39.6],
     ]);
-    expect(modelStatuses).toContain("waiting");
+    expect(modelStatuses).toContain('waiting');
   });
 
-  it("uses Atlas-compatible kernels for Pro nodes and an ARM gateway kernel for Lite", async () => {
+  it('uses Atlas-compatible kernels for Pro nodes and an ARM gateway kernel for Lite', async () => {
     const [enterpriseEdge, proEdge, liteEdge] = await Promise.all([
-      readNode("edge-01"),
-      readNode("edge-pro-01"),
-      readNode("edge-lite-01"),
+      readNode('edge-01'),
+      readNode('edge-pro-01'),
+      readNode('edge-lite-01'),
     ]);
 
-    expect(enterpriseEdge.system.kernelVersion).toBe("5.10.0-atlas aarch64");
-    expect(proEdge.system.kernelVersion).toBe("5.10.0-atlas aarch64");
-    expect(liteEdge.system.kernelVersion).toBe("6.1.58-arm64");
+    expect(enterpriseEdge.system.kernelVersion).toBe('5.10.0-atlas aarch64');
+    expect(proEdge.system.kernelVersion).toBe('5.10.0-atlas aarch64');
+    expect(liteEdge.system.kernelVersion).toBe('6.1.58-arm64');
     [enterpriseEdge, proEdge, liteEdge].forEach((node) => {
-      expect(node.system.kernelVersion.toLowerCase()).not.toContain("tegra");
-      expect(node.system.kernelVersion.toLowerCase()).not.toContain("jetson");
+      expect(node.system.kernelVersion.toLowerCase()).not.toContain('tegra');
+      expect(node.system.kernelVersion.toLowerCase()).not.toContain('jetson');
     });
   });
 
-  it("mirrors the Section 11 inference aliases in every typed task fixture", async () => {
+  it('mirrors the Section 11 inference aliases in every typed task fixture', async () => {
     const node = await readNode();
 
     expect(
@@ -70,16 +62,16 @@ describe("edgeNodeService strict contracts", () => {
         elapsed,
       })),
     ).toEqual([
-      { model: "PV-Inspect-v2.1", progress: 72.4, elapsed: "08:42" },
-      { model: "PV-PowerPred-v1.2", progress: 98, elapsed: "05:18" },
-      { model: "Inv-Status-v1.4", progress: 18.2, elapsed: "02:15" },
-      { model: "Inv-Status-v1.4", progress: 88.1, elapsed: "04:06" },
-      { model: "LoadPred-v1.1", progress: 100, elapsed: "12:06" },
-      { model: "PV-Inspect-v2.1", progress: 43.5, elapsed: "01:23" },
+      { model: 'PV-Inspect-v2.1', progress: 72.4, elapsed: '08:42' },
+      { model: 'PV-PowerPred-v1.2', progress: 98, elapsed: '05:18' },
+      { model: 'Inv-Status-v1.4', progress: 18.2, elapsed: '02:15' },
+      { model: 'Inv-Status-v1.4', progress: 88.1, elapsed: '04:06' },
+      { model: 'LoadPred-v1.1', progress: 100, elapsed: '12:06' },
+      { model: 'PV-Inspect-v2.1', progress: 43.5, elapsed: '01:23' },
     ]);
   });
 
-  it("provides latency and update aliases for every typed model fixture", async () => {
+  it('provides latency and update aliases for every typed model fixture', async () => {
     const node = await readNode();
 
     expect(
@@ -91,33 +83,33 @@ describe("edgeNodeService strict contracts", () => {
     ).toEqual([
       {
         latencyMs: 18.6,
-        lastUpdated: "2026-08-27T08:00:00.000Z",
-        deployedAt: "2026-08-27T08:00:00.000Z",
+        lastUpdated: '2026-08-27T08:00:00.000Z',
+        deployedAt: '2026-08-27T08:00:00.000Z',
       },
       {
         latencyMs: 12.4,
-        lastUpdated: "2026-08-27T08:00:00.000Z",
-        deployedAt: "2026-08-27T08:00:00.000Z",
+        lastUpdated: '2026-08-27T08:00:00.000Z',
+        deployedAt: '2026-08-27T08:00:00.000Z',
       },
       {
         latencyMs: 20.8,
-        lastUpdated: "2026-08-27T08:00:00.000Z",
-        deployedAt: "2026-08-27T08:00:00.000Z",
+        lastUpdated: '2026-08-27T08:00:00.000Z',
+        deployedAt: '2026-08-27T08:00:00.000Z',
       },
       {
         latencyMs: 26.3,
-        lastUpdated: "2026-08-27T08:00:00.000Z",
-        deployedAt: "2026-08-27T08:00:00.000Z",
+        lastUpdated: '2026-08-27T08:00:00.000Z',
+        deployedAt: '2026-08-27T08:00:00.000Z',
       },
     ]);
   });
 
-  it("nudges every top metric without mutating or appending trend data", async () => {
+  it('nudges every top metric without mutating or appending trend data', async () => {
     const node = await readNode();
     const original = structuredClone(node);
     const applyMetricTick = getMetricTick();
 
-    expect(applyMetricTick).toBeTypeOf("function");
+    expect(applyMetricTick).toBeTypeOf('function');
     if (!applyMetricTick) return;
     const ticked = applyMetricTick(node, () => 1);
 
@@ -145,11 +137,11 @@ describe("edgeNodeService strict contracts", () => {
     expect(ticked.trends).toEqual(node.trends);
   });
 
-  it("clamps metric nudges at the documented lower and upper operating bounds", async () => {
+  it('clamps metric nudges at the documented lower and upper operating bounds', async () => {
     const node = await readNode();
     const applyMetricTick = getMetricTick();
 
-    expect(applyMetricTick).toBeTypeOf("function");
+    expect(applyMetricTick).toBeTypeOf('function');
     if (!applyMetricTick) return;
     const upperSource: EdgeNodeDetail = {
       ...node,
@@ -223,11 +215,11 @@ describe("edgeNodeService strict contracts", () => {
     ]).toEqual([0, 0, 0, 0, 20, 0, 0, 0, 1, 0]);
   });
 
-  it("keeps metric values at one-decimal precision after repeated updates", async () => {
+  it('keeps metric values at one-decimal precision after repeated updates', async () => {
     const node = await readNode();
     const applyMetricTick = getMetricTick();
 
-    expect(applyMetricTick).toBeTypeOf("function");
+    expect(applyMetricTick).toBeTypeOf('function');
     if (!applyMetricTick) return;
     const ticked = Array.from({ length: 25 }).reduce<EdgeNodeDetail>(
       (current) => applyMetricTick(current, () => 0.617),
@@ -252,22 +244,20 @@ describe("edgeNodeService strict contracts", () => {
     values.forEach((value) => expect(Number.isInteger(value * 10)).toBe(true));
   });
 
-  it("appends trends without changing the separately sampled top metrics", async () => {
+  it('appends trends without changing the separately sampled top metrics', async () => {
     const node = await readNode();
     const ticked = edgeNodeService.applyEdgeNodeTick(
       node,
       () => 1,
-      () => new Date("2026-08-27T08:00:05.000Z"),
+      () => new Date('2026-08-27T08:00:05.000Z'),
     );
 
     expect(ticked.resources).toEqual(node.resources);
     expect(ticked.runtime).toEqual(node.runtime);
     expect(ticked.taskSummary).toEqual(node.taskSummary);
     Object.keys(node.trends).forEach((key) => {
-      const trendKey = key as keyof EdgeNodeDetail["trends"];
-      expect(ticked.trends[trendKey]).toHaveLength(
-        node.trends[trendKey].length + 1,
-      );
+      const trendKey = key as keyof EdgeNodeDetail['trends'];
+      expect(ticked.trends[trendKey]).toHaveLength(node.trends[trendKey].length + 1);
     });
   });
 });
