@@ -20,7 +20,7 @@ export function ChartFrame({ option, summary, height, className = '' }: ChartFra
   return (
     <div className={`chart-frame ${className}`.trim()} role="img" aria-label={summary}>
       <ReactECharts option={lightOption} style={{ height, width: '100%' }} notMerge lazyUpdate />
-      <p className="visually-hidden">{summary}</p>
+      <p className="sr-only">{summary}</p>
     </div>
   );
 }

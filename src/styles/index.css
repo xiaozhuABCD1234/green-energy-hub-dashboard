@@ -86,3 +86,415 @@ body {
   background: var(--app-bg);
   font-family: var(--font-sans);
 }
+
+/* ===== 总览园区 SVG 场景（等距光储并网插画与能流动画）=====
+ * 这些类与 EnergyTopology 的 SVG 场景强耦合（绝对定位百分比、渐变、描边），
+ * 保留为组件级 CSS；颜色令牌使用 :root 的 --app-* 变量以支持高对比主题。 */
+
+@keyframes energy-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes energy-flow-reverse {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+@keyframes overview-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.energy-flow {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 7;
+  animation: energy-flow 3s linear infinite;
+}
+.energy-flow--dc,
+.energy-flow--storage-charging {
+  stroke: var(--app-success);
+}
+.energy-flow--ac {
+  stroke: var(--app-info);
+}
+.energy-flow--grid-import {
+  stroke: var(--app-info);
+}
+.energy-flow--storage-discharging,
+.energy-flow--grid-export {
+  stroke: var(--app-info);
+  animation-name: energy-flow-reverse;
+}
+.energy-flow--storage-discharging {
+  stroke: var(--app-success);
+}
+.energy-flow--grid-export {
+  stroke: var(--app-info);
+}
+.energy-flow--communication {
+  stroke: #c6ceca;
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-flow,
+  .live-badge i {
+    animation: none !important;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.topology-campus {
+  position: relative;
+  width: 100%;
+  min-width: 760px;
+  min-height: 600px;
+  overflow: hidden;
+  border: 1px solid #e2e8e4;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff 0 18%, #fbfdfb 52%, #f7faf8 100%);
+}
+.topology-campus__scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.campus-plot-tile {
+  fill: url(#campus-ground);
+  stroke: #d6e3d2;
+  stroke-width: 2;
+  filter: url(#campus-soft-shadow);
+}
+.campus-road {
+  fill: #fff;
+  stroke: #e3e8e5;
+  stroke-width: 1.5;
+}
+.campus-road-mark {
+  fill: none;
+  stroke: #d9dfdb;
+  stroke-width: 1;
+  stroke-dasharray: 10 10;
+}
+.campus-solar-rack {
+  filter: url(#campus-soft-shadow);
+}
+.campus-solar-shadow {
+  fill: rgb(71 96 74 / 0.16);
+  stroke: none;
+}
+.campus-solar-stand {
+  fill: none;
+  stroke: #c4cdc8;
+  stroke-width: 4;
+}
+.campus-solar-panel {
+  fill: url(#solar-blue);
+  stroke: #fff;
+  stroke-width: 4;
+}
+.campus-solar-field
+  > path:not(.campus-solar-shadow, .campus-solar-stand, .campus-solar-panel, .campus-solar-highlight) {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.82);
+  stroke-width: 1.4;
+}
+.campus-solar-highlight {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 2;
+}
+.campus-trees path {
+  fill: none;
+  stroke: #688c58;
+  stroke-width: 3;
+}
+.campus-trees circle {
+  fill: #6eb152;
+  stroke: #4e9740;
+  stroke-width: 1;
+}
+.campus-equipment-cabinet {
+  filter: url(#campus-soft-shadow);
+}
+.campus-cabinet-shadow,
+.campus-tower-shadow {
+  fill: rgb(67 83 72 / 0.14);
+}
+.campus-cabinet-top {
+  fill: #fafcfb;
+  stroke: #ccd3cf;
+}
+.campus-cabinet-side {
+  fill: #cbd2cf;
+  stroke: #b8c0bc;
+}
+.campus-cabinet-front {
+  fill: url(#cabinet-front);
+  stroke: #c4cbc7;
+}
+.campus-cabinet-screen {
+  fill: #54a869;
+  stroke: #d6eadb;
+}
+.campus-cabinet-vents {
+  fill: none;
+  stroke: #c2c9c5;
+  stroke-width: 2;
+}
+.campus-cabinet-door {
+  fill: #f4f6f5;
+  stroke: #bdc6c1;
+}
+.campus-cabinet-meter {
+  fill: #19865c;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.campus-tower-frame {
+  fill: none;
+  stroke: #929a9e;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#campus-soft-shadow);
+}
+.campus-tower-wire {
+  fill: none;
+  stroke: #b4babd;
+  stroke-width: 1.5;
+}
+.campus-flow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 8;
+}
+.campus-flow--dc {
+  stroke: var(--app-primary);
+}
+.campus-flow--ac {
+  stroke: var(--app-info);
+}
+.campus-flow--communication {
+  stroke: #aeb9b2;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+}
+
+.topology-campus__summary {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  right: 9%;
+  left: 9%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7%;
+}
+.topology-campus__summary > span {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #d8e1dc;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow: 0 2px 7px rgb(34 70 48 / 0.04);
+}
+.topology-campus__summary svg {
+  grid-row: 1 / 3;
+  width: 19px;
+  color: var(--app-primary);
+}
+.topology-campus__summary small {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}
+.topology-campus__summary strong {
+  overflow: hidden;
+  color: var(--app-primary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.campus-device {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 140px;
+  min-height: 42px;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  padding: 6px 7px;
+  color: var(--app-text);
+  font: inherit;
+  text-align: left;
+  border: 1px solid #d7dfda;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow: 0 3px 8px rgb(45 72 56 / 0.07);
+  text-decoration: none;
+}
+button.campus-device {
+  cursor: pointer;
+}
+button.campus-device:hover,
+.campus-device--edge:hover {
+  color: var(--app-text);
+  border-color: #91c3ac;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(45 72 56 / 0.12);
+}
+.campus-device:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+.campus-device__icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  color: var(--app-primary);
+  place-items: center;
+}
+.campus-device__icon svg {
+  width: 17px;
+  height: 17px;
+}
+.campus-device__copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.campus-device__copy strong,
+.campus-device__copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.campus-device__copy strong {
+  padding-right: 18px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.campus-device__copy small {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+}
+.campus-device__status {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  color: var(--app-success);
+  font-size: 9px;
+  font-style: normal;
+}
+.campus-device__status--warning {
+  color: var(--app-warning);
+}
+.campus-device__status--offline,
+.campus-device__status--fault {
+  color: var(--app-danger);
+}
+.campus-device--solar-a {
+  top: 37%;
+  left: 9%;
+}
+.campus-device--solar-b {
+  top: 37%;
+  left: 39%;
+}
+.campus-device--solar-c {
+  top: 37%;
+  left: 69%;
+}
+.campus-device--inverter-a {
+  top: 63%;
+  left: 9%;
+}
+.campus-device--inverter-b {
+  top: 63%;
+  left: 39%;
+}
+.campus-device--inverter-c {
+  top: 63%;
+  left: 69%;
+}
+.campus-device--edge {
+  top: 75%;
+  left: 13%;
+}
+.campus-device--pcs {
+  top: 75%;
+  left: 31%;
+}
+.campus-device--battery {
+  top: 83%;
+  left: 43%;
+}
+.campus-device--distribution {
+  top: 75%;
+  left: 64%;
+}
+.campus-device--grid-point {
+  top: 83%;
+  left: 80%;
+}
+.campus-device--grid-tower {
+  top: 59%;
+  left: 80%;
+}
+
+.energy-topology .energy-topology__edge-link {
+  right: auto;
+  bottom: auto;
+  padding: 7px 9px;
+  border: 1px solid #d9e3dc;
+  background: rgb(255 255 255 / 0.95);
+}
+.energy-topology .energy-topology__grid-live {
+  right: auto;
+  bottom: 10px;
+  left: 12px;
+  z-index: 4;
+  padding: 7px 9px;
+  border: 1px solid #dce6df;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.96);
+}
+.topology-campus__flow-status {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  gap: 14px;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+.topology-campus__flow-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

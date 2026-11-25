@@ -141,9 +141,12 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
   const storageDirectionClass = `storage-${assets.storageMode}`;
 
   return (
-    <div className="energy-topology">
-      <div className="energy-topology__environment" aria-label="园区环境数据">
-        <span>
+    <div className="energy-topology relative min-h-[630px] overflow-x-auto min-[1600px]:flex min-[1600px]:flex-1 min-[1600px]:flex-col">
+      <div
+        className="energy-topology__environment static flex w-full justify-center gap-[18px] px-2 pb-2.5 text-[12px] text-text-secondary"
+        aria-label="园区环境数据"
+      >
+        <span className="max-[1500px]:hidden">
           {environment.weather} · 辐照 {environment.irradianceWm2.toLocaleString('zh-CN')} W/m²
         </span>
         <span>
@@ -267,7 +270,7 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
 
         {edgeNode?.edgeNodeId && (
           <Link
-            className="campus-device campus-device--edge energy-topology__edge-link"
+            className="campus-device campus-device--edge energy-topology__edge-link inline-flex items-center gap-1.5 border border-[#d9e3dc] bg-[rgba(255,255,255,0.95)] px-[9px] py-[7px] text-[12px] text-text-secondary no-underline hover:text-primary"
             role="button"
             aria-label="进入边缘AI节点监控"
             to={`/edge-nodes/${edgeNode.edgeNodeId}`}
@@ -276,8 +279,8 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
               <Bot aria-hidden={true} />
             </span>
             <span className="campus-device__copy">
-              <strong>边缘 AI 节点</strong>
-              <small>{assets.edgeLatencyMs} ms · 查看节点</small>
+              <strong className="text-[11px] font-[650]">边缘 AI 节点</strong>
+              <small className="text-[12px] text-text-secondary">{assets.edgeLatencyMs} ms · 查看节点</small>
             </span>
             <em className={`campus-device__status campus-device__status--${edgeNode.status}`}>
               {deviceStatusLabels[edgeNode.status]}
@@ -324,23 +327,26 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
           onSelect={onSelect}
         />
 
-        <aside className="energy-topology__grid-live" aria-label="实时并网数据">
-          <header>
+        <aside
+          className="energy-topology__grid-live flex items-center gap-3.5 text-text-secondary"
+          aria-label="实时并网数据"
+        >
+          <header className="flex items-center gap-2 text-[12px] text-text">
             <span>实时并网</span>
-            <b>{assets.gridFlowDirection === 'import' ? '电网受电' : '余电上网'}</b>
+            <b className="text-[12px] text-info">{assets.gridFlowDirection === 'import' ? '电网受电' : '余电上网'}</b>
           </header>
-          <dl>
-            <div>
-              <dt>无功功率</dt>
-              <dd>{assets.reactivePowerKvar} kvar</dd>
+          <dl className="m-0 flex gap-3">
+            <div className="grid gap-[5px]">
+              <dt className="text-[12px] text-text-secondary">无功功率</dt>
+              <dd className="m-0 text-[12px] text-text">{assets.reactivePowerKvar} kvar</dd>
             </div>
-            <div>
-              <dt>功率因数</dt>
-              <dd>{assets.powerFactor}</dd>
+            <div className="grid gap-[5px]">
+              <dt className="text-[12px] text-text-secondary">功率因数</dt>
+              <dd className="m-0 text-[12px] text-text">{assets.powerFactor}</dd>
             </div>
-            <div>
-              <dt>频率</dt>
-              <dd>{assets.frequencyHz} Hz</dd>
+            <div className="grid gap-[5px]">
+              <dt className="text-[12px] text-text-secondary">频率</dt>
+              <dd className="m-0 text-[12px] text-text">{assets.frequencyHz} Hz</dd>
             </div>
           </dl>
         </aside>

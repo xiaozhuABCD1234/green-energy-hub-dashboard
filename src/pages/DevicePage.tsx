@@ -69,7 +69,7 @@ export function DevicePage() {
       >
         <div className="data-table-wrap w-full overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-[13px]">
-            <caption className="visually-hidden">设备台账</caption>
+            <caption className="sr-only">设备台账</caption>
             <thead>
               <tr>
                 <th className="whitespace-nowrap border-b border-border bg-surface-raised px-3 py-[11px] text-left font-semibold text-text-secondary">

@@ -18,16 +18,26 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
   const displayForecast = reshapeTrend(forecast, period, now);
   const currentTime = currentPeriodLabel(period, now);
   return (
-    <div className="power-load-chart">
-      <div className="period-tabs period-tabs--power" role="group" aria-label="功率负荷统计周期">
+    <div className="power-load-chart relative h-[280px] min-h-[280px] min-[1600px]:h-[210px]">
+      <div
+        className="period-tabs period-tabs--power absolute right-0 top-px z-[2] flex gap-0.5"
+        role="group"
+        aria-label="功率负荷统计周期"
+      >
         {periods.map((item) => (
-          <button type="button" key={item} aria-pressed={period === item} onClick={() => setPeriod(item)}>
+          <button
+            type="button"
+            key={item}
+            className="min-w-[28px] rounded-sm border border-transparent px-[7px] py-1 text-[12px] text-text-secondary aria-pressed:true:border-primary aria-pressed:true:bg-primary-soft aria-pressed:true:text-primary"
+            aria-pressed={period === item}
+            onClick={() => setPeriod(item)}
+          >
             {item}
           </button>
         ))}
       </div>
       <ChartFrame
-        className="overview-chart"
+        className="overview-chart h-full w-full"
         height="100%"
         summary={`${period}功率与负荷趋势图，包含光伏出力、园区负荷和预测功率`}
         option={{
@@ -136,10 +146,10 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
     },
   ];
   return (
-    <div className="device-status-chart">
+    <div className="device-status-chart relative h-[220px] min-h-[220px] min-[1600px]:h-[145px]">
       <ChartFrame
-        className="overview-chart"
-        height={92}
+        className="overview-chart h-full w-[56%]"
+        height="100%"
         summary={`设备状态环形图：在线${online}，告警${warnings}，离线${offline}`}
         option={{
           color: data.map((item) => item.color),
@@ -169,9 +179,16 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
           ],
         }}
       />
-      <nav className="device-status-chart__legend" aria-label="按状态查看设备">
+      <nav
+        className="device-status-chart__legend absolute right-0.5 top-3 grid w-[48%] gap-[7px]"
+        aria-label="按状态查看设备"
+      >
         {data.map((item) => (
-          <Link key={item.name} to={`/devices?status=${item.filter}`}>
+          <Link
+            key={item.name}
+            className="grid grid-cols-[6px_1fr_auto_34px] items-center gap-[5px] text-[12px] text-text-secondary no-underline hover:text-text"
+            to={`/devices?status=${item.filter}`}
+          >
             <i style={{ backgroundColor: item.color }} />
             <span>{item.name}</span>
             <strong>{item.value}</strong>
@@ -193,7 +210,7 @@ export function GenerationChart({ data }: { data: TrendPoint[] }) {
   }));
   return (
     <ChartFrame
-      className="overview-chart"
+      className="overview-chart h-[220px] w-full min-[1600px]:h-[160px]"
       height="100%"
       summary="近7日发电量柱状图"
       option={{
@@ -279,16 +296,22 @@ export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; c
     [data, period],
   );
   return (
-    <div className="revenue-chart">
-      <div className="period-tabs" role="group" aria-label="收益统计周期">
+    <div className="revenue-chart relative h-[240px] pt-6 min-[1600px]:h-[170px] min-[1600px]:pt-3.5">
+      <div className="period-tabs absolute right-0 top-px z-[2] flex gap-0.5" role="group" aria-label="收益统计周期">
         {periods.map((item) => (
-          <button type="button" key={item} aria-pressed={period === item} onClick={() => setPeriod(item)}>
+          <button
+            type="button"
+            key={item}
+            className="min-w-[28px] rounded-sm border border-transparent px-[7px] py-1 text-[12px] text-text-secondary aria-pressed:true:border-primary aria-pressed:true:bg-primary-soft aria-pressed:true:text-primary"
+            aria-pressed={period === item}
+            onClick={() => setPeriod(item)}
+          >
             {item}
           </button>
         ))}
       </div>
       <ChartFrame
-        className="overview-chart"
+        className="overview-chart h-full w-full"
         height="100%"
         summary={`${period}收益趋势折线图`}
         option={{

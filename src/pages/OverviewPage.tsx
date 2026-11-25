@@ -22,20 +22,29 @@ import {
 } from '../services';
 import { useDashboardStore } from '../store';
 import type { DeviceDetail, OverviewData, SystemSummary } from '../types';
+import { cn } from '../utils/cn';
 import { createBoundedInterval } from '../utils/liveUpdate';
-import '../styles/overview.scss';
 
 function WidgetTitle({ children }: PropsWithChildren) {
-  return <h2 className="overview-widget-title">{children}</h2>;
+  return <h2 className="overview-widget-title m-0 text-[14px] font-[650] leading-[1.4] text-text">{children}</h2>;
 }
 
 function MoreLink({ to, label }: { to: string; label: string }) {
   return (
-    <Link className="panel-more" to={to} aria-label={label}>
+    <Link
+      className="panel-more inline-flex items-center gap-1 text-[12px] text-text-secondary no-underline hover:text-primary"
+      to={to}
+      aria-label={label}
+    >
       更多 <ChevronRight size={12} />
     </Link>
   );
 }
+
+const overviewPanelClass =
+  'overview-panel min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-surface p-4 text-text shadow-panel min-[1600px]:p-3';
+const overviewHeaderClass = 'mb-4 pb-3 border-b border-border min-[1600px]:mb-2.5 min-[1600px]:pb-2';
+const columnClass = 'grid min-w-0 gap-4 min-[1600px]:gap-3';
 
 export function OverviewPage() {
   const { siteId, summary, topology, drawer, loading, error, load, openDrawer, closeDrawer, appendDemoDispatch } =
@@ -126,23 +135,27 @@ export function OverviewPage() {
 
   if (error || overviewError) {
     return (
-      <main className="overview-page">
+      <main className="overview-page w-full px-6 pb-7 pt-5 text-text max-[1199px]:p-4 min-[1600px]:pb-[18px] min-[1600px]:pt-[14px]">
         <StateNotice type="error" description={error ?? overviewError} action={retry} />
       </main>
     );
   }
 
   return (
-    <main className="overview-page" aria-label="综合能源总览">
-      <h1 className="visually-hidden">综合能源总览</h1>
-      <div className="overview-layout">
-        <div className="overview-left-column">
+    <main
+      className="overview-page w-full px-6 pb-7 pt-5 text-text max-[1199px]:p-4 min-[1600px]:pb-[18px] min-[1600px]:pt-[14px]"
+      aria-label="综合能源总览"
+    >
+      <h1 className="sr-only">综合能源总览</h1>
+      <div className="overview-layout grid grid-cols-[minmax(300px,5fr)_minmax(620px,7fr)] items-start gap-4 min-[1600px]:grid-cols-[minmax(0,23fr)_minmax(620px,54fr)_minmax(0,23fr)] max-[1199px]:grid-cols-[minmax(280px,2fr)_minmax(0,3fr)] max-[767px]:grid-cols-1">
+        <div className={cn('overview-left-column', columnClass)}>
           <DashboardPanel
-            className="overview-panel overview-panel--summary"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>系统运行概览</WidgetTitle>}
             action={
-              <span className="live-badge">
-                <i />
+              <span className="live-badge inline-flex items-center gap-1.5 text-[12px] text-success">
+                <i className="size-1.5 rounded-full bg-success" />
                 实时
               </span>
             }
@@ -150,12 +163,15 @@ export function OverviewPage() {
             {activeSummary ? (
               <OverviewMetricStrip summary={activeSummary} />
             ) : (
-              <p className="overview-loading">{loading ? '正在连接园区数据…' : '等待园区数据'}</p>
+              <p className="overview-loading grid min-h-40 place-items-center text-[13px] text-text-secondary">
+                {loading ? '正在连接园区数据…' : '等待园区数据'}
+              </p>
             )}
           </DashboardPanel>
 
           <DashboardPanel
-            className="overview-panel overview-panel--power"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>功率与负荷</WidgetTitle>}
             action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
           >
@@ -167,7 +183,8 @@ export function OverviewPage() {
           </DashboardPanel>
 
           <DashboardPanel
-            className="overview-panel overview-panel--devices"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>设备状态</WidgetTitle>}
             action={<MoreLink to="/devices" label="查看全部设备" />}
           >
@@ -179,22 +196,23 @@ export function OverviewPage() {
           </DashboardPanel>
         </div>
 
-        <div className="overview-center-column">
+        <div className={cn('overview-center-column', columnClass)}>
           <DashboardPanel
-            className="overview-panel overview-panel--topology"
+            className={cn(overviewPanelClass, 'min-[1600px]:flex min-[1600px]:h-full min-[1600px]:flex-col')}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>源网荷储协同</WidgetTitle>}
             action={
-              <div className="topology-legend" aria-label="能源流图例">
-                <span>
-                  <i className="topology-legend__pv" />
+              <div className="topology-legend flex items-center gap-2.5 max-[1380px]:gap-1.5" aria-label="能源流图例">
+                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                  <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
                   光伏
                 </span>
-                <span>
-                  <i className="topology-legend__storage" />
+                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                  <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
                   储能
                 </span>
-                <span>
-                  <i className="topology-legend__grid" />
+                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                  <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
                   电网
                 </span>
               </div>
@@ -208,14 +226,23 @@ export function OverviewPage() {
                 onSelect={selectDevice}
               />
             ) : (
-              <p className="overview-loading overview-loading--center">正在构建园区能源拓扑…</p>
+              <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
+                正在构建园区能源拓扑…
+              </p>
             )}
           </DashboardPanel>
         </div>
 
-        <div className="overview-right-column">
+        <div
+          className={cn(
+            'overview-right-column col-start-1 col-end-3 grid grid-cols-[repeat(3,minmax(0,1fr))] min-w-0 gap-4',
+            'min-[1600px]:col-auto min-[1600px]:gap-3',
+            'max-[767px]:grid-cols-1',
+          )}
+        >
           <DashboardPanel
-            className="overview-panel overview-panel--generation"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>近 7 日发电量</WidgetTitle>}
             action={<MoreLink to="/analytics/generation" label="查看发电量分析" />}
           >
@@ -223,7 +250,8 @@ export function OverviewPage() {
           </DashboardPanel>
 
           <DashboardPanel
-            className="overview-panel overview-panel--revenue"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>运行收益</WidgetTitle>}
             action={<MoreLink to="/analytics/revenue" label="查看收益分析" />}
           >
@@ -231,12 +259,19 @@ export function OverviewPage() {
           </DashboardPanel>
 
           <DashboardPanel
-            className="overview-panel overview-panel--alarms"
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
             title={<WidgetTitle>实时告警</WidgetTitle>}
             action={
-              <Link className="notification-link" to="/alarms?view=notifications" aria-label="查看告警通知">
+              <Link
+                className="notification-link inline-flex items-center gap-1 text-[12px] text-text-secondary no-underline hover:text-primary"
+                to="/alarms?view=notifications"
+                aria-label="查看告警通知"
+              >
                 <Bell size={15} />
-                <span>{activeSummary?.warningCount ?? 0}</span>
+                <span className="grid h-[15px] min-w-[15px] place-items-center rounded-lg bg-danger-soft px-[3px] text-[10px] text-danger">
+                  {activeSummary?.warningCount ?? 0}
+                </span>
               </Link>
             }
           >
@@ -244,7 +279,7 @@ export function OverviewPage() {
           </DashboardPanel>
         </div>
 
-        <section className="overview-dispatch-row">
+        <section className="overview-dispatch-row col-span-full min-w-0">
           <DispatchOverview values={overview?.todayValues ?? []} />
         </section>
       </div>

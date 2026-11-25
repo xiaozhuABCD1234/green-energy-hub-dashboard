@@ -1,4 +1,3 @@
-import { forwardRef, type Ref } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { navigationEntries } from '../../config/navigation';
@@ -6,46 +5,38 @@ import { cn } from '../../utils/cn';
 
 interface AppSidebarProps {
   collapsed: boolean;
-  mobileOpen: boolean;
   onToggleCollapsed: () => void;
-  onCloseMobile: () => void;
+  /** 仅移动端弹层传入；桌面端持久侧栏无此回调。 */
+  onCloseMobile?: () => void;
 }
 
-export const AppSidebar = forwardRef(function AppSidebar(
-  { collapsed, mobileOpen, onToggleCollapsed, onCloseMobile }: AppSidebarProps,
-  ref: Ref<HTMLElement>,
-) {
+export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppSidebarProps) {
   return (
     <aside
-      ref={ref}
       id="app-sidebar"
       tabIndex={-1}
       className={cn(
-        'app-sidebar sticky top-0 flex h-screen flex-col overflow-hidden bg-white text-[#253047]',
+        'app-sidebar flex h-screen flex-col overflow-hidden bg-white text-[#253047]',
         'border-r border-border',
-        'max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[196px]',
-        'max-lg:-translate-x-full max-lg:invisible max-lg:transition-[transform,visibility] max-lg:duration-200',
-        mobileOpen && 'max-lg:visible max-lg:translate-x-0',
+        'sticky top-0 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[196px]',
         collapsed && 'is-collapsed',
       )}
     >
-      <button
-        className={cn(
-          'app-sidebar__close hidden items-center gap-1.5 self-end rounded-md px-2.5 text-[#566277] hover:bg-primary-soft hover:text-primary',
-          'min-h-[42px] mx-2.5 mb-[-2px] mt-2.5 max-lg:inline-flex',
-          collapsed && 'max-lg:hidden',
-        )}
-        type="button"
-        aria-label="关闭菜单"
-        onClick={onCloseMobile}
-      >
-        <X size={18} aria-hidden="true" />
-        <span>关闭菜单</span>
-      </button>
+      {onCloseMobile && (
+        <button
+          className="app-sidebar__close mx-2.5 mb-[-2px] mt-2.5 inline-flex min-h-[42px] items-center gap-1.5 self-end rounded-md px-2.5 text-[#566277] hover:bg-primary-soft hover:text-primary"
+          type="button"
+          aria-label="关闭菜单"
+          onClick={onCloseMobile}
+        >
+          <X size={18} aria-hidden="true" />
+          <span>关闭菜单</span>
+        </button>
+      )}
       <NavLink
         className={cn(
           'app-sidebar__brand flex min-h-[68px] items-center gap-2.5 border-b border-border px-[18px] text-inherit no-underline',
-          collapsed && 'max-lg:px-[18px] lg:justify-center lg:px-0',
+          collapsed && 'lg:justify-center lg:px-0',
         )}
         to="/overview"
         onClick={onCloseMobile}
@@ -71,7 +62,7 @@ export const AppSidebar = forwardRef(function AppSidebar(
                 isActive
                   ? 'is-active bg-primary-soft text-primary'
                   : 'text-[#566277] hover:bg-primary-soft hover:text-primary',
-                collapsed && 'max-lg:px-2.5 lg:justify-center lg:px-0',
+                collapsed && 'lg:justify-center lg:px-0',
               )
             }
             onClick={onCloseMobile}
@@ -84,7 +75,7 @@ export const AppSidebar = forwardRef(function AppSidebar(
 
       <button
         className={cn(
-          'app-sidebar__collapse mx-auto mb-4 mt-auto flex w-[calc(100%-20px)] min-h-[42px] items-center gap-3 rounded-[7px] px-2.5 text-left text-[13px] text-[#566277] hover:bg-primary-soft hover:text-primary',
+          'app-sidebar__collapse mx-auto mb-4 mt-auto flex min-h-[42px] w-[calc(100%-20px)] items-center gap-3 rounded-[7px] px-2.5 text-left text-[13px] text-[#566277] hover:bg-primary-soft hover:text-primary',
           collapsed && 'lg:justify-center lg:px-0',
         )}
         type="button"
@@ -98,4 +89,4 @@ export const AppSidebar = forwardRef(function AppSidebar(
       </button>
     </aside>
   );
-});
+}
