@@ -13,40 +13,17 @@ import {
   PowerLoadChart,
   RevenueChart,
 } from '../components/overview';
-import { applyOverviewAlarmTick, applySummaryTick, getDeviceDetail, getOverviewData } from '../services';
+import {
+  applyOverviewAlarmTick,
+  applyOverviewTrendTick,
+  applySummaryTick,
+  getDeviceDetail,
+  getOverviewData,
+} from '../services';
 import { useDashboardStore } from '../store';
 import type { DeviceDetail, OverviewData, SystemSummary } from '../types';
 import { createBoundedInterval } from '../utils/liveUpdate';
 import '../styles/overview.scss';
-
-const nextTrendLabel = (label: string): string => {
-  const hour = /^(\d{2}):00$/.exec(label);
-  if (hour) return `${String((Number(hour[1]) + 1) % 24).padStart(2, '0')}:00`;
-  const sequence = /^(.*?)(\d+)$/.exec(label);
-  return sequence ? `${sequence[1]}${Number(sequence[2]) + 1}` : label;
-};
-
-const advanceTrend = (
-  points: OverviewData['power24h'],
-  limit: number,
-  maximum: number,
-  random: () => number = Math.random,
-): OverviewData['power24h'] => {
-  const last = points.at(-1);
-  if (!last) return points;
-  const delta = Math.max(1, Math.abs(last.value) * 0.015) * (random() * 2 - 1);
-  const value = Number(Math.min(maximum, Math.max(0, last.value + delta)).toFixed(1));
-  return [...points.slice(-(limit - 1)), { time: nextTrendLabel(last.time), value }];
-};
-
-const applyOverviewTrendTick = (data: OverviewData, summary: SystemSummary): OverviewData => ({
-  ...data,
-  power24h: advanceTrend(data.power24h, 24, summary.pvPowerKw * 1.2),
-  load24h: advanceTrend(data.load24h, 24, summary.loadPowerKw * 1.2),
-  forecast24h: advanceTrend(data.forecast24h, 24, summary.pvPowerKw * 1.2),
-  generation7d: advanceTrend(data.generation7d, 7, summary.pvPowerKw * 5),
-  revenue7d: advanceTrend(data.revenue7d, 7, summary.todayRevenue * 1.2),
-});
 
 function WidgetTitle({ children }: PropsWithChildren) {
   return <h2 className="overview-widget-title">{children}</h2>;

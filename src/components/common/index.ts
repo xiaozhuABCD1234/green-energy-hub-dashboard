@@ -5,6 +5,7 @@ export * from './AppLayout';
 export * from './AppSidebar';
 export * from './DashboardPanel';
 export * from './Drawer';
+export * from './ErrorBoundary';
 export * from './LiveClock';
 export * from './MetricCard';
 export * from './PageHeader';

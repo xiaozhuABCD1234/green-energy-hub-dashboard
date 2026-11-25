@@ -1,6 +1,6 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
-import { AppHeader, AppLayout } from './components/common';
+import { AppHeader, AppLayout, ErrorBoundary } from './components/common';
 import { applyDashboardTheme, readDashboardPreferences } from './config/dashboardPreferences';
 import { AlarmPage } from './pages/AlarmPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
@@ -62,22 +62,24 @@ function NotFoundPage() {
 export function App() {
   return (
     <DashboardPreferencesBootstrap>
-      <Routes>
-        <Route path="/" element={<Navigate to="/overview" replace />} />
-        <Route element={<AppLayout />}>
-          <Route path="/edge-nodes/:nodeId" element={<EdgeNodePage />} />
-          <Route path="/overview" element={<OverviewPage />} />
-          <Route element={<SharedShell />}>
-            <Route path="/operation" element={<OperationPage />} />
-            <Route path="/dispatch" element={<DispatchPage />} />
-            <Route path="/devices" element={<DevicePage />} />
-            <Route path="/analytics/:section?" element={<AnalyticsPage />} />
-            <Route path="/alarms" element={<AlarmPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/" element={<Navigate to="/overview" replace />} />
+          <Route element={<AppLayout />}>
+            <Route path="/edge-nodes/:nodeId" element={<EdgeNodePage />} />
+            <Route path="/overview" element={<OverviewPage />} />
+            <Route element={<SharedShell />}>
+              <Route path="/operation" element={<OperationPage />} />
+              <Route path="/dispatch" element={<DispatchPage />} />
+              <Route path="/devices" element={<DevicePage />} />
+              <Route path="/analytics/:section?" element={<AnalyticsPage />} />
+              <Route path="/alarms" element={<AlarmPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
           </Route>
-        </Route>
-      </Routes>
+        </Routes>
+      </ErrorBoundary>
     </DashboardPreferencesBootstrap>
   );
 }
