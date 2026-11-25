@@ -6,9 +6,10 @@
 
 ## 技术栈
 
-- React、TypeScript、Vite、React Router、Zustand、Day.js
-- ECharts、Lucide React、原生 SVG、SCSS
-- Vitest、Testing Library、Playwright
+- React、TypeScript、Vite、React Router、Zustand
+- Tailwind CSS v4、Radix UI（Dialog/AlertDialog/Popover/DropdownMenu/Tabs/RadioGroup）、Lucide React、原生 SVG
+- ECharts（`echarts/core` 按需注册，独立懒加载 chunk）
+- Vitest、Testing Library
 
 ## Git 工作流
 
@@ -40,41 +41,6 @@ npm run preview -- --host 127.0.0.1 --port 4173
 - `/overview`：综合能源总览
 - `/edge-nodes/edge-01`：边缘 AI 算力节点监控
 
-页面使用白色企业后台主题，桌面端提供可折叠侧栏，窄屏切换为可访问的覆盖式侧栏；页面允许纵向滚动以保持图表、表格与卡片可读，局部宽表使用自己的横向滚动容器，不产生文档级横向溢出。
-
-## 测试、静态检查和截图
-
-```bash
-npm run test -- --run
-npm run lint
-npm run build
-npm run test:visual
-```
-
-Windows 上如 Chrome 不在默认 Playwright 位置，先设置：
-
-```powershell
-$env:PLAYWRIGHT_CHROME_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'
-npm run test:visual
-```
-
-生产预览运行后，可重新生成四张完整页面交付截图：
-
-```bash
-npm run capture
-```
-
-截图路径为：
-
-- `artifacts/screenshots/overview-1920x1080.png`
-- `artifacts/screenshots/overview-1366x768.png`
-- `artifacts/screenshots/edge-node-1920x1080.png`
-- `artifacts/screenshots/edge-node-1366x768.png`
-
-截图名称中的宽高是浏览器视口；文件为完整页面截图，因此高度会随纵向内容超过视口高度。`npm run test:visual` 覆盖核心页面的 1920×1080、1366×768 布局，以及 900px/366px 窄屏侧栏、弹层和溢出行为。
-
-当前构建可能输出 Vite 的单个压缩后 chunk 超过 500 kB 提示。这是非阻塞的拆包建议，不代表 TypeScript、Lint、单元或浏览器测试失败。
-
 ## Mock 数据与真实 API 对接边界
 
 - 场站、设备与总览数据：`src/mock/dashboard.ts`
@@ -89,7 +55,7 @@ npm run capture
 ## 扩展说明
 
 - Logo 使用 `public/favicon.svg` 与共享 Header 中的矢量标记；当前导航和品牌文案由 `AppSidebar` 维护。
-- 颜色、字体和间距位于 `src/styles/tokens.scss`。
+- 颜色、字体、圆角与阴影令牌位于 `src/styles/index.css`（`@theme` 语义变量，高对比主题经 `[data-theme='contrast']` 覆盖）；全站导航与状态文案字典在 `src/config/navigation.ts`、`src/config/statusLabels.ts`。
 - 新增设备类型时，扩展 `src/types/dashboard.ts` 的 `TopologyKind`、Mock 数据和总览 SVG 组件，并补充点击、详情抽屉与状态语义测试。
 - 新增边缘节点时，在 `src/mock/edgeNodes.ts` 添加完整数据，并通过 `/edge-nodes/<nodeId>` 打开。Lite 节点必须使用真实的轻量 ARM/NPU 平台文案。
 
