@@ -21,7 +21,7 @@ const chartCapture = vi.hoisted(() => ({
   options: [] as CapturedChartOption[],
 }));
 
-vi.mock('echarts-for-react', () => ({
+vi.mock('echarts-for-react/lib/core', () => ({
   default: ({ option, style }: { option: CapturedChartOption; style: Record<string, string | number> }) => {
     chartCapture.styles.push(style);
     chartCapture.options.push(option);

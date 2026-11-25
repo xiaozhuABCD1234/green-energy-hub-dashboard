@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { DeviceDetail } from '../../types';
 import { DeviceDetailDrawer } from './DeviceDetailDrawer';
 
-vi.mock('echarts-for-react', () => ({
+vi.mock('echarts-for-react/lib/core', () => ({
   default: () => <div data-testid="echarts-surface" />,
 }));
 

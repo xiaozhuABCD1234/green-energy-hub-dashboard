@@ -1,4 +1,4 @@
-import ReactECharts from 'echarts-for-react';
+import { echarts, ReactECharts } from './echarts';
 import type { EChartsOption } from 'echarts';
 
 interface ChartFrameProps {
@@ -19,7 +19,7 @@ export function ChartFrame({ option, summary, height, className = '' }: ChartFra
   };
   return (
     <div className={`chart-frame ${className}`.trim()} role="img" aria-label={summary}>
-      <ReactECharts option={lightOption} style={{ height, width: '100%' }} notMerge lazyUpdate />
+      <ReactECharts echarts={echarts} option={lightOption} style={{ height, width: '100%' }} notMerge lazyUpdate />
       <p className="sr-only">{summary}</p>
     </div>
   );

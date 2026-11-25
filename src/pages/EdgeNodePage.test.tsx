@@ -8,7 +8,7 @@ import { EdgeNodePage } from './EdgeNodePage';
 const UPDATED_AT = '2026-08-27T08:00:00.000Z';
 const UPDATED_AT_TEXT = formatDateTime(UPDATED_AT);
 
-vi.mock('echarts-for-react', () => ({
+vi.mock('echarts-for-react/lib/core', () => ({
   default: () => <div data-testid="echarts-surface" />,
 }));
 

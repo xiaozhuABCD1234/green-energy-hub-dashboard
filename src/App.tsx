@@ -1,16 +1,30 @@
-import { useEffect, useState, type PropsWithChildren } from 'react';
+import { lazy, Suspense, useEffect, useState, type PropsWithChildren } from 'react';
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AppHeader, AppLayout, ErrorBoundary } from './components/common';
 import { applyDashboardTheme, readDashboardPreferences } from './config/dashboardPreferences';
-import { AlarmPage } from './pages/AlarmPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { DevicePage } from './pages/DevicePage';
-import { DispatchPage } from './pages/DispatchPage';
-import { EdgeNodePage } from './pages/EdgeNodePage';
-import { OperationPage } from './pages/OperationPage';
-import { OverviewPage } from './pages/OverviewPage';
-import { SettingsPage } from './pages/SettingsPage';
 import { useDashboardStore } from './store';
+
+// 路由级代码分割：总览（首屏）与边缘节点（重图表）各自分包。
+const OverviewPage = lazy(() => import('./pages/OverviewPage').then(({ OverviewPage }) => ({ default: OverviewPage })));
+const EdgeNodePage = lazy(() => import('./pages/EdgeNodePage').then(({ EdgeNodePage }) => ({ default: EdgeNodePage })));
+const AlarmPage = lazy(() => import('./pages/AlarmPage').then(({ AlarmPage }) => ({ default: AlarmPage })));
+const AnalyticsPage = lazy(() =>
+  import('./pages/AnalyticsPage').then(({ AnalyticsPage }) => ({ default: AnalyticsPage })),
+);
+const DevicePage = lazy(() => import('./pages/DevicePage').then(({ DevicePage }) => ({ default: DevicePage })));
+const DispatchPage = lazy(() => import('./pages/DispatchPage').then(({ DispatchPage }) => ({ default: DispatchPage })));
+const OperationPage = lazy(() =>
+  import('./pages/OperationPage').then(({ OperationPage }) => ({ default: OperationPage })),
+);
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(({ SettingsPage }) => ({ default: SettingsPage })));
+
+function RouteFallback() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center text-[13px] text-text-secondary" role="status">
+      正在加载页面…
+    </div>
+  );
+}
 
 function DashboardPreferencesBootstrap({ children }: PropsWithChildren) {
   const [preferences] = useState(readDashboardPreferences);
@@ -63,22 +77,24 @@ export function App() {
   return (
     <DashboardPreferencesBootstrap>
       <ErrorBoundary>
-        <Routes>
-          <Route path="/" element={<Navigate to="/overview" replace />} />
-          <Route element={<AppLayout />}>
-            <Route path="/edge-nodes/:nodeId" element={<EdgeNodePage />} />
-            <Route path="/overview" element={<OverviewPage />} />
-            <Route element={<SharedShell />}>
-              <Route path="/operation" element={<OperationPage />} />
-              <Route path="/dispatch" element={<DispatchPage />} />
-              <Route path="/devices" element={<DevicePage />} />
-              <Route path="/analytics/:section?" element={<AnalyticsPage />} />
-              <Route path="/alarms" element={<AlarmPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/overview" replace />} />
+            <Route element={<AppLayout />}>
+              <Route path="/edge-nodes/:nodeId" element={<EdgeNodePage />} />
+              <Route path="/overview" element={<OverviewPage />} />
+              <Route element={<SharedShell />}>
+                <Route path="/operation" element={<OperationPage />} />
+                <Route path="/dispatch" element={<DispatchPage />} />
+                <Route path="/devices" element={<DevicePage />} />
+                <Route path="/analytics/:section?" element={<AnalyticsPage />} />
+                <Route path="/alarms" element={<AlarmPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
+          </Routes>
+        </Suspense>
       </ErrorBoundary>
     </DashboardPreferencesBootstrap>
   );
