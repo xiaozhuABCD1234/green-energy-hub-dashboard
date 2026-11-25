@@ -28,7 +28,13 @@ export function EdgeDrawers({
 }: EdgeDrawersProps) {
   return (
     <>
-      <Drawer open={Boolean(selectedModel)} title={`${selectedModel?.name ?? ''} 模型详情`} onClose={onCloseModel}>
+      <Drawer
+        open={Boolean(selectedModel)}
+        title={`${selectedModel?.name ?? ''} 模型详情`}
+        onClose={onCloseModel}
+        contentClassName="w-[min(470px,100vw)] shadow-[-20px_0_45px_rgba(34,49,40,0.14)]"
+        headerClassName="bg-surface-raised"
+      >
         {selectedModel && (
           <div className="edge-drawer-body auxiliary-drawer-content">
             <div className="edge-drawer-identity">

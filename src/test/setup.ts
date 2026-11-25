@@ -1,4 +1,6 @@
 import '@testing-library/jest-dom/vitest';
+// 让单测环境与运行时一致地加载 Tailwind utilities（jsdom 计算样式断言依赖它）。
+import '../styles/index.css';
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

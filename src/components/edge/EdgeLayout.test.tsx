@@ -95,7 +95,9 @@ describe('edge responsive layout contract', () => {
     const body = drawer.querySelector<HTMLElement>('.edge-drawer-body');
     const heading = within(drawer).getByRole('heading', { level: 2 });
     const value = within(drawer).getByText(`${selectedModel.accuracyPercent}%`);
-    expect(Number.parseFloat(getComputedStyle(heading).fontSize)).toBeGreaterThanOrEqual(18);
+    // jsdom 无法解析 Tailwind v4 产物（@property 等现代语法），utilities 语义以类断言验证；
+    // 实际字号由 Dialog.Title 上的 text-[18px] 保证。
+    expect(heading).toHaveClass('text-[18px]');
     expect(getComputedStyle(body!).overflowY).not.toBe('auto');
     expect(getComputedStyle(body!).height).toBe('auto');
     expect(Number.parseFloat(getComputedStyle(value).fontSize)).toBeGreaterThanOrEqual(13);

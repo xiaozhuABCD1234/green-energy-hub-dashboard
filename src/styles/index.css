@@ -3,8 +3,10 @@
  * @theme inline 让 utilities 直接内联 var()，主题切换即时生效。
  * 迁移期与旧 SCSS 共存：暂不引入 preflight，待 SCSS 全部移除后再评估。 */
 
-@import 'tailwindcss/theme' layer(theme);
-@import 'tailwindcss/utilities' layer(utilities);
+/* 不使用 @layer 包裹：jsdom 的 CSSOM 不解析 @layer，会让单测的计算样式断言全部失效；
+ * 与旧 SCSS 共存期间按导入顺序取胜即可。 */
+@import 'tailwindcss/theme';
+@import 'tailwindcss/utilities';
 
 :root {
   --app-bg: #f3f5f2;
@@ -76,13 +78,11 @@
   --font-sans: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 
-/* 迁移完成、移除 global.scss 后由本文件的 @layer base 接管基础样式。 */
-@layer base {
-  body {
-    min-width: 320px;
-    margin: 0;
-    color: var(--app-text);
-    background: var(--app-bg);
-    font-family: var(--font-sans);
-  }
+/* 迁移完成、移除 global.scss 后本文件即基础样式唯一来源。 */
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--app-text);
+  background: var(--app-bg);
+  font-family: var(--font-sans);
 }

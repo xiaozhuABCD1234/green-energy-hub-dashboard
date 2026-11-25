@@ -357,6 +357,8 @@ describe('auxiliary page interactions', () => {
       '光伏消纳优先 · 60 分钟',
     );
 
+    // Radix modal 会对抽屉外内容做 aria-hidden，先按真实用户路径关闭抽屉再导航。
+    await user.click(within(drawer).getByRole('button', { name: '关闭储能电池详情' }));
     await user.click(screen.getByRole('link', { name: '智能调控' }));
     const log = await screen.findByRole('list', { name: '本地模拟操作日志' });
     expect(log).toHaveTextContent('储能电池');
