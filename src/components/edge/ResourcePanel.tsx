@@ -1,6 +1,6 @@
 import { Activity, Network, Thermometer, Zap } from 'lucide-react';
 import type { EdgeNodeDetail } from '../../types';
-import { EdgePanel } from './EdgePanel';
+import { DashboardPanel } from '../common';
 
 interface GaugeDatum {
   label: string;
@@ -120,9 +120,9 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
   ];
 
   return (
-    <EdgePanel
-      className="edge-resource-panel"
-      title="核心算力状态"
+    <DashboardPanel
+      className="edge-panel edge-resource-panel"
+      title={<h2>核心算力状态</h2>}
       action={
         <span className="edge-live-mark">
           <i />
@@ -166,6 +166,6 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
           </div>
         </aside>
       </div>
-    </EdgePanel>
+    </DashboardPanel>
   );
 }

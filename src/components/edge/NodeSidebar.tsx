@@ -16,7 +16,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { EdgeNodeDetail } from '../../types';
-import { EdgePanel } from './EdgePanel';
+import { DashboardPanel } from '../common';
 
 interface NodeSidebarProps {
   node: EdgeNodeDetail;
@@ -87,7 +87,11 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
 
   return (
     <aside className="edge-sidebar" aria-label="节点系统状态">
-      <EdgePanel className="edge-system-panel" title="系统信息" action={<ServerCog size={14} />}>
+      <DashboardPanel
+        className="edge-panel edge-system-panel"
+        title={<h2>系统信息</h2>}
+        action={<ServerCog size={14} />}
+      >
         <dl>
           {systemRows.map(({ label, value, Icon }) => (
             <div key={label}>
@@ -99,9 +103,13 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
             </div>
           ))}
         </dl>
-      </EdgePanel>
+      </DashboardPanel>
 
-      <EdgePanel className="edge-health-panel" title="设备健康状态" action={<HeartPulse size={14} />}>
+      <DashboardPanel
+        className="edge-panel edge-health-panel"
+        title={<h2>设备健康状态</h2>}
+        action={<HeartPulse size={14} />}
+      >
         <button
           type="button"
           className="edge-health-score"
@@ -132,9 +140,9 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
             </span>
           ))}
         </div>
-      </EdgePanel>
+      </DashboardPanel>
 
-      <EdgePanel className="edge-alarm-panel" title="节点告警" action={<BellRing size={14} />}>
+      <DashboardPanel className="edge-panel edge-alarm-panel" title={<h2>节点告警</h2>} action={<BellRing size={14} />}>
         <div className="edge-alarm-summary">
           <strong>{alarmCount}</strong>
           <span>
@@ -145,7 +153,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
         <Link to="/alarms" aria-label="进入节点告警中心">
           进入告警中心 <ChevronRight size={13} />
         </Link>
-      </EdgePanel>
+      </DashboardPanel>
     </aside>
   );
 }

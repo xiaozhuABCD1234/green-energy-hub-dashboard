@@ -1,7 +1,7 @@
 import { Cpu, Layers3 } from 'lucide-react';
 import { StatusTag } from '../common/StatusTag';
 import type { EdgeNodeDetail, ModelDeployment } from '../../types';
-import { EdgePanel } from './EdgePanel';
+import { DashboardPanel } from '../common';
 
 function SummaryMetric({ label, value, unit = '' }: { label: string; value: number; unit?: string }) {
   return (
@@ -27,9 +27,9 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
   const priorityLabels = { high: '高', medium: '中', low: '低' } as const;
 
   return (
-    <EdgePanel
-      className="edge-inference-panel"
-      title="推理任务状态"
+    <DashboardPanel
+      className="edge-panel edge-inference-panel"
+      title={<h2>推理任务状态</h2>}
       action={
         <span className="edge-chip-label">
           <Cpu size={15} />
@@ -158,6 +158,6 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
           ))}
         </ul>
       </section>
-    </EdgePanel>
+    </DashboardPanel>
   );
 }

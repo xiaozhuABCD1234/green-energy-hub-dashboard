@@ -182,7 +182,7 @@
 .edge-panel {
   padding: 18px;
 }
-.edge-panel__header {
+.edge-panel .dashboard-panel__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -192,26 +192,26 @@
   padding-bottom: 12px;
   border-bottom: 1px solid var(--color-border);
 }
-.edge-panel__header > div {
+.edge-panel .dashboard-panel__header > div {
   display: flex;
   align-items: baseline;
   gap: 9px;
   min-width: 0;
 }
-.edge-panel__header span {
+.edge-panel .dashboard-panel__header span {
   color: var(--color-text-muted);
   font-size: 12px;
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
-.edge-panel__header h2 {
+.edge-panel .dashboard-panel__header h2 {
   margin: 0;
   color: var(--color-text);
   font-size: 18px;
   font-weight: 650;
   white-space: nowrap;
 }
-.edge-panel__header > svg {
+.edge-panel .dashboard-panel__header > svg {
   color: var(--color-info);
 }
 .edge-live-mark {
