@@ -1,7 +1,12 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { formatDateTime } from '../utils/format';
 import { EdgeNodePage } from './EdgeNodePage';
+
+// Mock 数据的固定更新时间；断言与界面共用同一本地时区格式化，避免 UTC 字符串耦合。
+const UPDATED_AT = '2026-08-27T08:00:00.000Z';
+const UPDATED_AT_TEXT = formatDateTime(UPDATED_AT);
 
 vi.mock('echarts-for-react', () => ({
   default: () => <div data-testid="echarts-surface" />,
@@ -143,7 +148,8 @@ describe('EdgeNodePage', () => {
     expect(within(drawer).getByText('推理时延')).toBeVisible();
     expect(within(drawer).getByText('18.6 ms')).toBeVisible();
     expect(within(drawer).getByText('模型更新时间')).toBeVisible();
-    expect(within(drawer).getByText('2026-08-27 08:00')).toBeVisible();
+    // 模型更新时间与部署时间同值且格式统一，用 getAllByText 断言存在即可。
+    expect(within(drawer).getAllByText(UPDATED_AT_TEXT).length).toBeGreaterThan(0);
   });
 
   it('renders the documented model versions and business task progress from services', async () => {
@@ -191,7 +197,7 @@ describe('EdgeNodePage', () => {
       ['网络质量', '优 98%'],
       ['设备编号', 'ATLAS200IA2-EDGE-001'],
       ['软件版本', 'GreenHub Edge 2.6.1'],
-      ['模型更新时间', '2026-08-27 08:00'],
+      ['模型更新时间', UPDATED_AT_TEXT],
     ] as const;
     expectedRows.forEach(([label, value]) => {
       expect(within(sidebar).getByText(label)).toBeVisible();
@@ -232,7 +238,7 @@ describe('EdgeNodePage', () => {
     expect(within(drawer).getByText('完成进度')).toBeVisible();
     expect(within(drawer).getByText('0%')).toBeVisible();
     expect(within(drawer).getByText('更新时间')).toBeVisible();
-    expect(within(drawer).getByText('2026-08-27 08:00')).toBeVisible();
+    expect(within(drawer).getByText(UPDATED_AT_TEXT)).toBeVisible();
   });
 
   it('renders the complete inference table columns in the primary content area', async () => {

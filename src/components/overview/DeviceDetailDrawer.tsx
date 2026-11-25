@@ -1,3 +1,5 @@
+import { formatDateTime } from '../../utils/format';
+
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ConfirmDialog, Drawer, StatusTag } from '../common';
@@ -131,7 +133,7 @@ export function DeviceDetailDrawer({
                   detail.alarms.map((alarm) => (
                     <article className={`device-alarm device-alarm--${alarm.level}`} key={alarm.id}>
                       <strong>{alarm.message}</strong>
-                      <time dateTime={alarm.occurredAt}>{new Date(alarm.occurredAt).toLocaleString('zh-CN')}</time>
+                      <time dateTime={alarm.occurredAt}>{formatDateTime(alarm.occurredAt)}</time>
                     </article>
                   ))
                 ) : (
@@ -156,7 +158,7 @@ export function DeviceDetailDrawer({
                   </div>
                   <div>
                     <dt>最后心跳</dt>
-                    <dd>{new Date(detail.communications.lastHeartbeat).toLocaleString('zh-CN')}</dd>
+                    <dd>{formatDateTime(detail.communications.lastHeartbeat)}</dd>
                   </div>
                   <div>
                     <dt>型号 / 固件</dt>

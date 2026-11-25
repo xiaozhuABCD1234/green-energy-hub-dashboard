@@ -1,3 +1,5 @@
+import { formatDateTime, formatTimeOfDay } from '../../utils/format';
+
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { alarmLevelLabels, alarmStatusLabels } from '../../config/statusLabels';
@@ -30,7 +32,7 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
             <span className={`overview-alarm-row__status overview-alarm-row__status--${alarm.status}`}>
               {alarmStatusLabels[alarm.status]}
             </span>
-            <time dateTime={alarm.occurredAt}>{alarm.occurredAt.slice(11, 16)}</time>
+            <time dateTime={alarm.occurredAt}>{formatTimeOfDay(alarm.occurredAt)}</time>
           </button>
         ))}
       </div>
@@ -69,7 +71,7 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
               </div>
               <div>
                 <dt>发生时间</dt>
-                <dd>{selected.occurredAt.slice(0, 16).replace('T', ' ')}</dd>
+                <dd>{formatDateTime(selected.occurredAt)}</dd>
               </div>
               <div>
                 <dt>原因</dt>
@@ -86,7 +88,7 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
               </h3>
               {selected.history.map((item) => (
                 <p key={`${item.occurredAt}-${item.note}`}>
-                  <time dateTime={item.occurredAt}>{item.occurredAt.slice(11, 16)}</time>
+                  <time dateTime={item.occurredAt}>{formatTimeOfDay(item.occurredAt)}</time>
                   {item.note}
                 </p>
               ))}

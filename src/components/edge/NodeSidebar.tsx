@@ -1,3 +1,5 @@
+import { formatDateTime } from '../../utils/format';
+
 import {
   BadgeInfo,
   BellRing,
@@ -40,8 +42,6 @@ const formatUptime = (seconds: number): string => {
   return `${days}天 ${pad(hours)}:${pad(minutes)}:${pad(remainingSeconds)}`;
 };
 
-const formatModelUpdatedAt = (value: string): string => value.slice(0, 16).replace('T', ' ');
-
 function HealthShield() {
   return (
     <svg viewBox="0 0 84 84" role="img" aria-label="设备健康防护盾牌">
@@ -80,7 +80,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
     { label: '软件版本', value: node.system.softwareVersion, Icon: Network },
     {
       label: '模型更新时间',
-      value: formatModelUpdatedAt(node.system.lastModelUpdatedAt),
+      value: formatDateTime(node.system.lastModelUpdatedAt),
       Icon: RefreshCw,
     },
   ];

@@ -1,3 +1,5 @@
+import { formatDateTime } from '../../utils/format';
+
 import { Drawer, StatusTag } from '../common';
 import type { BusinessTask, EdgeNodeDetail, ModelDeployment } from '../../types';
 
@@ -60,15 +62,11 @@ export function EdgeDrawers({
               </div>
               <div>
                 <dt>模型更新时间</dt>
-                <dd>{selectedModel.lastUpdated.slice(0, 16).replace('T', ' ')}</dd>
+                <dd>{formatDateTime(selectedModel.lastUpdated)}</dd>
               </div>
               <div>
                 <dt>部署时间</dt>
-                <dd>
-                  {new Date(selectedModel.deployedAt).toLocaleString('zh-CN', {
-                    hour12: false,
-                  })}
-                </dd>
+                <dd>{formatDateTime(selectedModel.deployedAt)}</dd>
               </div>
             </dl>
           </div>
@@ -103,7 +101,7 @@ export function EdgeDrawers({
               </div>
               <div>
                 <dt>更新时间</dt>
-                <dd>{selectedBusinessTask.updatedAt.slice(0, 16).replace('T', ' ')}</dd>
+                <dd>{formatDateTime(selectedBusinessTask.updatedAt)}</dd>
               </div>
             </dl>
           </div>

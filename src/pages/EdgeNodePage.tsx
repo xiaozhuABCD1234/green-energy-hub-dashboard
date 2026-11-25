@@ -13,14 +13,9 @@ import {
 import { StateNotice } from '../components/common';
 import { applyEdgeMetricTick, applyEdgeNodeTick, getEdgeNode } from '../services';
 import type { BusinessTask, EdgeNodeDetail, ModelDeployment } from '../types';
+import { formatDateTime } from '../utils/format';
 import { createBoundedInterval } from '../utils/liveUpdate';
 import '../styles/edge.scss';
-
-const formatUpdatedTime = (value: string): string => {
-  const date = new Date(value);
-  const pad = (part: number): string => String(part).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-};
 
 export function EdgeNodePage() {
   const { nodeId = 'edge-01' } = useParams<{ nodeId: string }>();
@@ -128,7 +123,7 @@ export function EdgeNodePage() {
             <Droplets size={14} />
             湿度 {node.environment.humidityPercent}%
           </span>
-          <span>数据更新于 {formatUpdatedTime(node.lastUpdated)}</span>
+          <span>数据更新于 {formatDateTime(node.lastUpdated, { seconds: true })}</span>
         </footer>
       </div>
 

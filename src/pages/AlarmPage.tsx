@@ -1,3 +1,5 @@
+import { formatDateTime } from '../utils/format';
+
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Eye } from 'lucide-react';
 import { DashboardPanel, Drawer, SectionTitle } from '../components/common';
@@ -68,11 +70,7 @@ export function AlarmPage() {
                   <h3>{alarm.device}</h3>
                   <p>{alarm.cause}</p>
                 </div>
-                <time>
-                  {new Date(alarm.occurredAt).toLocaleString('zh-CN', {
-                    hour12: false,
-                  })}
-                </time>
+                <time>{formatDateTime(alarm.occurredAt)}</time>
                 <span>
                   {locallyAcknowledged
                     ? '已确认（本地演示）'
@@ -105,11 +103,7 @@ export function AlarmPage() {
             <dl className="detail-grid">
               <div>
                 <dt>发生时间</dt>
-                <dd>
-                  {new Date(selected.occurredAt).toLocaleString('zh-CN', {
-                    hour12: false,
-                  })}
-                </dd>
+                <dd>{formatDateTime(selected.occurredAt)}</dd>
               </div>
               <div>
                 <dt>当前状态</dt>

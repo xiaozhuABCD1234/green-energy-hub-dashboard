@@ -1,3 +1,5 @@
+import { formatDateTime } from '../utils/format';
+
 import { useState } from 'react';
 import { BatteryCharging, CloudSun, Gauge, Play } from 'lucide-react';
 import { ConfirmDialog, DashboardPanel, SectionTitle } from '../components/common';
@@ -124,11 +126,7 @@ export function DispatchPage() {
             <ol className="dispatch-log" aria-label="本地模拟操作日志">
               {[...demoDispatches].reverse().map((record) => (
                 <li key={record.id}>
-                  <time dateTime={record.createdAt}>
-                    {new Date(record.createdAt).toLocaleString('zh-CN', {
-                      hour12: false,
-                    })}
-                  </time>
+                  <time dateTime={record.createdAt}>{formatDateTime(record.createdAt)}</time>
                   <strong>{record.deviceName}</strong>
                   <span>{record.strategy}</span>
                   <span>{record.validMinutes} 分钟</span>

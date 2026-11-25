@@ -1,3 +1,5 @@
+import { formatDateTime } from '../../utils/format';
+
 import { Cpu, Layers3 } from 'lucide-react';
 import { StatusTag } from '../common/StatusTag';
 import { taskPriorityLabels } from '../../config/statusLabels';
@@ -150,7 +152,7 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
                   <small>时延</small>
                   <b>{model.latencyMs} ms</b>
                 </span>
-                <time dateTime={model.lastUpdated}>{model.lastUpdated.slice(0, 16).replace('T', ' ')}</time>
+                <time dateTime={model.lastUpdated}>{formatDateTime(model.lastUpdated)}</time>
               </button>
             </li>
           ))}

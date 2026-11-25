@@ -9,9 +9,8 @@ import type {
   SystemSummary,
   TopologyNode,
 } from '../types';
+import { clamp } from '../utils/liveUpdate';
 import { withSimulation, type MockFetchOptions } from './simulation';
-
-const clamp = (value: number, minimum: number, maximum: number): number => Math.min(maximum, Math.max(minimum, value));
 
 export async function getSystemSummary(
   siteId: SiteId = 'enterprise-park',

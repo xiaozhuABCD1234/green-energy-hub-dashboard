@@ -10,6 +10,5 @@ export * from './MetricCard';
 export * from './PageHeader';
 export * from './OverviewTopHeader';
 export * from './SectionTitle';
-export * from './SiteSwitcher';
 export * from './StateNotice';
 export * from './StatusTag';

@@ -329,7 +329,7 @@ describe('auxiliary page interactions', () => {
     expect(log).toHaveTextContent('按预测负荷执行充放电计划');
     expect(log).toHaveTextContent('30 分钟');
     expect(log).toHaveTextContent('DEMO · 未连接真实设备');
-    expect(within(log).getByText(/\d{4}\//)).toBeVisible();
+    expect(within(log).getByText(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/)).toBeVisible();
   });
 
   it('shows complete drawer confirmation and exposes its record in the dispatch log', async () => {
