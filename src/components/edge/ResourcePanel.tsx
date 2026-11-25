@@ -29,7 +29,7 @@ function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
   return (
     <article
       className={cn(
-        'edge-gauge grid justify-items-center gap-[2px] rounded-[10px] border border-border bg-surface-raised px-2.5 pb-2.5 pt-3.5',
+        'edge-gauge grid content-start justify-items-center gap-[2px] rounded-[10px] border border-border bg-surface-raised px-2.5 pb-2.5 pt-3.5',
       )}
       aria-label={`${label} ${value}% ${helper}`}
     >

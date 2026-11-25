@@ -498,3 +498,30 @@ button.campus-device:hover,
   align-items: center;
   gap: 5px;
 }
+
+.energy-topology__grid-live {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 9px;
+  color: var(--app-text-secondary);
+}
+.energy-topology__grid-live header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--app-text);
+}
+.energy-topology__grid-live header i {
+  display: none;
+}
+.energy-topology__grid-live dl {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+.energy-topology__grid-live dl div {
+  gap: 5px;
+}

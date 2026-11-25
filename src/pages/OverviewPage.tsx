@@ -236,7 +236,7 @@ export function OverviewPage() {
         <div
           className={cn(
             'overview-right-column col-start-1 col-end-3 grid grid-cols-[repeat(3,minmax(0,1fr))] min-w-0 gap-4',
-            'min-[1600px]:col-auto min-[1600px]:gap-3',
+            'min-[1600px]:col-span-auto min-[1600px]:col-start-auto min-[1600px]:col-end-auto min-[1600px]:grid-cols-1 min-[1600px]:gap-3',
             'max-[767px]:grid-cols-1',
           )}
         >
