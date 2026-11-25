@@ -11,7 +11,6 @@
     "test:visual": "playwright test",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
-    "capture": "node scripts/capture.mjs",
     "prepare": "husky"
   },
   "dependencies": {
