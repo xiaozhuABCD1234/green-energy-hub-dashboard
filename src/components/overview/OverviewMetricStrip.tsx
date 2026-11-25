@@ -1,4 +1,5 @@
 import type { SystemSummary } from '../../types';
+import { formatDelta, formatFixed } from '../../utils/format';
 
 interface OverviewMetricStripProps {
   summary: SystemSummary;
@@ -24,33 +25,31 @@ const metrics: MetricDefinition[] = [
     label: '在线设备',
     unit: '台',
     comparison: (summary) =>
-      `在线率 ${((summary.onlineDevices / Math.max(summary.totalDevices, 1)) * 100).toFixed(1)}%`,
+      `在线率 ${formatFixed((summary.onlineDevices / Math.max(summary.totalDevices, 1)) * 100)}%`,
   },
   {
     key: 'warningCount',
     label: '告警数量',
     unit: '条',
-    comparison: (summary) => `占设备 ${((summary.warningCount / Math.max(summary.totalDevices, 1)) * 100).toFixed(1)}%`,
+    comparison: (summary) => `占设备 ${formatFixed((summary.warningCount / Math.max(summary.totalDevices, 1)) * 100)}%`,
   },
   {
     key: 'systemEfficiency',
     label: '系统效率',
     unit: '%',
-    comparison: (summary) =>
-      `较 95% 目标 ${summary.systemEfficiency >= 95 ? '+' : ''}${(summary.systemEfficiency - 95).toFixed(1)}%`,
+    comparison: (summary) => `较 95% 目标 ${formatDelta(summary.systemEfficiency - 95)}%`,
   },
   {
     key: 'forecastAccuracy',
     label: '预测准确率',
     unit: '%',
-    comparison: (summary) =>
-      `较 90% 目标 ${summary.forecastAccuracy >= 90 ? '+' : ''}${(summary.forecastAccuracy - 90).toFixed(1)}%`,
+    comparison: (summary) => `较 90% 目标 ${formatDelta(summary.forecastAccuracy - 90)}%`,
   },
   {
     key: 'responseLatencyMs',
     label: '响应延时',
     unit: 'ms',
-    comparison: (summary) => `较 50ms 目标低 ${Math.max(0, 50 - summary.responseLatencyMs)}ms`,
+    comparison: (summary) => `较 50ms 目标低 ${formatFixed(Math.max(0, 50 - summary.responseLatencyMs))}ms`,
   },
 ];
 
