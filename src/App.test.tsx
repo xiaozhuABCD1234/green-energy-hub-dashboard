@@ -58,7 +58,7 @@ describe('application routing and global controls', () => {
     );
 
     await screen.findByText('系统运行概览');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'standard');
     expect(document.querySelector('.dashboard-panel')).toBeTruthy();
   });
 

@@ -77,9 +77,9 @@ export function SettingsPage() {
                 <input
                   type="radio"
                   name="theme"
-                  value="dark"
-                  checked={settings.theme === 'dark'}
-                  onChange={() => setSettings((current) => ({ ...current, theme: 'dark' }))}
+                  value="standard"
+                  checked={settings.theme === 'standard'}
+                  onChange={() => setSettings((current) => ({ ...current, theme: 'standard' }))}
                 />
                 标准浅色
               </label>
@@ -87,9 +87,9 @@ export function SettingsPage() {
                 <input
                   type="radio"
                   name="theme"
-                  value="light"
-                  checked={settings.theme === 'light'}
-                  onChange={() => setSettings((current) => ({ ...current, theme: 'light' }))}
+                  value="contrast"
+                  checked={settings.theme === 'contrast'}
+                  onChange={() => setSettings((current) => ({ ...current, theme: 'contrast' }))}
                 />
                 高对比浅色
               </label>
