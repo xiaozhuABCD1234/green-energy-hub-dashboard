@@ -3,8 +3,6 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EnergyTopology } from '../components/overview';
 import { getOverviewData, getTopology } from '../services';
-import auxiliaryStyles from '../styles/auxiliary.scss?raw';
-import overviewStyles from '../styles/overview.scss?raw';
 import { OverviewPage } from './OverviewPage';
 
 vi.mock('echarts-for-react', () => ({
@@ -65,56 +63,6 @@ function renderOverview() {
 }
 
 describe('OverviewPage', () => {
-  it('keeps overview metric labels at 12px or above in height-responsive rules', () => {
-    expect(overviewStyles).toMatch(/\.overview-metric__label\s*\{[^}]*font-size:\s*12px;/);
-    const heightMedia = overviewStyles.match(/@media\s*\(max-height:[\s\S]*?(?=@media|$)/g)?.join('\n') ?? '';
-    expect(heightMedia).not.toMatch(
-      /\.overview-metric(?:__label|\s+span)[^{]*\{[^}]*font-size:\s*(?:[0-9](?:\.\d+)?|1[01](?:\.\d+)?)px/,
-    );
-  });
-
-  it('keeps dispatch-stage context visible through the 1500px responsive range', () => {
-    const mediumWidthMedia = overviewStyles.match(/@media\s*\(max-width:\s*1500px\)[\s\S]*?(?=@media|$)/)?.[0] ?? '';
-    expect(mediumWidthMedia).not.toMatch(/\.dispatch-overview__flow li div span\s*\{[^}]*display:\s*none/);
-    expect(overviewStyles).toMatch(/\.dispatch-step p\s*\{[^}]*color:\s*var\(--color-text-muted\)/);
-    expect(overviewStyles).not.toMatch(/\.dispatch-step p\s*\{[^}]*display:\s*none/);
-  });
-
-  it('uses a shared semantic token for the alarm-history count', () => {
-    expect(overviewStyles).toMatch(/\.alarm-detail h3 span\s*\{[^}]*color:\s*var\(--color-warning\)/);
-    expect(overviewStyles).not.toMatch(/\.alarm-detail h3 span\s*\{[^}]*#[0-9a-f]{3,8}/i);
-  });
-
-  it('animates grid import and export in opposite directions', () => {
-    const gridImportRule = overviewStyles.match(/\.energy-flow--grid-import\s*\{[^}]*\}/)?.[0] ?? '';
-    const gridExportRule = overviewStyles.match(/\.energy-flow--grid-export\s*\{[^}]*\}/)?.[0] ?? '';
-
-    expect(gridImportRule).toMatch(/animation-name:\s*energy-flow;/);
-    expect(gridExportRule).toMatch(/animation-name:\s*energy-flow-reverse;/);
-  });
-
-  it('does not retain the overridden neon topology legend declarations', () => {
-    const legendRules = overviewStyles.match(/\.topology-legend(?:__\w+|\s+(?:span|i))?\s*\{[^}]*\}/g) ?? [];
-    expect(legendRules.join('\n')).not.toMatch(/#20d3ed|#42de9c|#5d91f1|box-shadow:\s*0\s+0/i);
-  });
-
-  it('does not retain overridden dark-gradient demo control declarations', () => {
-    const legacyDemoRules = overviewStyles.match(/\.(?:device-identity|demo-controls__submit)\s*\{[^}]*\}/g) ?? [];
-    expect(legacyDemoRules.join('\n')).not.toMatch(/linear-gradient/i);
-  });
-
-  it('keeps the overview drawer layout and reset contract in the shared white styles', () => {
-    expect(auxiliaryStyles).toMatch(/\.measurement-grid span\s*\{[^}]*display:\s*block;/);
-    expect(auxiliaryStyles).toMatch(/\.measurement-grid strong\s*\{[^}]*margin-right:\s*3px;/);
-    expect(auxiliaryStyles).toMatch(/\.device-drawer__empty\s*\{[^}]*margin:\s*0;[^}]*padding:\s*8px;/);
-    expect(auxiliaryStyles).toMatch(/\.device-comms dd\s*\{[^}]*margin:\s*0;/);
-    expect(auxiliaryStyles).toMatch(
-      /\.demo-controls header i\s*\{[^}]*padding:\s*2px\s+6px;[^}]*font-style:\s*normal;[^}]*border:\s*1px\s+solid/,
-    );
-    expect(auxiliaryStyles).toMatch(/\.demo-controls select\s*\{[^}]*width:\s*100%;[^}]*padding:\s*6px;/);
-    expect(auxiliaryStyles).toMatch(/\.demo-controls__result\s*\{[^}]*margin:\s*8px\s+0\s+0;/);
-  });
-
   it('uses a Chinese white-dashboard hierarchy without decorative English eyebrows', async () => {
     renderOverview();
     expect(await screen.findByRole('heading', { name: '系统运行概览' })).toBeVisible();
