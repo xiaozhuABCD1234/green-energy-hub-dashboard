@@ -1,0 +1,13 @@
+# 分支兜底：main 禁止直接 push；其余分支必须符合命名规范
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+if [ "$branch" = "main" ]; then
+  echo "✋ main 禁止直接 push：请新建 feature/xxx 等分支，通过 PR 合并。" >&2
+  echo "   （仅首次建立远端仓库时可临时使用 git push --no-verify）" >&2
+  exit 1
+fi
+
+if ! echo "$branch" | grep -Eq '^(feature|fix|hotfix|chore|docs|refactor|perf|test|release)/[a-z0-9]+(-[a-z0-9]+)*$'; then
+  echo "✋ 分支名 '$branch' 不符合规范：应为 feature/xxx、fix/xxx 等（小写、短横线，不含中文）。" >&2
+  exit 1
+fi

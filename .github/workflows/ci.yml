@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (eslint, zero warnings)
+        run: npm run lint
+
+      - name: Format check (prettier)
+        run: npx prettier --check "src/**/*.{ts,tsx,scss}" "*.{ts,js,json,md}"
+
+      - name: Type check + build
+        run: npm run build
+
+      - name: Unit tests (vitest)
+        run: npx vitest run
+
+      # 可视化测试需要 Chrome，CI 中由 Playwright 自行安装浏览器。
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Visual tests (Playwright)
+        run: npm run test:visual
+
+  # PR 中的每个提交信息都必须符合 Conventional Commits
+  commit-lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验提交信息（commitlint）
+        run: npx commitlint --from "origin/${{ github.base_ref }}" --to HEAD --verbose
+
+  # 分支命名兜底：feature/xxx、fix/xxx 等
+  branch-name:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 校验分支命名
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if echo "$BRANCH" | grep -Eq '^(feature|fix|hotfix|chore|docs|refactor|perf|test|release)/[a-z0-9]+(-[a-z0-9]+)*$'; then
+            echo "分支命名合规: $BRANCH"
+          else
+            echo "::error title=分支命名不合规::'$BRANCH' 应为 feature/xxx、fix/xxx 等（小写、短横线，不含中文）"
+            exit 1
+          fi

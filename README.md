@@ -10,6 +10,10 @@
 - ECharts、Lucide React、原生 SVG、SCSS
 - Vitest、Testing Library、Playwright
 
+## Git 工作流
+
+提交信息采用 Conventional Commits（`feat:` / `fix:` …），分支统一 `feature/xxx`、`fix/xxx` 命名，一律通过 PR 合并进 `main`。husky 钩子与 CI 会自动校验，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 环境与安装
 
 需要 Node.js `20.19+` 或 `22.12+`。本次交付验证使用 Node.js `24.20.0`。

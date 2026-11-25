@@ -1,0 +1,2 @@
+# 提交前：只检查本次改动（lint + 格式）
+npm exec lint-staged

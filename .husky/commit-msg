@@ -1,0 +1,2 @@
+# 校验提交信息是否符合 Conventional Commits
+npm exec --no -- commitlint --edit "$1"
