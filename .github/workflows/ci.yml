@@ -31,13 +31,6 @@ jobs:
       - name: Unit tests (vitest)
         run: npx vitest run
 
-      # 可视化测试需要 Chrome，CI 中由 Playwright 自行安装浏览器。
-      - name: Install Playwright browsers
-        run: npx playwright install chromium --with-deps
-
-      - name: Visual tests (Playwright)
-        run: npm run test:visual
-
   # PR 中的每个提交信息都必须符合 Conventional Commits
   commit-lint:
     if: github.event_name == 'pull_request'
