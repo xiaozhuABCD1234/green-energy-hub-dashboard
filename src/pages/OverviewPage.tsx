@@ -157,6 +157,7 @@ export function OverviewPage() {
 
   return (
     <main className="overview-page" aria-label="综合能源总览">
+      <h1 className="visually-hidden">综合能源总览</h1>
       <div className="overview-layout">
         <div className="overview-left-column">
           <DashboardPanel

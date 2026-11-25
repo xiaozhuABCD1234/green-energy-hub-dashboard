@@ -52,7 +52,7 @@ function NotFoundPage() {
   return (
     <main className="not-found-page">
       <span>404</span>
-      <h1>页面未找到</h1>
+      <h2>页面未找到</h2>
       <p>该地址不存在或已被移动，请返回能源总览继续浏览。</p>
       <Link to="/overview">返回首页</Link>
     </main>

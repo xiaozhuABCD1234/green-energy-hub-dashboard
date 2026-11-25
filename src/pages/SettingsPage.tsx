@@ -27,7 +27,7 @@ export function SettingsPage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="系统设置" subtitle="本地场站偏好、刷新周期与界面主题" />
+      <SectionTitle title="系统设置" subtitle="本地场站偏好、刷新周期与界面主题" />
       <DashboardPanel className="auxiliary-panel auxiliary-card settings-panel" title={<h2>工作台偏好</h2>}>
         <form className="settings-form auxiliary-toolbar" onSubmit={submit} onChange={() => setSaved(false)}>
           <label>

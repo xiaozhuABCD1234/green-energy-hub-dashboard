@@ -64,7 +64,7 @@ export function DispatchPage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="智能调控" subtitle="策略编排、确认与本地演示记录" />
+      <SectionTitle title="智能调控" subtitle="策略编排、确认与本地演示记录" />
       <p className="demo-disclaimer" role="note">
         {content.demoDeviceNotice}
       </p>

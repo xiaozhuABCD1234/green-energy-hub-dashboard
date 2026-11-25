@@ -43,7 +43,7 @@ export function AlarmPage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="告警管理" subtitle="告警筛选、原因追踪与本地确认状态" />
+      <SectionTitle title="告警管理" subtitle="告警筛选、原因追踪与本地确认状态" />
       <DashboardPanel
         className="auxiliary-panel auxiliary-card"
         title={<h2>告警事件</h2>}

@@ -32,7 +32,7 @@ export function AnalyticsPage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="数据分析" subtitle="发电、负荷与收益数据对比" />
+      <SectionTitle title="数据分析" subtitle="发电、负荷与收益数据对比" />
       <DashboardPanel className="auxiliary-panel auxiliary-card" title={<h2>能源数据分析</h2>}>
         <div className="analytics-tabs" role="tablist" aria-label="数据分析维度">
           <button

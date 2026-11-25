@@ -95,7 +95,9 @@ describe('application routing and global controls', () => {
     expect(within(overviewNavigation).getByRole('link', { name: '首页' })).toHaveAttribute('aria-current', 'page');
     expect(document.querySelector('.app-layout')).toHaveClass('app-layout--overview-wide');
     expect(document.querySelector('.app-sidebar')).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: '综合能源总览' })).not.toBeInTheDocument();
+    // 总览路由没有共享页头；页面标题由 OverviewPage 内视觉隐藏的 h1 提供。
+    expect(document.querySelector('.app-header')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: '综合能源总览' })).toBeInTheDocument();
     expect(await screen.findByLabelText('场站切换')).toBeVisible();
     expect(screen.getByRole('button', { name: '打开通知' })).toBeVisible();
     expect(screen.getByRole('button', { name: '进入全屏' })).toBeVisible();

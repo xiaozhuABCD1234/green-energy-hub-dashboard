@@ -42,7 +42,7 @@ export function DevicePage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="设备管理" subtitle="设备台账、状态筛选与遥测详情" />
+      <SectionTitle title="设备管理" subtitle="设备台账、状态筛选与遥测详情" />
       <DashboardPanel
         className="auxiliary-panel auxiliary-card"
         title={<h2>设备台账</h2>}

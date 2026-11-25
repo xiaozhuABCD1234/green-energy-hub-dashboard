@@ -41,7 +41,7 @@ export function OperationPage() {
 
   return (
     <main className="auxiliary-page">
-      <SectionTitle as="h1" title="运行监控" subtitle="场站设备遥测与历史趋势 · 展示数据为本地模拟数据" />
+      <SectionTitle title="运行监控" subtitle="场站设备遥测与历史趋势 · 展示数据为本地模拟数据" />
       <div className="auxiliary-grid auxiliary-grid--split">
         <DashboardPanel
           className="auxiliary-panel auxiliary-card"
