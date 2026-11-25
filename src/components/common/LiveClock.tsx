@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { formatDateTime } from '../../utils/format';
+import { cn } from '../../utils/cn';
 
 interface LiveClockProps {
   now?: Date;
+  className?: string;
 }
 
-export function LiveClock({ now: suppliedNow }: LiveClockProps) {
+export function LiveClock({ now: suppliedNow, className }: LiveClockProps) {
   const [now, setNow] = useState(() => suppliedNow ?? new Date());
   useEffect(() => {
     if (suppliedNow) {
@@ -16,7 +18,11 @@ export function LiveClock({ now: suppliedNow }: LiveClockProps) {
     return () => window.clearInterval(timer);
   }, [suppliedNow]);
   return (
-    <time className="live-clock" dateTime={now.toISOString()} aria-label="当前时间">
+    <time
+      className={cn('live-clock whitespace-nowrap text-[12px] text-[#68758a]', className)}
+      dateTime={now.toISOString()}
+      aria-label="当前时间"
+    >
       {formatDateTime(now, { seconds: true })}
     </time>
   );
