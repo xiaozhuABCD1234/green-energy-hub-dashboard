@@ -1,2 +1,2 @@
-export * from './dashboard';
-export * from './edgeNode';
+export * from "./dashboard";
+export * from "./edgeNode";

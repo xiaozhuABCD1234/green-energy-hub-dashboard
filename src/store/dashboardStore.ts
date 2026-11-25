@@ -1,6 +1,13 @@
-import { create } from 'zustand';
-import { getSystemSummary, getTopology } from '../services';
-import type { DeviceDrawerState, DispatchRecord, RefreshSeconds, SiteId, SystemSummary, TopologyNode } from '../types';
+import { create } from "zustand";
+import { getSystemSummary, getTopology } from "../services";
+import type {
+  DeviceDrawerState,
+  DispatchRecord,
+  RefreshSeconds,
+  SiteId,
+  SystemSummary,
+  TopologyNode,
+} from "../types";
 
 interface DashboardState {
   siteId: SiteId;
@@ -21,7 +28,7 @@ interface DashboardState {
 }
 
 export const useDashboardStore = create<DashboardState>((set, get) => ({
-  siteId: 'enterprise-park',
+  siteId: "enterprise-park",
   topology: [],
   refreshSeconds: 10,
   drawer: { open: false },
@@ -32,12 +39,18 @@ export const useDashboardStore = create<DashboardState>((set, get) => ({
     const requestSequence = get().requestSequence + 1;
     set({ siteId, loading: true, error: undefined, requestSequence });
     try {
-      const [summary, topology] = await Promise.all([getSystemSummary(siteId), getTopology(siteId)]);
+      const [summary, topology] = await Promise.all([
+        getSystemSummary(siteId),
+        getTopology(siteId),
+      ]);
       if (get().requestSequence !== requestSequence) return;
       set({ summary, topology, loading: false });
     } catch (error: unknown) {
       if (get().requestSequence !== requestSequence) return;
-      set({ loading: false, error: error instanceof Error ? error.message : '仪表盘数据加载失败' });
+      set({
+        loading: false,
+        error: error instanceof Error ? error.message : "仪表盘数据加载失败",
+      });
     }
   },
   async setSite(siteId) {

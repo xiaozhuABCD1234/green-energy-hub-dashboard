@@ -1,12 +1,13 @@
-export type ProductTier = 'enterprise' | 'pro' | 'lite';
-export type SiteId = 'enterprise-park' | 'pro-campus' | 'lite-farm';
+export type ProductTier = "enterprise" | "pro" | "lite";
+export type SiteId = "enterprise-park" | "pro-campus" | "lite-farm";
 export type RefreshSeconds = 5 | 10 | 30 | 60;
-export type DeviceStatus = 'online' | 'warning' | 'offline' | 'fault';
-export type AlarmLevel = 'info' | 'warning' | 'critical';
-export type GridFlowDirection = 'import' | 'export';
-export type StorageMode = 'charging' | 'discharging';
-export type TopologyKind = 'pv' | 'inverter' | 'pcs' | 'storage' | 'grid' | 'load' | 'edge';
-export type TopologyType = Exclude<TopologyKind, 'pcs'>;
+export type DeviceStatus = "online" | "warning" | "offline" | "fault";
+export type AlarmLevel = "info" | "warning" | "critical";
+export type GridFlowDirection = "import" | "export";
+export type StorageMode = "charging" | "discharging";
+export type TopologyKind =
+  "pv" | "inverter" | "pcs" | "storage" | "grid" | "load" | "edge";
+export type TopologyType = Exclude<TopologyKind, "pcs">;
 
 export interface Site {
   id: SiteId;
@@ -67,7 +68,7 @@ export interface DeviceMeasurements {
 
 export interface DeviceAlarm {
   id: string;
-  level: 'info' | 'warning' | 'critical';
+  level: "info" | "warning" | "critical";
   message: string;
   occurredAt: string;
   acknowledged: boolean;
@@ -100,7 +101,7 @@ export interface DispatchRequest {
 
 export interface DispatchRecord extends DispatchRequest {
   id: string;
-  mode: 'demo';
+  mode: "demo";
   message: string;
   createdAt: string;
 }
@@ -112,7 +113,7 @@ export interface DeviceDrawerState {
 
 export interface OverviewAlarmHistory {
   occurredAt: string;
-  status: 'active' | 'acknowledged' | 'resolved';
+  status: "active" | "acknowledged" | "resolved";
   note: string;
 }
 
@@ -122,7 +123,7 @@ export interface AlarmItem {
   title: string;
   deviceName: string;
   timestamp: string;
-  status: 'unhandled' | 'processing' | 'resolved';
+  status: "unhandled" | "processing" | "resolved";
 }
 
 export interface OverviewAlarm {
@@ -130,7 +131,7 @@ export interface OverviewAlarm {
   level: AlarmLevel;
   device: string;
   occurredAt: string;
-  status: 'active' | 'acknowledged' | 'resolved';
+  status: "active" | "acknowledged" | "resolved";
   cause: string;
   recommendation: string;
   history: OverviewAlarmHistory[];
