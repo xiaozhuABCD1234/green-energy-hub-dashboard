@@ -1,0 +1,88 @@
+/* 绿电芯枢设计令牌 —— Tailwind v4 CSS-first 配置。
+ * 语义变量在 :root 定义、高对比主题经 [data-theme='contrast'] 覆盖；
+ * @theme inline 让 utilities 直接内联 var()，主题切换即时生效。
+ * 迁移期与旧 SCSS 共存：暂不引入 preflight，待 SCSS 全部移除后再评估。 */
+
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/utilities' layer(utilities);
+
+:root {
+  --app-bg: #f3f5f2;
+  --app-surface: #ffffff;
+  --app-surface-raised: #f8faf8;
+  --app-border: #e3e8e4;
+  --app-primary: #167a52;
+  --app-primary-hover: #106843;
+  --app-primary-soft: #e4f4ec;
+  --app-success: #16845b;
+  --app-success-soft: #e3f5ec;
+  --app-warning: #d98a16;
+  --app-warning-soft: #fff3dc;
+  --app-danger: #d94a4a;
+  --app-danger-soft: #fdeaea;
+  --app-info: #3478c9;
+  --app-info-soft: #e9f2fc;
+  --app-text: #171c19;
+  --app-text-secondary: #59635d;
+  --app-text-muted: #8a938e;
+  --app-shadow-panel: 0 1px 2px rgb(23 36 29 / 0.03), 0 6px 18px rgb(23 36 29 / 0.04);
+}
+
+:root[data-theme='contrast'] {
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-raised: #ffffff;
+  --app-border: #b9c4bd;
+  --app-primary: #0d6542;
+  --app-primary-hover: #084c31;
+  --app-primary-soft: #d9efe3;
+  --app-success: #0d6a45;
+  --app-success-soft: #d7efe2;
+  --app-warning: #9a5500;
+  --app-warning-soft: #fff0d1;
+  --app-danger: #b42318;
+  --app-danger-soft: #fce2df;
+  --app-info: #145a9c;
+  --app-info-soft: #deebfa;
+  --app-text: #101513;
+  --app-text-secondary: #37413b;
+  --app-text-muted: #5c665f;
+  --app-shadow-panel: 0 1px 2px rgb(23 36 29 / 0.08), 0 4px 12px rgb(23 36 29 / 0.08);
+}
+
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-surface-raised: var(--app-surface-raised);
+  --color-border: var(--app-border);
+  --color-primary: var(--app-primary);
+  --color-primary-hover: var(--app-primary-hover);
+  --color-primary-soft: var(--app-primary-soft);
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-warning: var(--app-warning);
+  --color-warning-soft: var(--app-warning-soft);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-info: var(--app-info);
+  --color-info-soft: var(--app-info-soft);
+  --color-text: var(--app-text);
+  --color-text-secondary: var(--app-text-secondary);
+  --color-text-muted: var(--app-text-muted);
+  --shadow-panel: var(--app-shadow-panel);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-sans: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+/* 迁移完成、移除 global.scss 后由本文件的 @layer base 接管基础样式。 */
+@layer base {
+  body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--app-text);
+    background: var(--app-bg);
+    font-family: var(--font-sans);
+  }
+}
