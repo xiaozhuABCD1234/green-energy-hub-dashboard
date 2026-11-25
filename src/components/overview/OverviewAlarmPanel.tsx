@@ -1,19 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { alarmLevelLabels, alarmStatusLabels } from '../../config/statusLabels';
 import type { OverviewAlarm } from '../../types';
 import { useOverlayFocusTrap } from '../common/useOverlayFocusTrap';
-
-const levelLabels: Record<OverviewAlarm['level'], string> = {
-  info: '提示',
-  warning: '告警',
-  critical: '严重',
-};
-
-const statusLabels: Record<OverviewAlarm['status'], string> = {
-  active: '待处理',
-  acknowledged: '处理中',
-  resolved: '已恢复',
-};
 
 export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
   const [selectedId, setSelectedId] = useState<string>();
@@ -35,11 +24,11 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
             aria-label={`查看${alarm.cause}详情`}
             onClick={() => setSelectedId(alarm.id)}
           >
-            <span className="overview-alarm-row__level">{levelLabels[alarm.level]}</span>
+            <span className="overview-alarm-row__level">{alarmLevelLabels[alarm.level]}</span>
             <strong>{alarm.device}</strong>
             <span>{alarm.cause}</span>
             <span className={`overview-alarm-row__status overview-alarm-row__status--${alarm.status}`}>
-              {statusLabels[alarm.status]}
+              {alarmStatusLabels[alarm.status]}
             </span>
             <time dateTime={alarm.occurredAt}>{alarm.occurredAt.slice(11, 16)}</time>
           </button>

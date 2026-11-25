@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Eye } from 'lucide-react';
 import { DashboardPanel, Drawer, SectionTitle } from '../components/common';
+import { alarmLevelLabels } from '../config/statusLabels';
 import { getOverviewData } from '../services';
 import { useDashboardStore } from '../store';
 import type { OverviewAlarm } from '../types';
 
 type AlarmLevel = 'all' | OverviewAlarm['level'];
-
-const levelLabels: Record<OverviewAlarm['level'], string> = {
-  info: '提示',
-  warning: '警告',
-  critical: '严重',
-};
 
 export function AlarmPage() {
   const siteId = useDashboardStore((state) => state.siteId);
@@ -68,7 +63,7 @@ export function AlarmPage() {
             const locallyAcknowledged = acknowledged.has(alarm.id);
             return (
               <article className={`alarm-row alarm-row--${alarm.level}`} key={alarm.id}>
-                <span className="alarm-row__level">{levelLabels[alarm.level]}</span>
+                <span className="alarm-row__level">{alarmLevelLabels[alarm.level]}</span>
                 <div>
                   <h3>{alarm.device}</h3>
                   <p>{alarm.cause}</p>
@@ -103,7 +98,7 @@ export function AlarmPage() {
           <div className="detail-stack">
             <div className="alarm-detail-heading">
               <span className={`alarm-row__level alarm-row__level--${selected.level}`}>
-                {levelLabels[selected.level]}
+                {alarmLevelLabels[selected.level]}
               </span>
               <h3>{selected.device}</h3>
             </div>

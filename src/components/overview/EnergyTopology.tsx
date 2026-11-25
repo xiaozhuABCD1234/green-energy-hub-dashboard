@@ -9,6 +9,7 @@ import {
   UtilityPole,
   Zap,
 } from 'lucide-react';
+import { deviceStatusLabels } from '../../config/statusLabels';
 import type { OverviewAssets, OverviewEnvironment, TopologyNode } from '../../types';
 
 interface EnergyTopologyProps {
@@ -27,13 +28,6 @@ interface CampusDeviceProps {
   onSelect: EnergyTopologyProps['onSelect'];
 }
 
-const statusLabels: Record<TopologyNode['status'], string> = {
-  online: '在线',
-  warning: '注意',
-  offline: '离线',
-  fault: '故障',
-};
-
 const formatNodeValue = (node?: TopologyNode): string =>
   !node || node.value === undefined ? '运行正常' : `${node.value.toLocaleString('zh-CN')} ${node.unit ?? ''}`.trim();
 
@@ -48,7 +42,9 @@ function CampusDevice({ className, icon: Icon, label, value, node, onSelect }: C
         <small>{value ?? formatNodeValue(node)}</small>
       </span>
       {node && (
-        <em className={`campus-device__status campus-device__status--${node.status}`}>{statusLabels[node.status]}</em>
+        <em className={`campus-device__status campus-device__status--${node.status}`}>
+          {deviceStatusLabels[node.status]}
+        </em>
       )}
     </>
   );
@@ -284,7 +280,7 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
               <small>{assets.edgeLatencyMs} ms · 查看节点</small>
             </span>
             <em className={`campus-device__status campus-device__status--${edgeNode.status}`}>
-              {statusLabels[edgeNode.status]}
+              {deviceStatusLabels[edgeNode.status]}
             </em>
           </Link>
         )}

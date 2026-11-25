@@ -1,17 +1,7 @@
 import { forwardRef, type Ref } from 'react';
-import {
-  Bell,
-  ChartNoAxesCombined,
-  ChevronLeft,
-  ChevronRight,
-  Cpu,
-  House,
-  MonitorCog,
-  PanelsTopLeft,
-  Settings,
-  X,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { navigationEntries } from '../../config/navigation';
 
 interface AppSidebarProps {
   collapsed: boolean;
@@ -19,16 +9,6 @@ interface AppSidebarProps {
   onToggleCollapsed: () => void;
   onCloseMobile: () => void;
 }
-
-const navigation = [
-  { to: '/overview', label: '综合能源总览', icon: House },
-  { to: '/operation', label: '运行监控', icon: MonitorCog },
-  { to: '/dispatch', label: '智能调控', icon: Cpu },
-  { to: '/devices', label: '设备管理', icon: PanelsTopLeft },
-  { to: '/analytics', label: '数据分析', icon: ChartNoAxesCombined },
-  { to: '/alarms', label: '告警管理', icon: Bell },
-  { to: '/settings', label: '系统设置', icon: Settings },
-] as const;
 
 export const AppSidebar = forwardRef(function AppSidebar(
   { collapsed, mobileOpen, onToggleCollapsed, onCloseMobile }: AppSidebarProps,
@@ -51,7 +31,7 @@ export const AppSidebar = forwardRef(function AppSidebar(
       </NavLink>
 
       <nav className="app-sidebar__navigation" aria-label="主导航">
-        {navigation.map(({ to, label, icon: Icon }) => (
+        {navigationEntries.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

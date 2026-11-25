@@ -1,5 +1,6 @@
 import { Cpu, Layers3 } from 'lucide-react';
 import { StatusTag } from '../common/StatusTag';
+import { taskPriorityLabels } from '../../config/statusLabels';
 import type { EdgeNodeDetail, ModelDeployment } from '../../types';
 import { DashboardPanel } from '../common';
 
@@ -24,7 +25,6 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
   const runningCount = node.models.filter((model) => model.status === 'running').length;
   const updatingCount = node.models.filter((model) => model.status === 'updating').length;
   const stoppedCount = node.models.filter((model) => model.status === 'stopped').length;
-  const priorityLabels = { high: '高', medium: '中', low: '低' } as const;
 
   return (
     <DashboardPanel
@@ -80,7 +80,7 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
                     <td>{task.model}</td>
                     <td>
                       <span className={`edge-task-priority edge-task-priority--${task.priority}`}>
-                        {priorityLabels[task.priority]}
+                        {taskPriorityLabels[task.priority]}
                       </span>
                     </td>
                     <td>
