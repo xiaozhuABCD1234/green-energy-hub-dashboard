@@ -6,7 +6,6 @@ export type AlarmLevel = 'info' | 'warning' | 'critical';
 export type GridFlowDirection = 'import' | 'export';
 export type StorageMode = 'charging' | 'discharging';
 export type TopologyKind = 'pv' | 'inverter' | 'pcs' | 'storage' | 'grid' | 'load' | 'edge';
-export type TopologyType = Exclude<TopologyKind, 'pcs'>;
 
 export interface Site {
   id: SiteId;
@@ -22,8 +21,6 @@ export interface SystemSummary {
   totalDevices: number;
   onlineDevices: number;
   warningCount: number;
-  /** Compatibility field retained for existing notification and route consumers. */
-  alarmCount: number;
   systemEfficiency: number;
   forecastAccuracy: number;
   responseLatencyMs: number;
@@ -41,8 +38,6 @@ export interface SystemSummary {
 export interface TopologyNode {
   id: string;
   name: string;
-  type: TopologyType;
-  /** Compatibility discriminator used by the existing campus renderer. */
   kind: TopologyKind;
   status: DeviceStatus;
   x: number;

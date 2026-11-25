@@ -11,7 +11,6 @@ vi.mock('echarts-for-react', () => ({
 const inverterDetail: DeviceDetail = {
   id: 'inverter-a',
   name: '逆变器 A',
-  type: 'inverter',
   kind: 'inverter',
   status: 'online',
   x: 124,

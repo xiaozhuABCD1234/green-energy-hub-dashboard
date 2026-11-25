@@ -20,16 +20,11 @@ export async function getSystemSummary(siteId: SiteId = 'enterprise-park'): Prom
 export function applySummaryTick(summary: SystemSummary, random: () => number = Math.random): SystemSummary {
   const nudge = (amount: number): number => (random() * 2 - 1) * amount;
   const onlineDevices = clamp(Math.round(summary.onlineDevices + nudge(1)), 0, summary.totalDevices);
-  const warningCount = clamp(
-    Math.round((summary.warningCount ?? summary.alarmCount) + nudge(1)),
-    0,
-    summary.totalDevices - onlineDevices,
-  );
+  const warningCount = clamp(Math.round(summary.warningCount + nudge(1)), 0, summary.totalDevices - onlineDevices);
   return {
     ...summary,
     onlineDevices,
     warningCount,
-    alarmCount: warningCount,
     systemEfficiency: Number(clamp(summary.systemEfficiency + nudge(0.3), 80, 99.5).toFixed(1)),
     forecastAccuracy: Number(clamp(summary.forecastAccuracy + nudge(0.4), 75, 98).toFixed(1)),
     responseLatencyMs: Number(clamp(summary.responseLatencyMs + nudge(4), 12, 250).toFixed(1)),

@@ -145,7 +145,7 @@ describe('edge responsive layout contract', () => {
     ).toBeGreaterThanOrEqual(12);
   });
 
-  it('renders inference model, progress, and elapsed aliases supplied by the service', async () => {
+  it('renders the task model name and elapsed duration straight from the service', async () => {
     const node = await getEdgeNode('edge-01');
     if (!node) throw new Error('edge-01 fixture missing');
     const aliasedNode = structuredClone(node);
@@ -154,7 +154,6 @@ describe('edge responsive layout contract', () => {
     aliasedNode.inferenceTasks[0] = {
       ...firstTask,
       model: 'Section11-Alias-Model',
-      progress: 64.2,
       successRatePercent: 99.1,
       elapsed: '99:59',
     };

@@ -29,7 +29,6 @@ const summaries: Record<SiteId, SystemSummary> = {
     totalDevices: 128,
     onlineDevices: 121,
     warningCount: 2,
-    alarmCount: 2,
     systemEfficiency: 96.4,
     forecastAccuracy: 92.7,
     responseLatencyMs: 36,
@@ -50,7 +49,6 @@ const summaries: Record<SiteId, SystemSummary> = {
     totalDevices: 36,
     onlineDevices: 35,
     warningCount: 1,
-    alarmCount: 1,
     systemEfficiency: 94.2,
     forecastAccuracy: 92.4,
     responseLatencyMs: 26,
@@ -71,7 +69,6 @@ const summaries: Record<SiteId, SystemSummary> = {
     totalDevices: 72,
     onlineDevices: 70,
     warningCount: 1,
-    alarmCount: 1,
     systemEfficiency: 95.4,
     forecastAccuracy: 94.1,
     responseLatencyMs: 21,
@@ -91,7 +88,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'pv-a',
     name: '光伏阵列 A',
-    type: 'pv',
     kind: 'pv',
     status: 'online',
     x: 22,
@@ -107,7 +103,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'pv-b',
     name: '光伏阵列 B',
-    type: 'pv',
     kind: 'pv',
     status: 'online',
     x: 336,
@@ -123,7 +118,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'pv-c',
     name: '光伏阵列 C',
-    type: 'pv',
     kind: 'pv',
     status: 'online',
     x: 650,
@@ -139,7 +133,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'inverter-a',
     name: '逆变器 A',
-    type: 'inverter',
     kind: 'inverter',
     status: 'online',
     x: 124,
@@ -155,7 +148,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'inverter-b',
     name: '逆变器 B',
-    type: 'inverter',
     kind: 'inverter',
     status: 'online',
     x: 438,
@@ -171,7 +163,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'inverter-c',
     name: '逆变器 C',
-    type: 'inverter',
     kind: 'inverter',
     status: 'online',
     x: 752,
@@ -187,7 +178,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'storage-pcs',
     name: '储能 PCS',
-    type: 'storage',
     kind: 'pcs',
     status: 'online',
     x: 326,
@@ -203,7 +193,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'storage-battery',
     name: '储能电池',
-    type: 'storage',
     kind: 'storage',
     status: 'online',
     x: 414,
@@ -219,7 +208,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'smart-load',
     name: '智慧负荷中心',
-    type: 'load',
     kind: 'load',
     status: 'warning',
     x: 574,
@@ -235,7 +223,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'grid-point',
     name: '智能并网点',
-    type: 'grid',
     kind: 'grid',
     status: 'online',
     x: 758,
@@ -251,7 +238,6 @@ const enterpriseTopology: TopologyNode[] = [
   {
     id: 'edge-01',
     name: '边缘 AI 节点',
-    type: 'edge',
     kind: 'edge',
     status: 'online',
     x: 218,
@@ -270,7 +256,6 @@ const liteTopology: TopologyNode[] = [
   {
     id: 'pv-lite-a',
     name: '光伏组串 A',
-    type: 'pv',
     kind: 'pv',
     status: 'online',
     x: 100,
@@ -286,7 +271,6 @@ const liteTopology: TopologyNode[] = [
   {
     id: 'storage-lite',
     name: '农场储能柜',
-    type: 'storage',
     kind: 'storage',
     status: 'online',
     x: 420,
@@ -302,7 +286,6 @@ const liteTopology: TopologyNode[] = [
   {
     id: 'grid-lite',
     name: '农网接入点',
-    type: 'grid',
     kind: 'grid',
     status: 'online',
     x: 760,
@@ -318,7 +301,6 @@ const liteTopology: TopologyNode[] = [
   {
     id: 'edge-lite-01',
     name: '轻量边缘网关',
-    type: 'edge',
     kind: 'edge',
     status: 'online',
     x: 218,
@@ -337,7 +319,6 @@ const proTopology: TopologyNode[] = [
   {
     id: 'pv-pro-a',
     name: '教学楼光伏阵列',
-    type: 'pv',
     kind: 'pv',
     status: 'online',
     x: 100,
@@ -353,7 +334,6 @@ const proTopology: TopologyNode[] = [
   {
     id: 'storage-pro',
     name: '校园储能站',
-    type: 'storage',
     kind: 'storage',
     status: 'online',
     x: 420,
@@ -369,7 +349,6 @@ const proTopology: TopologyNode[] = [
   {
     id: 'grid-pro',
     name: '校园并网点',
-    type: 'grid',
     kind: 'grid',
     status: 'online',
     x: 760,
@@ -385,7 +364,6 @@ const proTopology: TopologyNode[] = [
   {
     id: 'edge-pro-01',
     name: '校园边缘网关',
-    type: 'edge',
     kind: 'edge',
     status: 'online',
     x: 218,

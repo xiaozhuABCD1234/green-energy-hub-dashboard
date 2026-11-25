@@ -197,7 +197,7 @@ export function OverviewPage() {
             <DeviceStatusPanel
               total={activeSummary?.totalDevices ?? 0}
               online={activeSummary?.onlineDevices ?? 0}
-              warnings={activeSummary?.warningCount ?? activeSummary?.alarmCount ?? 0}
+              warnings={activeSummary?.warningCount ?? 0}
             />
           </DashboardPanel>
         </div>
@@ -259,7 +259,7 @@ export function OverviewPage() {
             action={
               <Link className="notification-link" to="/alarms?view=notifications" aria-label="查看告警通知">
                 <Bell size={15} />
-                <span>{activeSummary?.alarmCount ?? 0}</span>
+                <span>{activeSummary?.warningCount ?? 0}</span>
               </Link>
             }
           >

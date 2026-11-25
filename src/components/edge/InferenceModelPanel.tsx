@@ -68,9 +68,7 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
             </thead>
             <tbody>
               {node.inferenceTasks.slice(0, 5).map((task) => {
-                const model =
-                  node.models.find((candidate) => candidate.id === task.modelId) ??
-                  node.models.find((candidate) => candidate.name === task.model);
+                const model = node.models.find((candidate) => candidate.name === task.model);
                 return (
                   <tr key={task.id}>
                     <td>

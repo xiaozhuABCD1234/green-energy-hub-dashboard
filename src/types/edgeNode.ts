@@ -28,16 +28,15 @@ export interface ResourceUsage {
 export interface InferenceTask {
   id: string;
   name: string;
+  /** 模型名称，对应 ModelDeployment.name */
   model: string;
   status: TaskStatus;
   priority: TaskPriority;
-  progress: number;
   successRatePercent: number;
+  /** 展示用运行时长（mm:ss） */
   elapsed: string;
-  elapsedSeconds: number;
   throughputPerMinute: number;
   latencyMs: number;
-  modelId: string;
   progressPercent: number;
   startedAt: string;
 }

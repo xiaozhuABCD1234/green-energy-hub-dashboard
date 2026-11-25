@@ -56,18 +56,17 @@ describe('edgeNodeService strict contracts', () => {
     const node = await readNode();
 
     expect(
-      node.inferenceTasks.map(({ model, progress, elapsed }) => ({
+      node.inferenceTasks.map(({ model, elapsed }) => ({
         model,
-        progress,
         elapsed,
       })),
     ).toEqual([
-      { model: 'PV-Inspect-v2.1', progress: 72.4, elapsed: '08:42' },
-      { model: 'PV-PowerPred-v1.2', progress: 98, elapsed: '05:18' },
-      { model: 'Inv-Status-v1.4', progress: 18.2, elapsed: '02:15' },
-      { model: 'Inv-Status-v1.4', progress: 88.1, elapsed: '04:06' },
-      { model: 'LoadPred-v1.1', progress: 100, elapsed: '12:06' },
-      { model: 'PV-Inspect-v2.1', progress: 43.5, elapsed: '01:23' },
+      { model: 'PV-Inspect-v2.1', elapsed: '08:42' },
+      { model: 'PV-PowerPred-v1.2', elapsed: '05:18' },
+      { model: 'Inv-Status-v1.4', elapsed: '02:15' },
+      { model: 'Inv-Status-v1.4', elapsed: '04:06' },
+      { model: 'LoadPred-v1.1', elapsed: '12:06' },
+      { model: 'PV-Inspect-v2.1', elapsed: '01:23' },
     ]);
   });
 

@@ -32,7 +32,7 @@ describe('dashboard service contract', () => {
     expect(ticked.responseLatencyMs).toBeGreaterThanOrEqual(12);
     expect(ticked.responseLatencyMs).toBe(40);
     expect(ticked.onlineDevices).toBeLessThanOrEqual(ticked.totalDevices);
-    expect(ticked.warningCount).toBe(ticked.alarmCount);
+    expect(ticked.warningCount).toBeLessThanOrEqual(ticked.totalDevices - ticked.onlineDevices);
   });
 
   it('publishes the exact Enterprise value cards and typed energy-flow modes', async () => {
@@ -70,7 +70,7 @@ describe('dashboard service contract', () => {
 
     nodes.forEach((node) => {
       expect(node).toMatchObject({
-        type: expect.stringMatching(/^(pv|inverter|storage|load|grid|edge)$/),
+        kind: expect.stringMatching(/^(pv|inverter|pcs|storage|load|grid|edge)$/),
         x: expect.any(Number),
         y: expect.any(Number),
         powerKw: expect.any(Number),
@@ -200,7 +200,7 @@ describe('dashboard service contract', () => {
     expect(summary).toMatchObject({
       totalDevices: 128,
       onlineDevices: 121,
-      alarmCount: 2,
+      warningCount: 2,
       systemEfficiency: 96.4,
       forecastAccuracy: 92.7,
       responseLatencyMs: 36,
@@ -387,18 +387,18 @@ describe('dashboard service contract', () => {
       { name: '协同调控', status: 'idle', taskCount: 0, progressPercent: 0 },
     ]);
     expect(
-      node?.inferenceTasks.map(({ name, priority, elapsedSeconds }) => ({
+      node?.inferenceTasks.map(({ name, priority, elapsed }) => ({
         name,
         priority,
-        elapsedSeconds,
+        elapsed,
       })),
     ).toEqual([
-      { name: '光伏缺陷识别', priority: 'high', elapsedSeconds: 522 },
-      { name: '光伏功率预测', priority: 'high', elapsedSeconds: 318 },
-      { name: '储能策略优化', priority: 'medium', elapsedSeconds: 135 },
-      { name: '逆变器状态诊断', priority: 'high', elapsedSeconds: 246 },
-      { name: '园区负荷预测', priority: 'medium', elapsedSeconds: 726 },
-      { name: '图像质量评估', priority: 'low', elapsedSeconds: 83 },
+      { name: '光伏缺陷识别', priority: 'high', elapsed: '08:42' },
+      { name: '光伏功率预测', priority: 'high', elapsed: '05:18' },
+      { name: '储能策略优化', priority: 'medium', elapsed: '02:15' },
+      { name: '逆变器状态诊断', priority: 'high', elapsed: '04:06' },
+      { name: '园区负荷预测', priority: 'medium', elapsed: '12:06' },
+      { name: '图像质量评估', priority: 'low', elapsed: '01:23' },
     ]);
     expect(node?.models.map((model) => `${model.name} ${model.version}`)).toEqual([
       'PV-Inspect-v2.1 v2.1.0',
