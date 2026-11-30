@@ -190,7 +190,7 @@ export function DeviceDetailDrawer({
                 <div>
                   <h3 className="m-0 mt-[2px] text-[14px] text-text">演示控制</h3>
                 </div>
-                <i className="not-italic rounded-[2px] border border-[#f5dfb8] px-1.5 py-[2px] text-[12px] text-[#8a5910]">
+                <i className="not-italic rounded-[2px] border border-warning/40 px-1.5 py-[2px] text-[12px] text-warning">
                   仅模拟
                 </i>
               </header>
@@ -200,7 +200,7 @@ export function DeviceDetailDrawer({
                   <select
                     value={strategy}
                     onChange={(event) => setStrategy(event.target.value)}
-                    className="min-h-[36px] w-full rounded-sm border border-border bg-white p-1.5 text-[13px] text-text"
+                    className="min-h-[36px] w-full rounded-sm border border-border bg-surface p-1.5 text-[13px] text-text"
                   >
                     <option>削峰填谷</option>
                     <option>光伏消纳优先</option>
@@ -212,7 +212,7 @@ export function DeviceDetailDrawer({
                   <select
                     value={validMinutes}
                     onChange={(event) => setValidMinutes(Number(event.target.value))}
-                    className="min-h-[36px] w-full rounded-sm border border-border bg-white p-1.5 text-[13px] text-text"
+                    className="min-h-[36px] w-full rounded-sm border border-border bg-surface p-1.5 text-[13px] text-text"
                   >
                     <option value={15}>15 分钟</option>
                     <option value={30}>30 分钟</option>
@@ -222,7 +222,7 @@ export function DeviceDetailDrawer({
               </div>
               <button
                 type="button"
-                className="demo-controls__submit mt-[9px] min-h-[36px] w-full rounded-sm border border-primary bg-primary p-2 text-[13px] text-white"
+                className="demo-controls__submit mt-[9px] min-h-[36px] w-full rounded-sm border border-primary-strong bg-primary-strong p-2 text-[13px] text-white"
                 onClick={() => setConfirmOpen(true)}
               >
                 模拟下发策略

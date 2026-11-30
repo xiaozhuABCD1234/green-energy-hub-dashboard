@@ -69,7 +69,7 @@ export function DispatchPage() {
         <SectionTitle title="智能调控" subtitle="策略编排、确认与本地演示记录" />
       </div>
       <p
-        className="demo-disclaimer mb-4 rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]"
+        className="demo-disclaimer mb-4 rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning"
         role="note"
       >
         {content.demoDeviceNotice}
@@ -103,12 +103,12 @@ export function DispatchPage() {
                   </div>
                 </dl>
                 <p className="m-0 min-h-[40px] text-[13px] leading-[1.6] text-text-secondary">{task.strategy}</p>
-                <small className="mb-0 mt-1 block min-h-[38px] text-[12px] text-[#8a5910]">
+                <small className="mb-0 mt-1 block min-h-[38px] text-[12px] text-warning">
                   {content.demoDeviceNotice}
                 </small>
                 <button
                   type="button"
-                  className="mt-3 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary bg-primary px-[13px] py-[7px] font-semibold text-white"
+                  className="mt-3 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary-strong bg-primary-strong px-[13px] py-[7px] font-semibold text-white"
                   onClick={() => setSelected(task)}
                 >
                   <Play size={15} />
@@ -150,9 +150,7 @@ export function DispatchPage() {
                   <strong>{record.deviceName}</strong>
                   <span className="text-text-secondary">{record.strategy}</span>
                   <span className="text-text-secondary">{record.validMinutes} 分钟</span>
-                  <b className="text-[12px] font-semibold text-[#8a5910]">
-                    {record.mode.toUpperCase()} · 未连接真实设备
-                  </b>
+                  <b className="text-[12px] font-semibold text-warning">{record.mode.toUpperCase()} · 未连接真实设备</b>
                 </li>
               ))}
             </ol>
@@ -186,7 +184,7 @@ export function DispatchPage() {
             </div>
           ))}
         </dl>
-        <p className="demo-disclaimer rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]">
+        <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning">
           {content.demoDeviceNotice}
         </p>
       </ConfirmDialog>

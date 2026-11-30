@@ -41,7 +41,7 @@ const chartOption = (
     show: true,
     top: 1,
     right: 6,
-    textStyle: { color: '#59635d', fontSize: 12 },
+    textStyle: { color: '#9db4d8', fontSize: 12 },
     itemWidth: 14,
     itemHeight: 2,
   },
@@ -102,7 +102,7 @@ export function EdgeTrendGrid({
   const labels = createRangeLabels(count, hours, updatedAt);
   const onlineStatus = trends.onlineDevices.map((value) => (value > 0 ? 1 : 0));
   return (
-    <section className="edge-trend-region mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
+    <section className="edge-trend-region hud-panel mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
       <header className="mb-[13px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <h2 className="m-0 text-[18px] text-text">趋势监控</h2>
@@ -128,7 +128,7 @@ export function EdgeTrendGrid({
           title={`推理时延趋势（${rangeLabel}）`}
           summary={`推理时延趋势，${rangeLabel} ${trends.latencyMs.length} 个数据点，单位毫秒`}
           option={chartOption(
-            [lineSeries('时延 ms', trends.latencyMs, chartColors.primary, 'rgba(22, 132, 91, .12)')],
+            [lineSeries('时延 ms', trends.latencyMs, chartColors.primary, 'rgba(56, 189, 248, .12)')],
             labels,
           )}
         />
@@ -136,7 +136,7 @@ export function EdgeTrendGrid({
           title={`推理吞吐量趋势（${rangeLabel}）`}
           summary={`推理吞吐量趋势，${rangeLabel} ${trends.throughputPerSecond.length} 个数据点，单位次每秒`}
           option={chartOption(
-            [lineSeries('吞吐 FPS', trends.throughputPerSecond, chartColors.info, 'rgba(52, 120, 201, .10)')],
+            [lineSeries('吞吐 FPS', trends.throughputPerSecond, chartColors.info, 'rgba(96, 165, 250, .12)')],
             labels,
           )}
         />

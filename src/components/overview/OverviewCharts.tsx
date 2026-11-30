@@ -52,7 +52,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
             right: 112,
             itemWidth: 17,
             itemHeight: 2,
-            textStyle: { color: '#5f6a64', fontSize: 11 },
+            textStyle: { color: '#9db4d8', fontSize: 11 },
           },
           grid: { left: 42, right: 10, top: 33, bottom: 24 },
           xAxis: {
@@ -64,7 +64,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
           yAxis: {
             type: 'value',
             name: 'kW',
-            nameTextStyle: { color: '#7a847e', fontSize: 11 },
+            nameTextStyle: { color: '#8fa8cf', fontSize: 11 },
             ...lightChartAxisStyle,
           },
           series: [
@@ -80,10 +80,10 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
                 symbol: 'none',
                 label: {
                   formatter: '当前时间',
-                  color: '#68736d',
+                  color: '#b6c8e8',
                   fontSize: 10,
                 },
-                lineStyle: { color: '#aeb8b2', type: 'dashed', width: 1 },
+                lineStyle: { color: '#5b79a8', type: 'dashed', width: 1 },
                 data: [{ name: '当前时间', xAxis: currentTime }],
               },
             },
@@ -161,7 +161,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
               center: ['35%', '50%'],
               data: data.map(({ name, value }) => ({ name, value })),
               label: { show: false },
-              itemStyle: { borderColor: '#ffffff', borderWidth: 2 },
+              itemStyle: { borderColor: '#0c1f45', borderWidth: 2 },
             },
           ],
           graphic: [
@@ -171,7 +171,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
               top: '42%',
               style: {
                 text: String(total),
-                fill: '#171c19',
+                fill: '#e9f2ff',
                 fontSize: 18,
                 fontWeight: 700,
               },
@@ -205,7 +205,7 @@ export function GenerationChart({ data }: { data: TrendPoint[] }) {
     value: item.value,
     itemStyle: {
       borderRadius: [3, 3, 0, 0],
-      color: index === data.length - 1 ? chartColors.primary : '#91bdaa',
+      color: index === data.length - 1 ? chartColors.primary : '#3b6398',
     },
   }));
   return (

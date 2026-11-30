@@ -23,7 +23,7 @@ export function AppLayout() {
   return (
     <div
       className={cn(
-        'app-layout grid min-h-screen grid-cols-[196px_minmax(0,1fr)] bg-bg',
+        'app-layout grid min-h-screen grid-cols-[196px_minmax(0,1fr)]',
         'max-lg:block',
         collapsed && 'is-sidebar-collapsed grid-cols-[72px_minmax(0,1fr)]',
         isOverview && 'app-layout--overview-wide block',
@@ -40,7 +40,7 @@ export function AppLayout() {
 
           <Dialog.Root open={mobileOpen} onOpenChange={(open) => !open && closeMobileMenu()}>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 hidden bg-[rgba(15,23,42,0.22)] max-lg:block" />
+              <Dialog.Overlay className="fixed inset-0 z-40 hidden bg-[rgba(2,8,20,0.62)] max-lg:block" />
               <Dialog.Content
                 aria-label="导航菜单"
                 className="fixed inset-y-0 left-0 z-50 hidden w-[196px] max-lg:block"
@@ -60,7 +60,7 @@ export function AppLayout() {
 
           <button
             ref={menuButtonRef}
-            className="mobile-menu-button ml-3 mt-2.5 hidden size-[42px] items-center justify-center rounded-md border border-border bg-white text-[#253047] max-lg:inline-flex"
+            className="mobile-menu-button ml-3 mt-2.5 hidden size-[42px] items-center justify-center rounded-md border border-border bg-surface text-text max-lg:inline-flex"
             type="button"
             aria-label="打开菜单"
             aria-controls="app-sidebar"

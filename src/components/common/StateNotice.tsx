@@ -22,7 +22,7 @@ export function StateNotice({ type, title, description, action }: StateNoticePro
       {action && (
         <button
           type="button"
-          className="mt-3 inline-flex min-h-[36px] items-center rounded-sm border border-border bg-white px-3 text-[13px] text-text-secondary"
+          className="mt-3 inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface px-3 text-[13px] text-text-secondary"
           onClick={action}
         >
           重试

@@ -107,7 +107,7 @@ export function DevicePage() {
                   <td className="border-b border-border p-3">
                     <button
                       type="button"
-                      className="inline-flex min-h-[32px] items-center gap-1 rounded-sm border border-border bg-white px-[9px] py-[5px] text-primary"
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-sm border border-border bg-surface px-[9px] py-[5px] text-primary"
                       aria-label={`查看${device.name}详情`}
                       onClick={() => void openDetail(device.id)}
                     >
@@ -159,7 +159,7 @@ export function DevicePage() {
                 </div>
               ))}
             </dl>
-            <p className="demo-disclaimer rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]">
+            <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning">
               以上为本地模拟遥测，不代表真实设备状态。
             </p>
           </div>

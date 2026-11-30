@@ -16,7 +16,7 @@ export function PageHeader({ title, subtitle, leading, status, actions, classNam
       className={cn(
         // 共享页头基础样式；边框/阴影等由调用方（app-header / edge-page-header）补充。
         'page-header flex items-center justify-between gap-4',
-        'text-[#253047]',
+        'text-text',
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function PageHeader({ title, subtitle, leading, status, actions, classNam
             <h1 className="m-0 text-[28px] font-[650] leading-tight">{title}</h1>
             {status}
           </div>
-          {subtitle && <p className="m-0 mt-1 text-[12px] text-[#7b8798]">{subtitle}</p>}
+          {subtitle && <p className="m-0 mt-1 text-[12px] text-text-muted">{subtitle}</p>}
         </div>
       </div>
       {actions && <div className="page-header__actions flex items-center">{actions}</div>}

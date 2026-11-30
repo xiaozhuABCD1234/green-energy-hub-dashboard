@@ -110,7 +110,7 @@ export function AlarmPage() {
                 </span>
                 <button
                   type="button"
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-sm border border-border bg-white px-[9px] py-[5px] text-primary"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-sm border border-border bg-surface px-[9px] py-[5px] text-primary"
                   aria-label={`查看${alarm.device}告警详情`}
                   onClick={() => setSelected(alarm)}
                 >
@@ -151,13 +151,13 @@ export function AlarmPage() {
               <h4 className="m-0 mb-[5px] text-[14px]">建议</h4>
               <p className="m-0 text-[13px] leading-[1.7] text-text-secondary">{selected.recommendation}</p>
             </section>
-            <p className="demo-disclaimer rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]">
+            <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning">
               确认操作仅更新本浏览器中的演示状态，不会确认或关闭任何真实告警。
             </p>
             {!isAcknowledged && (
               <button
                 type="button"
-                className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary bg-primary px-[13px] py-[7px] font-semibold text-white"
+                className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary-strong bg-primary-strong px-[13px] py-[7px] font-semibold text-white"
                 onClick={acknowledgeLocally}
               >
                 <CheckCircle2 size={15} />

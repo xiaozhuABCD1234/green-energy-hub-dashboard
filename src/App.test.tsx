@@ -50,7 +50,7 @@ async function findApplicationPageHeading(name: string) {
 }
 
 describe('application routing and global controls', () => {
-  it('boots into the enterprise light visual system', async () => {
+  it('boots into the enterprise dark visual system', async () => {
     render(
       <MemoryRouter initialEntries={['/overview']}>
         <App />
@@ -62,7 +62,7 @@ describe('application routing and global controls', () => {
     expect(document.querySelector('.dashboard-panel')).toBeTruthy();
   });
 
-  it('renders the white admin shell and its complete Chinese sidebar on every route', async () => {
+  it('renders the dark HUD admin shell and its complete Chinese sidebar on every route', async () => {
     render(
       <MemoryRouter initialEntries={['/edge-nodes/edge-01']}>
         <App />

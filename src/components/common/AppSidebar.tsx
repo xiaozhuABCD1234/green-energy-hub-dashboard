@@ -16,7 +16,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
       id="app-sidebar"
       tabIndex={-1}
       className={cn(
-        'app-sidebar flex h-screen flex-col overflow-hidden bg-white text-[#253047]',
+        'app-sidebar flex h-screen flex-col overflow-hidden bg-surface text-text',
         'border-r border-border',
         'sticky top-0 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[196px]',
         collapsed && 'is-collapsed',
@@ -24,7 +24,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
     >
       {onCloseMobile && (
         <button
-          className="app-sidebar__close mx-2.5 mb-[-2px] mt-2.5 inline-flex min-h-[42px] items-center gap-1.5 self-end rounded-md px-2.5 text-[#566277] hover:bg-primary-soft hover:text-primary"
+          className="app-sidebar__close mx-2.5 mb-[-2px] mt-2.5 inline-flex min-h-[42px] items-center gap-1.5 self-end rounded-md px-2.5 text-text-secondary hover:bg-primary-soft hover:text-primary"
           type="button"
           aria-label="关闭菜单"
           onClick={onCloseMobile}
@@ -41,12 +41,12 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
         to="/overview"
         onClick={onCloseMobile}
       >
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-[15px] font-bold text-white">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-strong text-[15px] font-bold text-white">
           能
         </span>
         <span className={cn('app-sidebar__brand-copy min-w-0', collapsed && 'lg:hidden')}>
           <strong className="block whitespace-nowrap text-[15px]">绿电芯枢</strong>
-          <small className="mt-0.5 block whitespace-nowrap text-[12px] text-[#64748b]">能源管理</small>
+          <small className="mt-0.5 block whitespace-nowrap text-[12px] text-text-muted">能源管理</small>
         </span>
       </NavLink>
 
@@ -61,7 +61,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
                 'app-sidebar__link flex min-h-[42px] items-center gap-3 rounded-[7px] px-2.5 text-[13px]',
                 isActive
                   ? 'is-active bg-primary-soft text-primary'
-                  : 'text-[#566277] hover:bg-primary-soft hover:text-primary',
+                  : 'text-text-secondary hover:bg-primary-soft hover:text-primary',
                 collapsed && 'lg:justify-center lg:px-0',
               )
             }
@@ -75,7 +75,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
 
       <button
         className={cn(
-          'app-sidebar__collapse mx-auto mb-4 mt-auto flex min-h-[42px] w-[calc(100%-20px)] items-center gap-3 rounded-[7px] px-2.5 text-left text-[13px] text-[#566277] hover:bg-primary-soft hover:text-primary',
+          'app-sidebar__collapse mx-auto mb-4 mt-auto flex min-h-[42px] w-[calc(100%-20px)] items-center gap-3 rounded-[7px] px-2.5 text-left text-[13px] text-text-secondary hover:bg-primary-soft hover:text-primary',
           collapsed && 'lg:justify-center lg:px-0',
         )}
         type="button"

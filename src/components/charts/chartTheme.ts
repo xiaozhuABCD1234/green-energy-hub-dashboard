@@ -1,22 +1,22 @@
 export const chartColors = {
-  primary: '#16845b',
-  info: '#3478c9',
-  purple: '#7655b5',
-  forecast: '#8b9690',
-  warning: '#c98218',
-  grid: '#edf0ee',
+  primary: '#38bdf8',
+  info: '#60a5fa',
+  purple: '#a78bfa',
+  forecast: '#7c93b8',
+  warning: '#f5a623',
+  grid: 'rgb(110 150 210 / 0.14)',
 } as const;
 
 export const lightChartAxisStyle = {
-  axisLine: { lineStyle: { color: '#dfe5e1' } },
-  axisLabel: { color: '#7a847e', fontSize: 11 },
+  axisLine: { lineStyle: { color: '#2b4a7e' } },
+  axisLabel: { color: '#9db4d8', fontSize: 11 },
   axisTick: { show: false },
-  splitLine: { lineStyle: { color: '#edf0ee' } },
+  splitLine: { lineStyle: { color: 'rgb(110 150 210 / 0.12)' } },
 };
 
 export const lightChartTooltipStyle = {
-  backgroundColor: '#ffffff',
-  borderColor: '#e3e8e4',
+  backgroundColor: '#10254d',
+  borderColor: '#2e5a96',
   borderWidth: 1,
-  textStyle: { color: '#171c19', fontSize: 12 },
+  textStyle: { color: '#e9f2ff', fontSize: 12 },
 };

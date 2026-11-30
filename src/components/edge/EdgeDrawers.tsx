@@ -32,12 +32,12 @@ export function EdgeDrawers({
         open={Boolean(selectedModel)}
         title={`${selectedModel?.name ?? ''} 模型详情`}
         onClose={onCloseModel}
-        contentClassName="w-[min(470px,100vw)] shadow-[-20px_0_45px_rgba(34,49,40,0.14)]"
+        contentClassName="w-[min(470px,100vw)] shadow-[-20px_0_45px_rgba(2,10,26,0.55)]"
         headerClassName="bg-surface-raised"
       >
         {selectedModel && (
           <div className="edge-drawer-body grid gap-4 text-[13px] text-text">
-            <div className="edge-drawer-identity grid gap-[5px] rounded-[9px] border border-[#e3dff0] bg-[#faf9fd] p-3.5">
+            <div className="edge-drawer-identity grid gap-[5px] rounded-[9px] border border-border bg-surface-raised p-3.5">
               <strong className="text-[18px]">{selectedModel.name}</strong>
               <small>
                 {selectedModel.version} · {selectedModel.framework}
@@ -86,7 +86,7 @@ export function EdgeDrawers({
       >
         {selectedBusinessTask && (
           <div className="edge-drawer-body grid gap-4 text-[13px] text-text">
-            <div className="edge-drawer-identity grid gap-[5px] rounded-[9px] border border-[#e3dff0] bg-[#faf9fd] p-3.5">
+            <div className="edge-drawer-identity grid gap-[5px] rounded-[9px] border border-border bg-surface-raised p-3.5">
               <strong className="text-[18px]">{selectedBusinessTask.name}</strong>
             </div>
             <p className="text-[12px] leading-[1.65] text-text-secondary">{selectedBusinessTask.description}</p>
@@ -116,7 +116,7 @@ export function EdgeDrawers({
 
       <Drawer open={healthOpen} title="设备健康详情" onClose={onCloseHealth}>
         <div className="edge-drawer-body grid gap-4 text-[13px] text-text">
-          <div className="edge-drawer-score flex min-h-[110px] items-baseline justify-center rounded-[9px] border border-[#cce6d7] bg-success-soft pt-5 text-success">
+          <div className="edge-drawer-score flex min-h-[110px] items-baseline justify-center rounded-[9px] border border-success/40 bg-success-soft pt-5 text-success">
             <strong className="text-[44px]">{node.health.score}</strong>
             <span className="text-[14px]">/100</span>
             <small className="mb-[18px] ml-[9px] self-end text-[12px] text-text-secondary">综合健康评分</small>
@@ -129,7 +129,7 @@ export function EdgeDrawers({
                   <StatusTag status={component.status} />
                 </div>
                 <p className="text-[12px] text-text-secondary">{component.detail}</p>
-                <span className="block h-[5px] overflow-hidden rounded-full bg-[#e5ece8]">
+                <span className="block h-[5px] overflow-hidden rounded-full bg-border">
                   <i className="block h-full bg-success" style={{ width: `${component.score}%` }} />
                 </span>
                 <small className="text-[12px] text-text-secondary">评分 {component.score}/100</small>
@@ -141,7 +141,7 @@ export function EdgeDrawers({
 
       <Drawer open={settingsOpen} title="节点设置" onClose={onCloseSettings}>
         <div className="edge-drawer-body grid gap-4 text-[13px] text-text">
-          <p className="edge-settings-note rounded-lg border border-[#f0d6ac] bg-warning-soft p-2.5 text-[12px] text-[#845a16]">
+          <p className="edge-settings-note rounded-lg border border-warning/40 bg-warning-soft p-2.5 text-[12px] text-warning">
             当前页面连接共享模拟服务。设置项仅展示节点配置，不会下发真实设备。
           </p>
           <dl className="edge-drawer-data mt-3.5 grid gap-px [&>div]:grid [&>div]:grid-cols-[110px_minmax(0,1fr)] [&>div]:border-b [&>div]:border-border [&>div]:bg-surface-raised [&>div]:p-2.5 [&_dt]:text-[12px] [&_dt]:text-text-secondary [&_dd]:m-0 [&_dd]:text-[13px] [&_dd]:text-text">

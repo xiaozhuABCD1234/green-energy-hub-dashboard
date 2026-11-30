@@ -34,7 +34,7 @@ export function ConfirmDialog({
       }}
     >
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="dialog-backdrop fixed inset-0 z-[60] flex bg-[rgba(23,28,25,0.28)]" />
+        <AlertDialog.Overlay className="dialog-backdrop fixed inset-0 z-[60] flex bg-[rgba(2,8,20,0.62)]" />
         <AlertDialog.Content
           aria-label={title}
           onCloseAutoFocus={(event) => {
@@ -52,7 +52,7 @@ export function ConfirmDialog({
           <footer className="mt-4 flex justify-end gap-2">
             <AlertDialog.Cancel
               className={cn(
-                'confirm-dialog__cancel inline-flex min-h-[36px] items-center rounded-sm border border-border bg-white',
+                'confirm-dialog__cancel inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface',
                 'px-3 py-[7px] text-[13px] text-text-secondary',
               )}
             >
@@ -62,7 +62,7 @@ export function ConfirmDialog({
               type="button"
               className={cn(
                 'confirm-dialog__confirm inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm',
-                'border border-primary bg-primary px-[13px] py-[7px] font-semibold text-white',
+                'border border-primary-strong bg-primary-strong px-[13px] py-[7px] font-semibold text-white',
               )}
               onClick={onConfirm}
             >

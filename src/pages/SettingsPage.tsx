@@ -93,7 +93,7 @@ export function SettingsPage() {
               <label className="flex items-center gap-1.5 text-[13px]">
                 <RadioGroup.Item
                   value="standard"
-                  className="size-4 rounded-full border border-border bg-white data-[state=checked]:border-primary"
+                  className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
                 >
                   <RadioGroup.Indicator className="grid size-full place-items-center">
                     <span className="size-2 rounded-full bg-primary" />
@@ -104,7 +104,7 @@ export function SettingsPage() {
               <label className="flex items-center gap-1.5 text-[13px]">
                 <RadioGroup.Item
                   value="contrast"
-                  className="size-4 rounded-full border border-border bg-white data-[state=checked]:border-primary"
+                  className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
                 >
                   <RadioGroup.Indicator className="grid size-full place-items-center">
                     <span className="size-2 rounded-full bg-primary" />
@@ -116,14 +116,14 @@ export function SettingsPage() {
           </fieldset>
           <p
             className={cn(
-              'demo-disclaimer rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]',
+              'demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning',
             )}
           >
             这些设置仅影响当前浏览器中的演示界面，不会连接、配置或控制任何真实设备。
           </p>
           <button
             type="submit"
-            className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary bg-primary px-[13px] py-[7px] font-semibold text-white"
+            className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary-strong bg-primary-strong px-[13px] py-[7px] font-semibold text-white"
           >
             <Save size={15} />
             保存本地设置

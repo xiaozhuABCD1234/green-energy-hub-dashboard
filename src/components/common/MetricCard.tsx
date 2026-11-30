@@ -18,7 +18,10 @@ const toneClass = {
 export function MetricCard({ label, value, unit, trend, tone = 'default' }: MetricCardProps) {
   return (
     <article
-      className={cn('metric-card rounded-md border border-border bg-surface-raised p-4 text-text', toneClass[tone])}
+      className={cn(
+        'metric-card hud-panel rounded-md border border-border bg-surface-raised p-4 text-text',
+        toneClass[tone],
+      )}
       aria-label={`${label} ${value}${unit ?? ''}`}
     >
       <p className="m-0 text-[13px] text-text-secondary">{label}</p>
