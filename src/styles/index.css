@@ -310,7 +310,15 @@ body {
   font-family: var(--font-sans);
 }
 
-/* 不引入 preflight 的补偿：裸按钮去掉 UA 默认底（带 bg-* 工具类的按钮按类选择器优先生效，不受影响）。 */
+/* 不引入 preflight 的补偿：
+ * 1) 全局 border-box——Tailwind 工具类（如 w-full + px-*）均按 border-box 语义设计，
+ *    content-box 下 w-full+px-* 会横向溢出视口；
+ * 2) 裸按钮去掉 UA 默认底（带 bg-* 工具类的按钮按类选择器优先生效，不受影响）。 */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
 button {
   background-color: transparent;
 }
@@ -597,8 +605,9 @@ textarea:focus-visible {
 .topology-campus {
   position: relative;
   width: 100%;
-  min-width: 760px;
-  min-height: 600px;
+  min-width: 0;
+  min-height: 520px;
+  aspect-ratio: 1000 / 620;
   overflow: hidden;
   border: 1px solid var(--app-scene-frame);
   border-radius: 10px;

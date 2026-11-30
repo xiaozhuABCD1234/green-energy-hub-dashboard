@@ -19,7 +19,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
   const displayForecast = reshapeTrend(forecast, period, now);
   const currentTime = currentPeriodLabel(period, now);
   return (
-    <div className="power-load-chart relative h-[280px] min-h-[280px] min-[1600px]:h-[210px]">
+    <div className="power-load-chart relative h-[clamp(190px,16vw,280px)]">
       <div
         className="period-tabs period-tabs--power absolute right-0 top-px z-[2] flex gap-0.5"
         role="group"
@@ -51,6 +51,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
           legend: {
             top: 0,
             right: 112,
+            type: 'scroll',
             itemWidth: 17,
             itemHeight: 2,
             textStyle: { color: theme.legendText, fontSize: 11 },
@@ -151,7 +152,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
     },
   ];
   return (
-    <div className="device-status-chart relative h-[220px] min-h-[220px] min-[1600px]:h-[145px]">
+    <div className="device-status-chart relative h-[clamp(150px,12vw,220px)]">
       <ChartFrame
         className="overview-chart h-full w-[56%]"
         height="100%"
@@ -216,7 +217,7 @@ export function GenerationChart({ data }: { data: TrendPoint[] }) {
   }));
   return (
     <ChartFrame
-      className="overview-chart h-[220px] w-full min-[1600px]:h-[160px]"
+      className="overview-chart h-[clamp(160px,12vw,220px)] w-full"
       height="100%"
       summary="近7日发电量柱状图"
       option={{
@@ -303,7 +304,7 @@ export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; c
     [data, period],
   );
   return (
-    <div className="revenue-chart relative h-[240px] pt-6 min-[1600px]:h-[170px] min-[1600px]:pt-3.5">
+    <div className="revenue-chart relative h-[clamp(170px,13vw,240px)] pt-6">
       <div className="period-tabs absolute right-0 top-px z-[2] flex gap-0.5" role="group" aria-label="收益统计周期">
         {periods.map((item) => (
           <button

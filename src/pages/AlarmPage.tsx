@@ -83,7 +83,7 @@ export function AlarmPage() {
               <article
                 className={cn(
                   'alarm-row grid items-center gap-3 border-b border-border border-l-[3px] p-3',
-                  'grid-cols-[60px_minmax(220px,1fr)_180px_110px_70px]',
+                  'grid-cols-[minmax(44px,0.4fr)_minmax(0,2fr)_minmax(110px,0.9fr)_minmax(80px,0.6fr)_minmax(48px,0.4fr)]',
                   'max-lg:grid-cols-[54px_minmax(0,1fr)_auto]',
                   rowBorderClass[alarm.level],
                 )}

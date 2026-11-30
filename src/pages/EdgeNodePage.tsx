@@ -102,7 +102,7 @@ export function EdgeNodePage() {
         <section className="edge-resource-section mt-4">
           <ResourcePanel node={node} />
         </section>
-        <div className="edge-content-grid mt-4 grid grid-cols-[minmax(0,2fr)_minmax(280px,0.85fr)] items-start gap-4 max-[1439px]:grid-cols-1">
+        <div className="edge-content-grid mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,0.85fr)] items-start gap-4 max-[1439px]:grid-cols-1">
           <InferenceModelPanel node={node} onSelectModel={setSelectedModel} />
           <NodeSidebar node={node} alarmCount={alarmCount} onOpenHealth={() => setHealthOpen(true)} />
         </div>

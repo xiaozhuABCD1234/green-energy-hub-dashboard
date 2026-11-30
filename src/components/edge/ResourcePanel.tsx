@@ -166,7 +166,7 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
         </span>
       }
     >
-      <div className="grid grid-cols-[minmax(0,2.2fr)_minmax(300px,0.9fr)] gap-4 max-[1199px]:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,2.2fr)_minmax(0,0.9fr)] gap-4 max-[1199px]:grid-cols-1">
         <div className="grid grid-cols-4 gap-3 max-[1023px]:grid-cols-2">
           {gauges.map((gauge) => (
             <ResourceGauge key={gauge.label} {...gauge} />

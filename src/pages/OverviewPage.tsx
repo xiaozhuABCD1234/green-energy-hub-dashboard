@@ -147,7 +147,7 @@ export function OverviewPage() {
       aria-label="综合能源总览"
     >
       <h1 className="sr-only">综合能源总览</h1>
-      <div className="overview-layout grid grid-cols-[minmax(300px,5fr)_minmax(620px,7fr)] items-start gap-4 min-[1600px]:grid-cols-[minmax(0,23fr)_minmax(620px,54fr)_minmax(0,23fr)] max-[1199px]:grid-cols-[minmax(280px,2fr)_minmax(0,3fr)] max-[767px]:grid-cols-1">
+      <div className="overview-layout grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-4 min-[1600px]:grid-cols-[minmax(0,23fr)_minmax(0,54fr)_minmax(0,23fr)] max-[1199px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-[767px]:grid-cols-1">
         <div className={cn('overview-left-column', columnClass)}>
           <DashboardPanel
             className={overviewPanelClass}
@@ -237,7 +237,7 @@ export function OverviewPage() {
           className={cn(
             'overview-right-column col-start-1 col-end-3 grid grid-cols-[repeat(3,minmax(0,1fr))] min-w-0 gap-4',
             'min-[1600px]:col-span-auto min-[1600px]:col-start-auto min-[1600px]:col-end-auto min-[1600px]:grid-cols-1 min-[1600px]:gap-3',
-            'max-[767px]:grid-cols-1',
+            'max-[767px]:col-auto max-[767px]:grid-cols-1',
           )}
         >
           <DashboardPanel

@@ -8,9 +8,9 @@ export function OverviewTopHeader() {
     <header
       className={cn(
         'overview-top-header relative z-30 grid min-h-[70px] items-center gap-[22px] border-b border-border bg-surface px-6',
-        'grid-cols-[auto_minmax(560px,1fr)_auto]',
-        'max-[1500px]:grid-cols-[auto_minmax(500px,1fr)_auto] max-[1500px]:gap-[14px] max-[1500px]:px-[18px]',
-        'max-[1199px]:grid-cols-[auto_minmax(0,1fr)] max-[1199px]:flex max-[1199px]:flex-wrap max-[1199px]:gap-x-3 max-[1199px]:pt-2',
+        'grid-cols-[auto_minmax(0,1fr)_auto]',
+        'max-[1500px]:gap-[14px] max-[1500px]:px-[18px]',
+        'max-[1199px]:flex max-[1199px]:flex-wrap max-[1199px]:gap-x-3 max-[1199px]:pt-2',
         'max-md:px-3 max-md:pt-2',
       )}
     >
@@ -27,8 +27,8 @@ export function OverviewTopHeader() {
       <nav
         aria-label="总览主导航"
         className={cn(
-          'overview-top-header__navigation flex items-stretch',
-          'max-[1500px]:gap-[5px] max-[1199px]:order-3 max-[1199px]:w-full max-[1199px]:min-h-[42px] max-[1199px]:min-w-0 max-[1199px]:justify-start max-[1199px]:overflow-x-auto',
+          'overview-top-header__navigation flex min-w-0 items-stretch overflow-x-auto',
+          'max-[1500px]:gap-[5px] max-[1199px]:order-3 max-[1199px]:w-full max-[1199px]:min-h-[42px] max-[1199px]:justify-start',
         )}
       >
         {navigationEntries.map(({ to, overviewLabel, icon: Icon }) => (

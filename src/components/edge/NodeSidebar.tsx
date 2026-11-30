@@ -80,7 +80,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
 
   return (
     <aside
-      className="edge-sidebar grid min-w-0 gap-4 min-[1200px]:max-[1439px]:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] min-[1200px]:max-[1439px]:items-start"
+      className="edge-sidebar grid min-w-0 gap-4 min-[1200px]:max-[1439px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[1200px]:max-[1439px]:items-start"
       aria-label="节点系统状态"
     >
       <DashboardPanel

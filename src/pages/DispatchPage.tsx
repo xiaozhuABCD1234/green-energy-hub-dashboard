@@ -138,11 +138,11 @@ export function DispatchPage() {
           <p className="p-7 text-center text-text-secondary">尚无模拟操作记录；所有记录仅保存在本次会话中。</p>
         ) : (
           <div className="w-full overflow-x-auto">
-            <ol className="m-0 grid min-w-[780px] list-none p-0" aria-label="本地模拟操作日志">
+            <ol className="m-0 grid list-none p-0" aria-label="本地模拟操作日志">
               {[...demoDispatches].reverse().map((record) => (
                 <li
                   key={record.id}
-                  className="grid grid-cols-[180px_minmax(130px,0.7fr)_minmax(220px,1.4fr)_80px_180px] items-center gap-2.5 border-b border-border p-3 text-[13px]"
+                  className="grid grid-cols-[minmax(120px,0.8fr)_minmax(0,0.7fr)_minmax(0,1.5fr)_minmax(48px,0.3fr)_minmax(120px,0.8fr)] items-center gap-2.5 border-b border-border p-3 text-[13px]"
                 >
                   <time className="text-text-secondary [font-variant-numeric:tabular-nums]">
                     {formatDateTime(record.createdAt)}
