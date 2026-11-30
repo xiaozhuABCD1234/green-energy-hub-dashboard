@@ -141,7 +141,7 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
   const storageDirectionClass = `storage-${assets.storageMode}`;
 
   return (
-    <div className="energy-topology relative min-h-[630px] overflow-x-auto min-[1600px]:flex min-[1600px]:flex-1 min-[1600px]:flex-col">
+    <div className="energy-topology relative overflow-x-auto">
       <div
         className="energy-topology__environment static flex w-full justify-center gap-[18px] px-2 pb-2.5 text-[12px] text-text-secondary"
         aria-label="园区环境数据"

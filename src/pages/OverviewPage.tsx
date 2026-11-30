@@ -198,7 +198,7 @@ export function OverviewPage() {
 
         <div className={cn('overview-center-column', columnClass)}>
           <DashboardPanel
-            className={cn(overviewPanelClass, 'min-[1600px]:flex min-[1600px]:h-full min-[1600px]:flex-col')}
+            className={overviewPanelClass}
             headerClassName={overviewHeaderClass}
             title={<WidgetTitle>源网荷储协同</WidgetTitle>}
             action={
