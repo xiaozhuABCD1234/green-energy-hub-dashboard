@@ -22,7 +22,6 @@ import {
 } from '../services';
 import { useDashboardStore } from '../store';
 import type { DeviceDetail, OverviewData, SystemSummary } from '../types';
-import { cn } from '../utils/cn';
 import { createBoundedInterval } from '../utils/liveUpdate';
 
 function WidgetTitle({ children }: PropsWithChildren) {
@@ -44,7 +43,6 @@ function MoreLink({ to, label }: { to: string; label: string }) {
 const overviewPanelClass =
   'overview-panel min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-surface p-4 text-text shadow-panel min-[1600px]:p-3';
 const overviewHeaderClass = 'mb-4 pb-3 border-b border-border min-[1600px]:mb-2.5 min-[1600px]:pb-2';
-const columnClass = 'grid min-w-0 gap-4 min-[1600px]:gap-3';
 
 export function OverviewPage() {
   const { siteId, summary, topology, drawer, loading, error, load, openDrawer, closeDrawer, appendDemoDispatch } =
@@ -147,117 +145,63 @@ export function OverviewPage() {
       aria-label="综合能源总览"
     >
       <h1 className="sr-only">综合能源总览</h1>
-      <div className="overview-layout grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-4 min-[1600px]:grid-cols-[minmax(0,23fr)_minmax(0,54fr)_minmax(0,23fr)] max-[1199px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-[767px]:grid-cols-1">
-        <div className={cn('overview-left-column', columnClass)}>
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>系统运行概览</WidgetTitle>}
-            action={
-              <span className="live-badge inline-flex items-center gap-1.5 text-[12px] text-success">
-                <i className="size-1.5 rounded-full bg-success" />
-                实时
-              </span>
-            }
-          >
-            {activeSummary ? (
-              <OverviewMetricStrip summary={activeSummary} />
-            ) : (
-              <p className="overview-loading grid min-h-40 place-items-center text-[13px] text-text-secondary">
-                {loading ? '正在连接园区数据…' : '等待园区数据'}
-              </p>
-            )}
-          </DashboardPanel>
-
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>功率与负荷</WidgetTitle>}
-            action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
-          >
-            <PowerLoadChart
-              power={overview?.power24h ?? []}
-              load={overview?.load24h ?? []}
-              forecast={overview?.forecast24h ?? []}
-            />
-          </DashboardPanel>
-
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>设备状态</WidgetTitle>}
-            action={<MoreLink to="/devices" label="查看全部设备" />}
-          >
-            <DeviceStatusPanel
-              total={activeSummary?.totalDevices ?? 0}
-              online={activeSummary?.onlineDevices ?? 0}
-              warnings={activeSummary?.warningCount ?? 0}
-            />
-          </DashboardPanel>
-        </div>
-
-        <div className={cn('overview-center-column', columnClass)}>
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>源网荷储协同</WidgetTitle>}
-            action={
-              <div className="topology-legend flex items-center gap-2.5 max-[1380px]:gap-1.5" aria-label="能源流图例">
-                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                  <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
-                  光伏
-                </span>
-                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                  <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
-                  储能
-                </span>
-                <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                  <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
-                  电网
-                </span>
-              </div>
-            }
-          >
-            {topologyReady && overview ? (
-              <EnergyTopology
-                nodes={topology}
-                environment={overview.environment}
-                assets={overview.assets}
-                onSelect={selectDevice}
-              />
-            ) : (
-              <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
-                正在构建园区能源拓扑…
-              </p>
-            )}
-          </DashboardPanel>
-        </div>
-
-        <div
-          className={cn(
-            'overview-right-column col-start-1 col-end-3 grid grid-cols-[repeat(3,minmax(0,1fr))] min-w-0 gap-4',
-            'min-[1600px]:col-span-auto min-[1600px]:col-start-auto min-[1600px]:col-end-auto min-[1600px]:grid-cols-1 min-[1600px]:gap-3',
-            'max-[767px]:col-auto max-[767px]:grid-cols-1',
-          )}
+      <div className="overview-layout grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] items-start gap-4 max-[1023px]:grid-cols-1">
+        <DashboardPanel
+          className="overview-band-panel col-span-full"
+          headerClassName={overviewHeaderClass}
+          title={<WidgetTitle>系统运行概览</WidgetTitle>}
+          action={
+            <span className="live-badge inline-flex items-center gap-1.5 text-[12px] text-success">
+              <i className="size-1.5 rounded-full bg-success" />
+              实时
+            </span>
+          }
         >
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>近 7 日发电量</WidgetTitle>}
-            action={<MoreLink to="/analytics/generation" label="查看发电量分析" />}
-          >
-            <GenerationChart data={overview?.generation7d ?? []} />
-          </DashboardPanel>
+          {activeSummary ? (
+            <OverviewMetricStrip summary={activeSummary} />
+          ) : (
+            <p className="overview-loading grid min-h-40 place-items-center text-[13px] text-text-secondary">
+              {loading ? '正在连接园区数据…' : '等待园区数据'}
+            </p>
+          )}
+        </DashboardPanel>
 
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>运行收益</WidgetTitle>}
-            action={<MoreLink to="/analytics/revenue" label="查看收益分析" />}
-          >
-            <RevenueChart data={overview?.revenue7d ?? []} composition={overview?.revenueComposition ?? []} />
-          </DashboardPanel>
+        <DashboardPanel
+          className={overviewPanelClass}
+          headerClassName={overviewHeaderClass}
+          title={<WidgetTitle>源网荷储协同</WidgetTitle>}
+          action={
+            <div className="topology-legend flex items-center gap-2.5 max-[1380px]:gap-1.5" aria-label="能源流图例">
+              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
+                光伏
+              </span>
+              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
+                储能
+              </span>
+              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
+                <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
+                电网
+              </span>
+            </div>
+          }
+        >
+          {topologyReady && overview ? (
+            <EnergyTopology
+              nodes={topology}
+              environment={overview.environment}
+              assets={overview.assets}
+              onSelect={selectDevice}
+            />
+          ) : (
+            <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
+              正在构建园区能源拓扑…
+            </p>
+          )}
+        </DashboardPanel>
 
+        <div className="overview-side-rail grid min-w-0 items-start gap-4">
           <DashboardPanel
             className={overviewPanelClass}
             headerClassName={overviewHeaderClass}
@@ -276,6 +220,52 @@ export function OverviewPage() {
             }
           >
             <OverviewAlarmPanel alarms={overview?.alarms ?? []} />
+          </DashboardPanel>
+
+          <DashboardPanel
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
+            title={<WidgetTitle>设备状态</WidgetTitle>}
+            action={<MoreLink to="/devices" label="查看全部设备" />}
+          >
+            <DeviceStatusPanel
+              total={activeSummary?.totalDevices ?? 0}
+              online={activeSummary?.onlineDevices ?? 0}
+              warnings={activeSummary?.warningCount ?? 0}
+            />
+          </DashboardPanel>
+        </div>
+
+        <div className="overview-chart-row col-span-full grid grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 max-[767px]:grid-cols-1">
+          <DashboardPanel
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
+            title={<WidgetTitle>功率与负荷</WidgetTitle>}
+            action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
+          >
+            <PowerLoadChart
+              power={overview?.power24h ?? []}
+              load={overview?.load24h ?? []}
+              forecast={overview?.forecast24h ?? []}
+            />
+          </DashboardPanel>
+
+          <DashboardPanel
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
+            title={<WidgetTitle>近 7 日发电量</WidgetTitle>}
+            action={<MoreLink to="/analytics/generation" label="查看发电量分析" />}
+          >
+            <GenerationChart data={overview?.generation7d ?? []} />
+          </DashboardPanel>
+
+          <DashboardPanel
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
+            title={<WidgetTitle>运行收益</WidgetTitle>}
+            action={<MoreLink to="/analytics/revenue" label="查看收益分析" />}
+          >
+            <RevenueChart data={overview?.revenue7d ?? []} composition={overview?.revenueComposition ?? []} />
           </DashboardPanel>
         </div>
 

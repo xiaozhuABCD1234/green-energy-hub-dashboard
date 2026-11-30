@@ -84,36 +84,34 @@ describe('OverviewPage', () => {
     ].forEach((eyebrow) => expect(screen.queryByText(eyebrow)).not.toBeInTheDocument());
   });
 
-  it('places overview widgets in the documented left, center, right and bottom regions', async () => {
+  it('places overview widgets in the documented band, main, chart and bottom regions', async () => {
     renderOverview();
     await screen.findByRole('heading', { name: '系统运行概览' });
 
-    const left = document.querySelector<HTMLElement>('.overview-left-column');
-    const center = document.querySelector<HTMLElement>('.overview-center-column');
-    const right = document.querySelector<HTMLElement>('.overview-right-column');
+    const band = document.querySelector<HTMLElement>('.overview-band-panel');
+    const rail = document.querySelector<HTMLElement>('.overview-side-rail');
+    const charts = document.querySelector<HTMLElement>('.overview-chart-row');
     const bottom = document.querySelector<HTMLElement>('.overview-dispatch-row');
-    expect(left).not.toBeNull();
-    expect(center).not.toBeNull();
-    expect(right).not.toBeNull();
+    expect(band).not.toBeNull();
+    expect(rail).not.toBeNull();
+    expect(charts).not.toBeNull();
     expect(bottom).not.toBeNull();
 
+    expect(within(band!).getByRole('heading', { name: '系统运行概览' })).toBeVisible();
     expect(
-      within(left!)
+      within(rail!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['系统运行概览', '功率与负荷', '设备状态']);
+    ).toEqual(['实时告警', '设备状态']);
     expect(
-      within(center!)
+      within(charts!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['源网荷储协同']);
-    expect(
-      within(right!)
-        .getAllByRole('heading', { level: 2 })
-        .map((heading) => heading.textContent),
-    ).toEqual(['近 7 日发电量', '运行收益', '实时告警']);
+    ).toEqual(['功率与负荷', '近 7 日发电量', '运行收益']);
     expect(bottom!.querySelector('.dispatch-overview__flow')).not.toBeNull();
     expect(bottom!.querySelector('.dispatch-overview__values')).not.toBeNull();
+    const layout = document.querySelector<HTMLElement>('.overview-layout');
+    expect(within(layout!).getByRole('heading', { name: '源网荷储协同' })).toBeVisible();
   });
 
   it('keeps the seven decision metrics visible without opening any secondary UI', async () => {
