@@ -31,6 +31,7 @@
   --app-text-muted: #6e86ad;
   --app-shadow-panel: 0 10px 30px rgb(2 10 26 / 0.55), 0 2px 10px rgb(2 10 26 / 0.4);
   --app-glow-line: rgb(56 189 248 / 0.55);
+  --app-font-display: 'Rajdhani', 'DIN Alternate', 'Bahnschrift', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 :root[data-theme='contrast'] {
@@ -86,6 +87,7 @@
   --radius-md: 8px;
   --radius-lg: 10px;
   --font-sans: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-display: var(--app-font-display);
 }
 
 /* ===== 全局底色 =====
@@ -145,6 +147,90 @@ button {
 }
 .hud-panel > .dashboard-panel__header:first-child {
   border-bottom: 1px solid var(--app-border);
+}
+
+/* ===== 排版层级 =====
+ * 标题/数值走 Rajdhani display 字体（数字更有"仪表"感，中文自动回退 PingFang）；
+ * 面板标题统一为 15px"栏目牌"（青色切角色块前缀），拉开与正文的层级。 */
+.dashboard-panel__header h2,
+.overview-widget-title,
+.edge-business-band header h2,
+.edge-trend-region header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.dashboard-panel__header h2::before,
+.overview-widget-title::before,
+.edge-business-band header h2::before,
+.edge-trend-region header h2::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--app-primary), rgb(56 189 248 / 0.25));
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+
+.page-header h1,
+.section-title h2 {
+  font-family: var(--app-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.app-sidebar__brand-copy strong,
+.overview-top-header__brand strong {
+  font-family: var(--app-font-display);
+  letter-spacing: 0.1em;
+}
+.live-clock {
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.metric-card strong,
+.dispatch-overview__values strong,
+.edge-gauge strong {
+  font-family: var(--app-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.overview-top-header__link.is-active::after {
+  transform: skewX(-24deg);
+}
+
+/* ===== 总览指标数据带 =====
+ * 取消等宽小卡片，改为通栏数据带：竖向细分隔线分栏、行间横向 hairline，
+ * 数字大、标签小字距宽——贴近参考稿的大屏排版。 */
+.overview-summary__band > div {
+  min-width: 0;
+  padding-inline: 14px;
+  border-left: 1px solid rgb(96 165 250 / 0.16);
+}
+.overview-summary__band > div:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: 0;
+}
+.overview-summary__band > div:nth-child(n + 4) {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(96 165 250 / 0.16);
+}
+@media (max-width: 767px) {
+  .overview-summary__band > div {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .overview-summary__band > div:nth-child(n + 3) {
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px solid rgb(96 165 250 / 0.16);
+  }
 }
 
 /* 面板顶缘辉光发丝线（配合 shadow-panel 使用）。 */

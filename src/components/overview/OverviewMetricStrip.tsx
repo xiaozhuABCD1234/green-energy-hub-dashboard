@@ -54,49 +54,57 @@ const metrics: MetricDefinition[] = [
   },
 ];
 
-const metricCardClass =
-  'overview-metric grid min-w-0 grid-rows-[auto_auto_auto] gap-1.5 rounded-sm border border-border bg-surface-raised p-3 min-[1600px]:gap-0.5 min-[1600px]:px-2 min-[1600px]:py-[7px]';
+const metricLabelClass = 'truncate text-[11px] tracking-[0.08em] text-text-muted';
 const metricValueClass =
-  'mr-1 font-sans text-[clamp(22px,1.6vw,28px)] font-bold leading-[1.15] text-text min-[1600px]:text-[22px]';
-const metricLabelClass = 'overview-metric__label truncate text-[12px] text-text-secondary';
-const metricUnitClass = 'text-[12px] text-text-muted';
-const metricComparisonClass = 'overview-metric__comparison text-[12px] text-text-muted';
+  'mr-1.5 font-display text-[clamp(24px,1.9vw,30px)] font-bold leading-none text-text tabular-nums';
+const metricUnitClass = 'text-[11px] text-text-muted';
+const metricComparisonClass = 'truncate text-[11px] text-text-muted';
 
 export function OverviewMetricStrip({ summary }: OverviewMetricStripProps) {
   return (
     <div className="overview-summary block h-auto">
-      <div className="overview-summary__metrics grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 min-[1600px]:gap-1.5 max-[767px]:grid-cols-1">
+      <dl className="overview-summary__band m-0 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-y-1 max-[767px]:grid-cols-2">
         {metrics.map(({ key, label, unit, comparison }) => (
-          <article
-            className={cn(metricCardClass, `overview-metric--${key}`)}
+          <div
+            className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1 py-0.5"
             key={key}
             aria-label={`${label} ${summary[key]}${unit}`}
           >
-            <span className={metricLabelClass}>{label}</span>
-            <div className="overview-metric__value flex min-w-0 items-baseline">
-              <strong className={metricValueClass}>{summary[key]}</strong>
-              <small className={metricUnitClass}>{unit}</small>
-            </div>
-            <small className={cn(metricComparisonClass, key === 'warningCount' && 'text-warning')}>
-              {comparison(summary)}
-            </small>
-          </article>
+            <dt className={metricLabelClass}>{label}</dt>
+            <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
+              <div className="flex min-w-0 items-baseline">
+                <strong
+                  className={cn(metricValueClass, key === 'warningCount' && summary.warningCount > 0 && 'text-warning')}
+                >
+                  {summary[key]}
+                </strong>
+                <small className={metricUnitClass}>{unit}</small>
+              </div>
+              <small className={cn(metricComparisonClass, key === 'warningCount' && 'text-warning')}>
+                {comparison(summary)}
+              </small>
+            </dd>
+          </div>
         ))}
-        <article
-          className={cn(metricCardClass, 'overview-metric--revenue col-span-full max-[767px]:col-auto')}
+        <div
+          className="col-span-full grid min-w-0 grid-rows-[auto_auto_auto] gap-1 py-0.5"
           aria-label={`今日运行收益 ${summary.todayRevenue}元`}
         >
-          <span className={metricLabelClass}>今日运行收益</span>
-          <div className="overview-metric__value flex min-w-0 items-baseline">
-            <strong className={metricValueClass}>{summary.todayRevenue.toLocaleString('zh-CN')}</strong>
-            <small className={metricUnitClass}>元</small>
-          </div>
-          <small className={cn(metricComparisonClass, 'text-success')}>
-            较昨日 {summary.todayRevenueChangePercent >= 0 ? '+' : ''}
-            {summary.todayRevenueChangePercent}%
-          </small>
-        </article>
-      </div>
+          <dt className={metricLabelClass}>今日运行收益</dt>
+          <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
+            <div className="flex min-w-0 items-baseline">
+              <strong className="mr-1.5 font-display text-[clamp(26px,2.2vw,34px)] font-bold leading-none text-accent tabular-nums">
+                {summary.todayRevenue.toLocaleString('zh-CN')}
+              </strong>
+              <small className={metricUnitClass}>元</small>
+            </div>
+            <small className="truncate text-[11px] text-success">
+              较昨日 {summary.todayRevenueChangePercent >= 0 ? '+' : ''}
+              {summary.todayRevenueChangePercent}%
+            </small>
+          </dd>
+        </div>
+      </dl>
     </div>
   );
 }

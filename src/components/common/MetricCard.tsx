@@ -24,9 +24,9 @@ export function MetricCard({ label, value, unit, trend, tone = 'default' }: Metr
       )}
       aria-label={`${label} ${value}${unit ?? ''}`}
     >
-      <p className="m-0 text-[13px] text-text-secondary">{label}</p>
-      <strong className="mr-1 mt-2 inline-block text-[24px]">{value}</strong>
-      {unit && <span className="text-[13px]">{unit}</span>}
+      <p className="m-0 text-[11px] tracking-[0.06em] text-text-secondary">{label}</p>
+      <strong className="mr-1 mt-2 inline-block text-[26px] leading-none">{value}</strong>
+      {unit && <span className="text-[12px] text-text-muted">{unit}</span>}
       {trend && <small className="mt-1 block text-[12px] text-text-secondary">{trend}</small>}
     </article>
   );

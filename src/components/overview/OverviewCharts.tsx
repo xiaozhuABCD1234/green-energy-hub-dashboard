@@ -82,6 +82,8 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
                   formatter: '当前时间',
                   color: '#b6c8e8',
                   fontSize: 10,
+                  position: 'insideEndTop',
+                  distance: 6,
                 },
                 lineStyle: { color: '#5b79a8', type: 'dashed', width: 1 },
                 data: [{ name: '当前时间', xAxis: currentTime }],

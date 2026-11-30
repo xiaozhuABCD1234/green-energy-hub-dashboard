@@ -131,7 +131,7 @@ describe('OverviewPage', () => {
     expect(screen.getByText('设备总数').closest('[aria-live]')).toBeNull();
   });
 
-  it('keeps all seven overview metrics in one quiet grid without sparklines', async () => {
+  it('keeps all seven overview metrics in one quiet band without sparklines', async () => {
     renderOverview();
 
     const summaryHeading = await screen.findByRole('heading', {
@@ -139,7 +139,12 @@ describe('OverviewPage', () => {
     });
     const summaryPanel = summaryHeading.closest('section');
     expect(summaryPanel).not.toBeNull();
-    expect(within(summaryPanel as HTMLElement).getAllByRole('article')).toHaveLength(7);
+    const band = summaryPanel!.querySelector('.overview-summary__band');
+    expect(band).not.toBeNull();
+    expect(band!.children).toHaveLength(7);
+    ['设备总数', '在线设备', '告警数量', '系统效率', '预测准确率', '响应延时', '今日运行收益'].forEach((label) => {
+      expect(within(band as HTMLElement).getByText(label)).toBeVisible();
+    });
     expect(within(summaryPanel as HTMLElement).queryAllByTestId('metric-sparkline')).toHaveLength(0);
   });
 
