@@ -13,7 +13,7 @@ export function DashboardPanel({ title, action, className, headerClassName, chil
   return (
     <section
       className={cn(
-        'dashboard-panel min-h-0 min-w-0 rounded-lg border border-border bg-surface p-4 text-text shadow-panel',
+        'dashboard-panel hud-panel min-h-0 min-w-0 rounded-lg border border-border bg-surface p-4 text-text shadow-panel',
         className,
       )}
     >

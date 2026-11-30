@@ -12,7 +12,7 @@ export function BusinessTaskBand({ tasks, onSelectTask }: BusinessTaskBandProps)
   const icons: LucideIcon[] = [Sun, ChartSpline, Cuboid, SlidersHorizontal];
 
   return (
-    <section className="edge-business-band mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
+    <section className="edge-business-band hud-panel mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
       <header className="mb-[13px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <BrainCircuit size={14} className="text-info" />
@@ -52,7 +52,7 @@ export function BusinessTaskBand({ tasks, onSelectTask }: BusinessTaskBandProps)
                 <span>完成率</span>
                 <strong className="text-[16px] text-success">{task.progressPercent}%</strong>
               </div>
-              <span className="col-span-full block h-[5px] overflow-hidden rounded-full bg-[#e5ece8]">
+              <span className="col-span-full block h-[5px] overflow-hidden rounded-full bg-border">
                 <i className="block h-full rounded-full bg-success" style={{ width: `${task.progressPercent}%` }} />
               </span>
             </article>

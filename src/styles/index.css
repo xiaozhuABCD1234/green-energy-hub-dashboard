@@ -1,21 +1,194 @@
 /* 绿电芯枢设计令牌 —— Tailwind v4 CSS-first 配置。
- * 语义变量在 :root 定义、高对比主题经 [data-theme='contrast'] 覆盖；
- * @theme inline 让 utilities 直接内联 var()，主题切换即时生效。
- * 迁移期与旧 SCSS 共存：暂不引入 preflight，待 SCSS 全部移除后再评估。 */
-
-/* 不使用 @layer 包裹：jsdom 的 CSSOM 不解析 @layer，会让单测的计算样式断言全部失效；
- * 与旧 SCSS 共存期间按导入顺序取胜即可。 */
+ *
+ * 换肤指南（组件零改动）：
+ *   1. 复制 :root 整块令牌 → 改值 → 挂到 [data-theme='新皮肤名']；
+ *   2. 在 chartTheme.ts 的 chartThemes 里加同名条目（图表配色）；
+ *   3. 在 dashboardPreferences.ts 的 DashboardTheme 与设置页单选里登记。
+ * 当前皮肤：standard 标准深色（默认）/ contrast 高对比 / jade 青玉浅色。
+ * @theme inline 让 utilities 直接内联 var()，主题切换即时生效；
+ * 不使用 @layer 包裹：jsdom 的 CSSOM 不解析 @layer，会让单测的计算样式断言全部失效。 */
 @import 'tailwindcss/theme';
 @import 'tailwindcss/utilities';
 
+/* ===== 皮肤：standard 标准深色（HUD/大屏）===== */
 :root {
+  color-scheme: dark;
+
+  /* — 面板语义色 — */
+  --app-bg: #071230;
+  --app-surface: #0c1f45;
+  --app-surface-raised: #122a55;
+  --app-border: #25436f;
+  --app-primary: #38bdf8;
+  --app-primary-hover: #5cc9fa;
+  --app-primary-strong: #1668dc;
+  --app-primary-soft: rgb(56 189 248 / 0.14);
+  --app-accent: #f5a623;
+  --app-accent-soft: rgb(245 166 35 / 0.16);
+  --app-success: #34d399;
+  --app-success-soft: rgb(52 211 153 / 0.14);
+  --app-warning: #fbbf24;
+  --app-warning-soft: rgb(251 191 36 / 0.14);
+  --app-danger: #f87171;
+  --app-danger-soft: rgb(248 113 113 / 0.16);
+  --app-info: #60a5fa;
+  --app-info-soft: rgb(96 165 250 / 0.14);
+  --app-text: #e9f2ff;
+  --app-text-secondary: #a9bfdf;
+  --app-text-muted: #6e86ad;
+
+  /* — 阴影与弹层 — */
+  --app-shadow-panel: 0 10px 30px rgb(2 10 26 / 0.55), 0 2px 10px rgb(2 10 26 / 0.4);
+  --app-shadow-popover: 0 16px 32px rgb(2 10 26 / 0.6);
+  --app-shadow-drawer: -16px 0 36px rgb(2 10 26 / 0.55);
+  --app-overlay: rgb(2 8 20 / 0.62);
+
+  /* — 氛围装饰（网格/辉光/分隔/渐变底）— */
+  --app-glow-line: rgb(56 189 248 / 0.55);
+  --app-glow-soft: rgb(56 189 248 / 0.25);
+  --app-panel-sheen: rgb(56 189 248 / 0.1);
+  --app-divider: rgb(96 165 250 / 0.16);
+  --app-grid-line: rgb(96 165 250 / 0.035);
+  --app-bg-tint: rgb(56 130 246 / 0.16);
+  --app-bg-from: #0b1c3e;
+  --app-bg-mid: #081431;
+  --app-bg-to: #060e22;
+
+  /* — 数据可视化辅助色 — */
+  --app-viz-purple: #a78bfa;
+  --app-viz-cyan: #60a5fa;
+  --app-viz-track: #2c4d7e;
+  --app-viz-steel: #4a6ea8;
+
+  /* — 园区场景（EnergyTopology SVG 插画）— */
+  --app-scene-frame: #1d3a68;
+  --app-scene-sky-1: #0a1c3e;
+  --app-scene-sky-2: #081733;
+  --app-scene-sky-3: #060f24;
+  --app-scene-glass: rgb(8 22 46 / 0.88);
+  --app-scene-glass-hover: rgb(14 34 68 / 0.95);
+  --app-scene-glass-border: #274a7e;
+  --app-scene-ground-1: #0e2448;
+  --app-scene-ground-2: #0a1b3a;
+  --app-scene-plot-line: #1e4474;
+  --app-scene-road: #0e2448;
+  --app-scene-road-line: #1e3f70;
+  --app-scene-road-mark: #24486f;
+  --app-scene-steel: #3a5c8f;
+  --app-scene-tower: #56719e;
+  --app-scene-wire: #3f5c8c;
+  --app-scene-tree-trunk: #2f7d6c;
+  --app-scene-tree-1: #1f6b5e;
+  --app-scene-tree-2: #2f8f7a;
+  --app-scene-cabinet-top: #16325e;
+  --app-scene-cabinet-side: #1a3a6b;
+  --app-scene-cabinet-door: #142d57;
+  --app-scene-screen: #38bdf8;
+  --app-scene-screen-line: #7dd3fc;
+  --app-scene-meter-line: #061024;
+  --app-scene-solar-1: #7dd3fc;
+  --app-scene-solar-2: #38bdf8;
+  --app-scene-solar-3: #1d6fb8;
+  --app-scene-solar-line: rgb(96 165 250 / 0.35);
+  --app-scene-solar-highlight: rgb(125 211 252 / 0.7);
+  --app-scene-shadow-fill: rgb(2 12 30 / 0.48);
+  --app-scene-flood: #020a1a;
+  --app-scene-flood-opacity: 0.45;
+  --app-scene-comm: #33507f;
+
+  --app-font-display: 'Rajdhani', 'DIN Alternate', 'Bahnschrift', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* ===== 皮肤：contrast 高对比深色 ===== */
+:root[data-theme='contrast'] {
+  color-scheme: dark;
+  --app-bg: #000000;
+  --app-surface: #05070d;
+  --app-surface-raised: #101420;
+  --app-border: #4a6ea8;
+  --app-primary: #6ccaff;
+  --app-primary-hover: #8dd4ff;
+  --app-primary-strong: #2f7fe8;
+  --app-primary-soft: rgb(108 202 255 / 0.18);
+  --app-accent: #ffb742;
+  --app-accent-soft: rgb(255 183 66 / 0.2);
+  --app-success: #4ade80;
+  --app-success-soft: rgb(74 222 128 / 0.18);
+  --app-warning: #fcd34d;
+  --app-warning-soft: rgb(252 211 77 / 0.18);
+  --app-danger: #fca5a5;
+  --app-danger-soft: rgb(252 165 165 / 0.2);
+  --app-info: #93bbfd;
+  --app-info-soft: rgb(147 187 253 / 0.18);
+  --app-text: #ffffff;
+  --app-text-secondary: #dbe7f7;
+  --app-text-muted: #a9c0e0;
+  --app-shadow-panel: 0 4px 14px rgb(0 0 0 / 0.7);
+  --app-shadow-popover: 0 16px 32px rgb(0 0 0 / 0.8);
+  --app-shadow-drawer: -16px 0 36px rgb(0 0 0 / 0.75);
+  --app-overlay: rgb(0 0 0 / 0.75);
+  --app-glow-line: rgb(108 202 255 / 0.7);
+  --app-glow-soft: rgb(108 202 255 / 0.35);
+  --app-panel-sheen: rgb(108 202 255 / 0.12);
+  --app-divider: rgb(108 202 255 / 0.3);
+  --app-grid-line: rgb(108 202 255 / 0.05);
+  --app-bg-tint: rgb(108 202 255 / 0.14);
+  --app-bg-from: #001024;
+  --app-bg-mid: #000818;
+  --app-bg-to: #000409;
+  --app-viz-purple: #c4b5fd;
+  --app-viz-cyan: #93bbfd;
+  --app-viz-track: #3f639b;
+  --app-viz-steel: #6a8fc7;
+  --app-scene-frame: #3d669e;
+  --app-scene-sky-1: #001530;
+  --app-scene-sky-2: #000c20;
+  --app-scene-sky-3: #000616;
+  --app-scene-glass: rgb(0 6 16 / 0.92);
+  --app-scene-glass-hover: rgb(10 22 42 / 0.95);
+  --app-scene-glass-border: #5a83b8;
+  --app-scene-ground-1: #001530;
+  --app-scene-ground-2: #000c20;
+  --app-scene-plot-line: #3d669e;
+  --app-scene-road: #041833;
+  --app-scene-road-line: #2d5288;
+  --app-scene-road-mark: #3560a0;
+  --app-scene-steel: #4d76ad;
+  --app-scene-tower: #7d9cc9;
+  --app-scene-wire: #5d81b4;
+  --app-scene-tree-trunk: #3aa08b;
+  --app-scene-tree-1: #257d6d;
+  --app-scene-tree-2: #3f9f88;
+  --app-scene-cabinet-top: #0d2c5c;
+  --app-scene-cabinet-side: #123568;
+  --app-scene-cabinet-door: #0a2246;
+  --app-scene-screen: #6ccaff;
+  --app-scene-screen-line: #a8e0ff;
+  --app-scene-meter-line: #000818;
+  --app-scene-solar-1: #a8e0ff;
+  --app-scene-solar-2: #6ccaff;
+  --app-scene-solar-3: #1d6fb8;
+  --app-scene-solar-line: rgb(108 202 255 / 0.4);
+  --app-scene-solar-highlight: rgb(168 224 255 / 0.8);
+  --app-scene-shadow-fill: rgb(0 0 0 / 0.6);
+  --app-scene-flood: #000000;
+  --app-scene-flood-opacity: 0.6;
+  --app-scene-comm: #41639c;
+}
+
+/* ===== 皮肤：jade 青玉浅色 ===== */
+:root[data-theme='jade'] {
+  color-scheme: light;
   --app-bg: #f3f5f2;
   --app-surface: #ffffff;
   --app-surface-raised: #f8faf8;
   --app-border: #e3e8e4;
-  --app-primary: #167a52;
-  --app-primary-hover: #106843;
+  --app-primary: #0f8a5f;
+  --app-primary-hover: #0c7350;
+  --app-primary-strong: #167a52;
   --app-primary-soft: #e4f4ec;
+  --app-accent: #d9822b;
+  --app-accent-soft: #fff3e2;
   --app-success: #16845b;
   --app-success-soft: #e3f5ec;
   --app-warning: #d98a16;
@@ -27,29 +200,57 @@
   --app-text: #171c19;
   --app-text-secondary: #59635d;
   --app-text-muted: #8a938e;
-  --app-shadow-panel: 0 1px 2px rgb(23 36 29 / 0.03), 0 6px 18px rgb(23 36 29 / 0.04);
-}
-
-:root[data-theme='contrast'] {
-  --app-bg: #ffffff;
-  --app-surface: #ffffff;
-  --app-surface-raised: #ffffff;
-  --app-border: #b9c4bd;
-  --app-primary: #0d6542;
-  --app-primary-hover: #084c31;
-  --app-primary-soft: #d9efe3;
-  --app-success: #0d6a45;
-  --app-success-soft: #d7efe2;
-  --app-warning: #9a5500;
-  --app-warning-soft: #fff0d1;
-  --app-danger: #b42318;
-  --app-danger-soft: #fce2df;
-  --app-info: #145a9c;
-  --app-info-soft: #deebfa;
-  --app-text: #101513;
-  --app-text-secondary: #37413b;
-  --app-text-muted: #5c665f;
-  --app-shadow-panel: 0 1px 2px rgb(23 36 29 / 0.08), 0 4px 12px rgb(23 36 29 / 0.08);
+  --app-shadow-panel: 0 1px 2px rgb(23 36 29 / 0.03), 0 6px 18px rgb(23 36 29 / 0.05);
+  --app-shadow-popover: 0 16px 32px rgb(34 49 71 / 0.14);
+  --app-shadow-drawer: -16px 0 36px rgb(23 36 29 / 0.12);
+  --app-overlay: rgb(23 28 25 / 0.32);
+  --app-glow-line: rgb(22 122 82 / 0.45);
+  --app-glow-soft: rgb(22 122 82 / 0.3);
+  --app-panel-sheen: rgb(22 122 82 / 0.06);
+  --app-divider: rgb(22 122 82 / 0.16);
+  --app-grid-line: rgb(22 122 82 / 0.05);
+  --app-bg-tint: rgb(52 168 120 / 0.12);
+  --app-bg-from: #f7faf6;
+  --app-bg-mid: #f3f6f2;
+  --app-bg-to: #edf1ec;
+  --app-viz-purple: #7655b5;
+  --app-viz-cyan: #4f8fc6;
+  --app-viz-track: #dfe7e2;
+  --app-viz-steel: #b9c8bf;
+  --app-scene-frame: #d8e2da;
+  --app-scene-sky-1: #f4f8f2;
+  --app-scene-sky-2: #eff4ec;
+  --app-scene-sky-3: #e9efe6;
+  --app-scene-glass: rgb(255 255 255 / 0.95);
+  --app-scene-glass-hover: #ffffff;
+  --app-scene-glass-border: #d7dfda;
+  --app-scene-ground-1: #edf5e4;
+  --app-scene-ground-2: #dcebd5;
+  --app-scene-plot-line: #d6e3d2;
+  --app-scene-road: #ffffff;
+  --app-scene-road-line: #e3e8e5;
+  --app-scene-road-mark: #d9dfdb;
+  --app-scene-steel: #c4cdc8;
+  --app-scene-tower: #929a9e;
+  --app-scene-wire: #b4babd;
+  --app-scene-tree-trunk: #688c58;
+  --app-scene-tree-1: #6eb152;
+  --app-scene-tree-2: #4e9740;
+  --app-scene-cabinet-top: #fafcfb;
+  --app-scene-cabinet-side: #cbd2cf;
+  --app-scene-cabinet-door: #f4f6f5;
+  --app-scene-screen: #54a869;
+  --app-scene-screen-line: #d6eadb;
+  --app-scene-meter-line: #ffffff;
+  --app-scene-solar-1: #a9cef1;
+  --app-scene-solar-2: #4e8dcf;
+  --app-scene-solar-3: #2f6fae;
+  --app-scene-solar-line: rgb(255 255 255 / 0.82);
+  --app-scene-solar-highlight: rgb(255 255 255 / 0.9);
+  --app-scene-shadow-fill: rgb(71 96 74 / 0.16);
+  --app-scene-flood: #729077;
+  --app-scene-flood-opacity: 0.2;
+  --app-scene-comm: #aeb9b2;
 }
 
 @theme inline {
@@ -59,7 +260,10 @@
   --color-border: var(--app-border);
   --color-primary: var(--app-primary);
   --color-primary-hover: var(--app-primary-hover);
+  --color-primary-strong: var(--app-primary-strong);
   --color-primary-soft: var(--app-primary-soft);
+  --color-accent: var(--app-accent);
+  --color-accent-soft: var(--app-accent-soft);
   --color-success: var(--app-success);
   --color-success-soft: var(--app-success-soft);
   --color-warning: var(--app-warning);
@@ -71,25 +275,265 @@
   --color-text: var(--app-text);
   --color-text-secondary: var(--app-text-secondary);
   --color-text-muted: var(--app-text-muted);
+  --color-overlay: var(--app-overlay);
+  --color-divider: var(--app-divider);
+  --color-viz-purple: var(--app-viz-purple);
+  --color-viz-cyan: var(--app-viz-cyan);
   --shadow-panel: var(--app-shadow-panel);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --shadow-popover: var(--app-shadow-popover);
+  --shadow-drawer: var(--app-shadow-drawer);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --font-sans: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-display: var(--app-font-display);
 }
 
-/* 迁移完成、移除 global.scss 后本文件即基础样式唯一来源。 */
+/* ===== 全局底色 =====
+ * 渐变底 + 顶部主题色辉光 + 极淡科技网格；app 布局容器保持透明以透出此底。 */
 body {
   min-width: 320px;
   margin: 0;
   color: var(--app-text);
-  background: var(--app-bg);
+  background-color: var(--app-bg);
+  background-image:
+    linear-gradient(var(--app-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--app-grid-line) 1px, transparent 1px),
+    radial-gradient(1100px 520px at 50% -8%, var(--app-bg-tint), transparent 62%),
+    linear-gradient(180deg, var(--app-bg-from) 0%, var(--app-bg-mid) 46%, var(--app-bg-to) 100%);
+  background-size:
+    44px 44px,
+    44px 44px,
+    auto,
+    auto;
+  background-attachment: fixed;
   font-family: var(--font-sans);
+}
+
+/* 不引入 preflight 的补偿：
+ * 1) 全局 border-box——Tailwind 工具类（如 w-full + px-*）均按 border-box 语义设计，
+ *    content-box 下 w-full+px-* 会横向溢出视口；
+ * 2) 裸按钮去掉 UA 默认底（带 bg-* 工具类的按钮按类选择器优先生效，不受影响）。 */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+button {
+  background-color: transparent;
+}
+
+/* ===== HUD 科技风装饰 =====
+ * 角标括号（左上/右下 L 形主题色亮线）贴在面板四角，模拟 HUD 瞄准框；
+ * 顶缘主题色渐变发丝线增加"大屏"质感。仅用于顶层面板，避免嵌套噪声。 */
+.hud-panel {
+  position: relative;
+}
+.hud-panel::before,
+.hud-panel::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--app-primary);
+  border-left: 2px solid var(--app-primary);
+  filter: drop-shadow(0 0 4px var(--app-glow-line));
+}
+.hud-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--app-primary);
+  border-right: 2px solid var(--app-primary);
+  filter: drop-shadow(0 0 4px var(--app-glow-line));
+}
+.hud-panel > .dashboard-panel__header:first-child {
+  border-bottom: 1px solid var(--app-border);
+}
+
+/* ===== 排版层级 =====
+ * 标题/数值走 display 字体（数字更有"仪表"感，中文自动回退 PingFang）；
+ * 面板标题统一为 15px"栏目牌"（切角色块前缀），拉开与正文的层级。 */
+.dashboard-panel__header h2,
+.overview-widget-title,
+.edge-business-band header h2,
+.edge-trend-region header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.dashboard-panel__header h2::before,
+.overview-widget-title::before,
+.edge-business-band header h2::before,
+.edge-trend-region header h2::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--app-primary), var(--app-glow-soft));
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+
+.page-header h1,
+.section-title h2 {
+  font-family: var(--app-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.app-sidebar__brand-copy strong,
+.overview-top-header__brand strong {
+  font-family: var(--app-font-display);
+  letter-spacing: 0.1em;
+}
+.live-clock {
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.metric-card strong,
+.dispatch-overview__values strong,
+.edge-gauge strong {
+  font-family: var(--app-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.overview-top-header__link.is-active::after {
+  transform: skewX(-24deg);
+}
+
+/* ===== 总览指标数据带 =====
+ * 通栏数据带：竖向细分隔线分栏、行间横向 hairline，
+ * 数字大、标签小字距宽——贴近大屏排版。 */
+.overview-summary__band > div {
+  min-width: 0;
+  padding-inline: 14px;
+  border-left: 1px solid var(--app-divider);
+}
+.overview-summary__band > div:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: 0;
+}
+.overview-summary__band > div:nth-child(n + 4) {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--app-divider);
+}
+@media (max-width: 767px) {
+  .overview-summary__band > div {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .overview-summary__band > div:nth-child(n + 3) {
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px solid var(--app-divider);
+  }
+}
+
+/* 面板顶缘辉光发丝线（配合 shadow-panel 使用）。 */
+.dashboard-panel,
+.edge-panel {
+  background-image: linear-gradient(180deg, var(--app-panel-sheen), transparent 44px);
+}
+
+/* 顶栏底部与侧栏右缘的霓虹渐变线。 */
+.app-header,
+.overview-top-header {
+  position: relative;
+}
+.app-header::after,
+.overview-top-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--app-glow-line) 30%, var(--app-glow-line) 70%, transparent);
+}
+.app-sidebar {
+  position: relative;
+}
+.app-sidebar::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: -1px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--app-glow-line) 30%, var(--app-glow-line) 70%, transparent);
+}
+
+/* ===== SVG 插画令牌挂点 =====
+ * 渐变 stop、滤镜投影无法用工具类表达，用语义类把颜色引到 --app-* 变量上。 */
+.scene-ground-top {
+  stop-color: var(--app-scene-ground-1);
+}
+.scene-ground-bottom {
+  stop-color: var(--app-scene-ground-2);
+}
+.scene-solar-1 {
+  stop-color: var(--app-scene-solar-1);
+}
+.scene-solar-2 {
+  stop-color: var(--app-scene-solar-2);
+}
+.scene-solar-3 {
+  stop-color: var(--app-scene-solar-3);
+}
+.scene-cabinet-front-1 {
+  stop-color: var(--app-scene-cabinet-side);
+}
+.scene-cabinet-front-2 {
+  stop-color: var(--app-scene-surface-raised);
+}
+#campus-soft-shadow feDropShadow {
+  flood-color: var(--app-scene-flood);
+  flood-opacity: var(--app-scene-flood-opacity);
+}
+.shield-glow-start {
+  stop-color: var(--app-primary);
+}
+.shield-glow-end {
+  stop-color: var(--app-bg);
+}
+.shield-halo {
+  fill: var(--app-surface);
+  stroke: var(--app-viz-track);
+}
+.shield-ticks {
+  stroke: var(--app-viz-steel);
+}
+
+/* ===== 仪表/迷你趋势线色（数据可视化辅助色）===== */
+.gauge-tone-blue {
+  stroke: var(--app-info);
+}
+.gauge-tone-purple {
+  stroke: var(--app-viz-purple);
+}
+.gauge-tone-green {
+  stroke: var(--app-success);
+}
+.gauge-tone-cyan {
+  stroke: var(--app-viz-cyan);
+}
+.gauge-track,
+.spark-baseline {
+  stroke: var(--app-viz-track);
 }
 
 /* ===== 总览园区 SVG 场景（等距光储并网插画与能流动画）=====
  * 这些类与 EnergyTopology 的 SVG 场景强耦合（绝对定位百分比、渐变、描边），
- * 保留为组件级 CSS；颜色令牌使用 :root 的 --app-* 变量以支持高对比主题。 */
+ * 颜色全部来自 --app-scene-* / --app-* 令牌，随皮肤整体切换。 */
 
 @keyframes energy-flow {
   to {
@@ -120,7 +564,7 @@ body {
   stroke: var(--app-success);
 }
 .energy-flow--ac {
-  stroke: var(--app-info);
+  stroke: var(--app-primary);
 }
 .energy-flow--grid-import {
   stroke: var(--app-info);
@@ -137,7 +581,7 @@ body {
   stroke: var(--app-info);
 }
 .energy-flow--communication {
-  stroke: #c6ceca;
+  stroke: var(--app-scene-comm);
   stroke-width: 1;
   stroke-dasharray: 3 7;
   animation: none;
@@ -161,12 +605,18 @@ textarea:focus-visible {
 .topology-campus {
   position: relative;
   width: 100%;
-  min-width: 760px;
-  min-height: 600px;
+  min-width: 0;
+  min-height: 520px;
+  aspect-ratio: 1000 / 620;
   overflow: hidden;
-  border: 1px solid #e2e8e4;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #fff 0 18%, #fbfdfb 52%, #f7faf8 100%);
+  border: 1px solid var(--app-scene-frame);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    var(--app-scene-sky-1) 0 18%,
+    var(--app-scene-sky-2) 52%,
+    var(--app-scene-sky-3) 100%
+  );
 }
 .topology-campus__scene {
   position: absolute;
@@ -178,18 +628,18 @@ textarea:focus-visible {
 }
 .campus-plot-tile {
   fill: url(#campus-ground);
-  stroke: #d6e3d2;
+  stroke: var(--app-scene-plot-line);
   stroke-width: 2;
   filter: url(#campus-soft-shadow);
 }
 .campus-road {
-  fill: #fff;
-  stroke: #e3e8e5;
+  fill: var(--app-scene-road);
+  stroke: var(--app-scene-road-line);
   stroke-width: 1.5;
 }
 .campus-road-mark {
   fill: none;
-  stroke: #d9dfdb;
+  stroke: var(--app-scene-road-mark);
   stroke-width: 1;
   stroke-dasharray: 10 10;
 }
@@ -197,38 +647,38 @@ textarea:focus-visible {
   filter: url(#campus-soft-shadow);
 }
 .campus-solar-shadow {
-  fill: rgb(71 96 74 / 0.16);
+  fill: var(--app-scene-shadow-fill);
   stroke: none;
 }
 .campus-solar-stand {
   fill: none;
-  stroke: #c4cdc8;
+  stroke: var(--app-scene-steel);
   stroke-width: 4;
 }
 .campus-solar-panel {
   fill: url(#solar-blue);
-  stroke: #fff;
-  stroke-width: 4;
+  stroke: var(--app-scene-screen);
+  stroke-width: 2;
 }
 .campus-solar-field
   > path:not(.campus-solar-shadow, .campus-solar-stand, .campus-solar-panel, .campus-solar-highlight) {
   fill: none;
-  stroke: rgb(255 255 255 / 0.82);
+  stroke: var(--app-scene-solar-line);
   stroke-width: 1.4;
 }
 .campus-solar-highlight {
   fill: none;
-  stroke: rgb(255 255 255 / 0.9);
+  stroke: var(--app-scene-solar-highlight);
   stroke-width: 2;
 }
 .campus-trees path {
   fill: none;
-  stroke: #688c58;
+  stroke: var(--app-scene-tree-trunk);
   stroke-width: 3;
 }
 .campus-trees circle {
-  fill: #6eb152;
-  stroke: #4e9740;
+  fill: var(--app-scene-tree-1);
+  stroke: var(--app-scene-tree-2);
   stroke-width: 1;
 }
 .campus-equipment-cabinet {
@@ -236,41 +686,41 @@ textarea:focus-visible {
 }
 .campus-cabinet-shadow,
 .campus-tower-shadow {
-  fill: rgb(67 83 72 / 0.14);
+  fill: var(--app-scene-shadow-fill);
 }
 .campus-cabinet-top {
-  fill: #fafcfb;
-  stroke: #ccd3cf;
+  fill: var(--app-scene-cabinet-top);
+  stroke: var(--app-scene-glass-border);
 }
 .campus-cabinet-side {
-  fill: #cbd2cf;
-  stroke: #b8c0bc;
+  fill: var(--app-scene-cabinet-side);
+  stroke: var(--app-scene-glass-border);
 }
 .campus-cabinet-front {
   fill: url(#cabinet-front);
-  stroke: #c4cbc7;
+  stroke: var(--app-scene-glass-border);
 }
 .campus-cabinet-screen {
-  fill: #54a869;
-  stroke: #d6eadb;
+  fill: var(--app-scene-screen);
+  stroke: var(--app-scene-screen-line);
 }
 .campus-cabinet-vents {
   fill: none;
-  stroke: #c2c9c5;
+  stroke: var(--app-scene-steel);
   stroke-width: 2;
 }
 .campus-cabinet-door {
-  fill: #f4f6f5;
-  stroke: #bdc6c1;
+  fill: var(--app-scene-cabinet-door);
+  stroke: var(--app-scene-glass-border);
 }
 .campus-cabinet-meter {
-  fill: #19865c;
-  stroke: #fff;
+  fill: var(--app-scene-screen);
+  stroke: var(--app-scene-meter-line);
   stroke-width: 3;
 }
 .campus-tower-frame {
   fill: none;
-  stroke: #929a9e;
+  stroke: var(--app-scene-tower);
   stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -278,7 +728,7 @@ textarea:focus-visible {
 }
 .campus-tower-wire {
   fill: none;
-  stroke: #b4babd;
+  stroke: var(--app-scene-wire);
   stroke-width: 1.5;
 }
 .campus-flow {
@@ -294,7 +744,7 @@ textarea:focus-visible {
   stroke: var(--app-info);
 }
 .campus-flow--communication {
-  stroke: #aeb9b2;
+  stroke: var(--app-scene-comm);
   stroke-width: 1.5;
   stroke-dasharray: 3 7;
 }
@@ -316,10 +766,10 @@ textarea:focus-visible {
   align-items: center;
   min-width: 0;
   padding: 8px 12px;
-  border: 1px solid #d8e1dc;
+  border: 1px solid var(--app-scene-glass-border);
   border-radius: 5px;
-  background: rgb(255 255 255 / 0.97);
-  box-shadow: 0 2px 7px rgb(34 70 48 / 0.04);
+  background: var(--app-scene-glass);
+  box-shadow: var(--app-shadow-panel);
 }
 .topology-campus__summary svg {
   grid-row: 1 / 3;
@@ -351,10 +801,10 @@ textarea:focus-visible {
   color: var(--app-text);
   font: inherit;
   text-align: left;
-  border: 1px solid #d7dfda;
+  border: 1px solid var(--app-scene-glass-border);
   border-radius: 5px;
-  background: rgb(255 255 255 / 0.97);
-  box-shadow: 0 3px 8px rgb(45 72 56 / 0.07);
+  background: var(--app-scene-glass);
+  box-shadow: var(--app-shadow-panel);
   text-decoration: none;
 }
 button.campus-device {
@@ -363,9 +813,11 @@ button.campus-device {
 button.campus-device:hover,
 .campus-device--edge:hover {
   color: var(--app-text);
-  border-color: #91c3ac;
-  background: #fff;
-  box-shadow: 0 6px 16px rgb(45 72 56 / 0.12);
+  border-color: var(--app-primary);
+  background: var(--app-scene-glass-hover);
+  box-shadow:
+    0 0 12px var(--app-glow-line),
+    var(--app-shadow-panel);
 }
 .campus-device:focus-visible {
   outline: 2px solid var(--app-primary);
@@ -470,8 +922,8 @@ button.campus-device:hover,
   right: auto;
   bottom: auto;
   padding: 7px 9px;
-  border: 1px solid #d9e3dc;
-  background: rgb(255 255 255 / 0.95);
+  border: 1px solid var(--app-scene-glass-border);
+  background: var(--app-scene-glass);
 }
 .energy-topology .energy-topology__grid-live {
   right: auto;
@@ -479,9 +931,9 @@ button.campus-device:hover,
   left: 12px;
   z-index: 4;
   padding: 7px 9px;
-  border: 1px solid #dce6df;
+  border: 1px solid var(--app-scene-glass-border);
   border-radius: 5px;
-  background: rgb(255 255 255 / 0.96);
+  background: var(--app-scene-glass);
 }
 .topology-campus__flow-status {
   position: absolute;

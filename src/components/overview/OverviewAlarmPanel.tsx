@@ -71,7 +71,7 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
 
       <Dialog.Root open={Boolean(selected)} onOpenChange={(open) => !open && setSelectedId(undefined)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="alarm-detail-backdrop fixed inset-0 z-[80] bg-[rgba(23,28,25,0.28)]" />
+          <Dialog.Overlay className="alarm-detail-backdrop fixed inset-0 z-[80] bg-overlay" />
           <Dialog.Content
             aria-label={selected ? `${selected.cause}告警详情` : undefined}
             className="fixed inset-0 z-[80] grid place-items-center p-[18px]"

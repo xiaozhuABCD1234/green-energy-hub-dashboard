@@ -62,7 +62,7 @@ export function AnalyticsPage() {
                 className={cn(
                   'min-h-[36px] min-w-[120px] rounded-md border border-transparent px-[14px] py-[7px] text-[13px]',
                   value === activeSection
-                    ? 'border-[#b9dec9] bg-primary-soft text-primary'
+                    ? 'border-success/40 bg-primary-soft text-primary'
                     : 'text-text-secondary hover:text-text',
                 )}
               >

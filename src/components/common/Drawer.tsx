@@ -32,7 +32,7 @@ export function Drawer({ open, title, onClose, children, contentClassName, heade
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="drawer-backdrop fixed inset-0 z-50 bg-[rgba(23,28,25,0.28)]" />
+        <Dialog.Overlay className="drawer-backdrop fixed inset-0 z-50 bg-overlay" />
         <Dialog.Content
           aria-label={title}
           onCloseAutoFocus={(event) => {
@@ -41,7 +41,7 @@ export function Drawer({ open, title, onClose, children, contentClassName, heade
           }}
           className={cn(
             'drawer fixed inset-y-0 right-0 z-50 flex min-h-full w-[min(480px,100vw)] flex-col bg-surface',
-            'border-l border-border shadow-[-8px_0_24px_rgba(23,36,29,0.08)]',
+            'border-l border-border shadow-drawer',
             contentClassName,
           )}
         >
@@ -53,7 +53,7 @@ export function Drawer({ open, title, onClose, children, contentClassName, heade
           >
             <Dialog.Title className="m-0 text-[18px] text-text">{title}</Dialog.Title>
             <Dialog.Close
-              className="drawer__close inline-flex min-h-[36px] items-center rounded-sm border border-border bg-white px-3 py-[7px] text-[13px] text-text-secondary"
+              className="drawer__close inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface px-3 py-[7px] text-[13px] text-text-secondary"
               aria-label={`关闭${title}`}
             >
               关闭

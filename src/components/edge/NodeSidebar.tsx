@@ -41,13 +41,13 @@ function HealthShield() {
     <svg viewBox="0 0 84 84" role="img" aria-label="设备健康防护盾牌" className="size-full fill-none">
       <defs>
         <radialGradient id="edge-health-core">
-          <stop stopColor="#37edaf" stopOpacity=".35" />
-          <stop offset="1" stopColor="#075949" stopOpacity=".05" />
+          <stop className="shield-glow-start" stopOpacity=".35" />
+          <stop offset="1" className="shield-glow-end" stopOpacity=".05" />
         </radialGradient>
       </defs>
-      <circle className="edge-health-shield__halo fill-white stroke-[#b9dfca]" cx="42" cy="42" r="35" />
+      <circle className="edge-health-shield__halo shield-halo" cx="42" cy="42" r="35" />
       <circle
-        className="edge-health-shield__ticks stroke-[#9bcdb2]"
+        className="edge-health-shield__ticks shield-ticks"
         cx="42"
         cy="42"
         r="31"
@@ -56,7 +56,7 @@ function HealthShield() {
         fill="none"
       />
       <path
-        className="edge-health-shield__body fill-[#daf1e4] stroke-success"
+        className="edge-health-shield__body fill-success-soft stroke-success"
         d="M42 17 62 25v16c0 13-8 22-20 28-12-6-20-15-20-28V25Z"
       />
       <path className="edge-health-shield__check stroke-success" strokeWidth="3" d="m32 42 7 7 14-15" fill="none" />
@@ -80,7 +80,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
 
   return (
     <aside
-      className="edge-sidebar grid min-w-0 gap-4 min-[1200px]:max-[1439px]:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] min-[1200px]:max-[1439px]:items-start"
+      className="edge-sidebar grid min-w-0 gap-4 min-[1200px]:max-[1439px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[1200px]:max-[1439px]:items-start"
       aria-label="节点系统状态"
     >
       <DashboardPanel
@@ -136,7 +136,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
         <div className="mt-2.5 grid grid-cols-5 gap-[5px]">
           {node.health.components.map((component) => (
             <span key={component.id} className="grid gap-1">
-              <i className="block h-1 rounded-full bg-[#e5ece8]">
+              <i className="block h-1 rounded-full bg-border">
                 <span className="block h-1 -mt-1 rounded-full bg-success" style={{ width: `${component.score}%` }} />
               </i>
               <small className="text-center text-[12px] text-text-secondary">{component.name}</small>
@@ -163,7 +163,7 @@ export function NodeSidebar({ node, alarmCount, onOpenHealth }: NodeSidebarProps
         <Link
           to="/alarms"
           aria-label="进入节点告警中心"
-          className="mt-[9px] flex min-h-[36px] items-center justify-between rounded-[7px] border border-[#f1d6aa] px-[9px] text-[12px] text-warning no-underline"
+          className="mt-[9px] flex min-h-[36px] items-center justify-between rounded-[7px] border border-warning/40 px-[9px] text-[12px] text-warning no-underline"
         >
           进入告警中心 <ChevronRight size={13} />
         </Link>

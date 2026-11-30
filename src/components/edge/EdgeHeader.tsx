@@ -17,7 +17,7 @@ interface EdgeHeaderProps {
 }
 
 const actionControl =
-  'inline-flex min-h-[34px] items-center gap-[5px] rounded-[7px] border border-border bg-white px-2.5 text-[12px] text-text-secondary no-underline hover:border-[#bfd4ed] hover:bg-info-soft hover:text-info';
+  'inline-flex min-h-[34px] items-center gap-[5px] rounded-[7px] border border-border bg-surface px-2.5 text-[12px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
 
 export function EdgeHeader({
   nodeId,
@@ -32,7 +32,7 @@ export function EdgeHeader({
 }: EdgeHeaderProps) {
   return (
     <PageHeader
-      className="edge-page-header min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel max-[1199px]:items-start"
+      className="edge-page-header hud-panel min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel max-[1199px]:items-start"
       title="边缘AI算力节点监控"
       subtitle={`${platform} 异构计算节点 · ${nodeName}`}
       leading={
@@ -40,7 +40,7 @@ export function EdgeHeader({
           <Link
             to="/overview"
             aria-label="返回综合能源总览"
-            className="grid size-[34px] place-items-center rounded-lg border border-[#d7e5f5] bg-info-soft text-info"
+            className="grid size-[34px] place-items-center rounded-lg border border-border bg-info-soft text-info"
           >
             <ArrowLeft size={18} />
           </Link>

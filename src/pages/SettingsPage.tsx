@@ -90,40 +90,37 @@ export function SettingsPage() {
               }
               aria-label="界面主题"
             >
-              <label className="flex items-center gap-1.5 text-[13px]">
-                <RadioGroup.Item
-                  value="standard"
-                  className="size-4 rounded-full border border-border bg-white data-[state=checked]:border-primary"
-                >
-                  <RadioGroup.Indicator className="grid size-full place-items-center">
-                    <span className="size-2 rounded-full bg-primary" />
-                  </RadioGroup.Indicator>
-                </RadioGroup.Item>
-                标准浅色
-              </label>
-              <label className="flex items-center gap-1.5 text-[13px]">
-                <RadioGroup.Item
-                  value="contrast"
-                  className="size-4 rounded-full border border-border bg-white data-[state=checked]:border-primary"
-                >
-                  <RadioGroup.Indicator className="grid size-full place-items-center">
-                    <span className="size-2 rounded-full bg-primary" />
-                  </RadioGroup.Indicator>
-                </RadioGroup.Item>
-                高对比浅色
-              </label>
+              {(
+                [
+                  { value: 'standard', label: '标准深色' },
+                  { value: 'jade', label: '青玉浅色' },
+                  { value: 'contrast', label: '高对比深色' },
+                ] as const
+              ).map(({ value, label }) => (
+                <label key={value} className="flex items-center gap-1.5 text-[13px]">
+                  <RadioGroup.Item
+                    value={value}
+                    className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
+                  >
+                    <RadioGroup.Indicator className="grid size-full place-items-center">
+                      <span className="size-2 rounded-full bg-primary" />
+                    </RadioGroup.Indicator>
+                  </RadioGroup.Item>
+                  {label}
+                </label>
+              ))}
             </RadioGroup.Root>
           </fieldset>
           <p
             className={cn(
-              'demo-disclaimer rounded-sm border border-[#f5dfb8] bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-[#8a5910]',
+              'demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning',
             )}
           >
             这些设置仅影响当前浏览器中的演示界面，不会连接、配置或控制任何真实设备。
           </p>
           <button
             type="submit"
-            className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary bg-primary px-[13px] py-[7px] font-semibold text-white"
+            className="primary-action inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-sm border border-primary-strong bg-primary-strong px-[13px] py-[7px] font-semibold text-white"
           >
             <Save size={15} />
             保存本地设置

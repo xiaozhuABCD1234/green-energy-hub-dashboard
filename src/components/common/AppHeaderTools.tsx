@@ -35,7 +35,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn(
-        'app-header__tools relative z-20 flex items-center justify-end gap-2 text-[#566277]',
+        'app-header__tools relative z-20 flex items-center justify-end gap-2 text-text-secondary',
         'max-sm:w-full max-sm:min-w-0 max-sm:flex-wrap max-sm:justify-start',
       )}
     >
@@ -46,7 +46,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
           value={siteId}
           onChange={(event) => void setSite(event.target.value as typeof siteId)}
           className={cn(
-            'rounded-[5px] border border-border bg-white px-2 py-[5px] text-[12px]',
+            'rounded-[5px] border border-border bg-surface px-2 py-[5px] text-[12px]',
             compact ? 'min-w-[142px] max-[1500px]:min-w-[128px]' : 'min-w-[150px]',
             'max-sm:min-w-0 max-sm:flex-1',
           )}
@@ -60,7 +60,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
       </label>
       <span
         className={cn(
-          'whitespace-nowrap rounded-[4px] border border-[#b9e1c8] px-1.5 py-[3px] text-[12px] text-[#28754d]',
+          'whitespace-nowrap rounded-[4px] border border-success/40 px-1.5 py-[3px] text-[12px] text-success',
           compact && 'hidden',
         )}
       >
@@ -72,10 +72,10 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
         <Popover.Root>
           <Popover.Trigger
             aria-label="打开通知"
-            className="relative inline-flex h-[31px] items-center justify-center rounded-[5px] border border-border bg-white px-2 text-[#566277]"
+            className="relative inline-flex h-[31px] items-center justify-center rounded-[5px] border border-border bg-surface px-2 text-text-secondary"
           >
             <Bell size={17} />
-            <span className="absolute -right-[5px] -top-[5px] grid size-4 place-items-center rounded-full bg-[#de4b59] text-[12px] text-white">
+            <span className="absolute -right-[5px] -top-[5px] grid size-4 place-items-center rounded-full bg-danger text-[12px] text-white">
               2
             </span>
           </Popover.Trigger>
@@ -85,27 +85,27 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
               sideOffset={10}
               role="dialog"
               aria-label="通知中心"
-              className="z-50 w-[300px] max-sm:w-[min(300px,100vw-16px)] rounded-md border border-border bg-surface p-3 text-[#253047] shadow-[0_16px_32px_rgba(34,49,71,0.16)]"
+              className="z-50 w-[300px] max-sm:w-[min(300px,100vw-16px)] rounded-md border border-border bg-surface p-3 text-text shadow-popover"
             >
               <header className="flex items-center justify-between border-b border-border pb-2">
                 <strong>通知中心</strong>
                 <Popover.Close
                   aria-label="关闭通知"
-                  className="grid size-[27px] place-items-center rounded-[4px] border border-border text-[#566277]"
+                  className="grid size-[27px] place-items-center rounded-[4px] border border-border text-text-secondary"
                 >
                   <X size={15} />
                 </Popover.Close>
               </header>
               <ul className="my-2 list-none p-0">
-                <li className="flex items-center gap-2 border-b border-[#edf0f4] px-[3px] py-[9px] text-[12px] text-[#566277]">
+                <li className="flex items-center gap-2 border-b border-border px-[3px] py-[9px] text-[12px] text-text-secondary">
                   <span className="notice-dot notice-dot--warning size-2 shrink-0 rounded-full bg-warning" />
                   储能电池温差接近阈值
-                  <time className="ml-auto text-[#8490a4]">07:42</time>
+                  <time className="ml-auto text-text-muted">07:42</time>
                 </li>
-                <li className="flex items-center gap-2 border-b border-[#edf0f4] px-[3px] py-[9px] text-[12px] text-[#566277]">
+                <li className="flex items-center gap-2 border-b border-border px-[3px] py-[9px] text-[12px] text-text-secondary">
                   <span className="notice-dot size-2 shrink-0 rounded-full bg-info" />
                   今日能源预测已更新
-                  <time className="ml-auto text-[#8490a4]">07:30</time>
+                  <time className="ml-auto text-text-muted">07:30</time>
                 </li>
               </ul>
               <Popover.Close asChild>
@@ -126,7 +126,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
         aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
         title={isFullscreen ? '退出全屏' : '进入全屏'}
         onClick={() => void toggleFullscreen()}
-        className="inline-flex h-[31px] items-center justify-center rounded-[5px] border border-border bg-white px-2 text-[#566277]"
+        className="inline-flex h-[31px] items-center justify-center rounded-[5px] border border-border bg-surface px-2 text-text-secondary"
       >
         {isFullscreen ? <Minimize size={17} /> : <Expand size={17} />}
       </button>
@@ -135,7 +135,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
         <DropdownMenu.Root>
           <DropdownMenu.Trigger
             aria-label="用户菜单"
-            className="inline-flex h-[31px] items-center justify-center gap-[5px] rounded-[5px] border border-border bg-white px-2 text-[12px] text-[#566277]"
+            className="inline-flex h-[31px] items-center justify-center gap-[5px] rounded-[5px] border border-border bg-surface px-2 text-[12px] text-text-secondary"
           >
             <UserRound size={16} />
             值班员
@@ -144,7 +144,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
             <DropdownMenu.Content
               align="end"
               sideOffset={10}
-              className="z-50 min-w-[190px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-[#253047] shadow-[0_16px_32px_rgba(34,49,71,0.16)]"
+              className="z-50 min-w-[190px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-text shadow-popover"
             >
               <DropdownMenu.Item className="cursor-default rounded p-1 text-left data-[highlighted]:bg-surface-raised">
                 演示账户 · 只读数据

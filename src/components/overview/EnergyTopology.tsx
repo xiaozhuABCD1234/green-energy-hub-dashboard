@@ -141,7 +141,7 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
   const storageDirectionClass = `storage-${assets.storageMode}`;
 
   return (
-    <div className="energy-topology relative min-h-[630px] overflow-x-auto min-[1600px]:flex min-[1600px]:flex-1 min-[1600px]:flex-col">
+    <div className="energy-topology relative overflow-x-auto">
       <div
         className="energy-topology__environment static flex w-full justify-center gap-[18px] px-2 pb-2.5 text-[12px] text-text-secondary"
         aria-label="园区环境数据"
@@ -179,20 +179,20 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
         <svg className="topology-campus__scene" viewBox="0 0 1000 620" aria-hidden="true">
           <defs>
             <linearGradient id="campus-ground" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#edf5e4" />
-              <stop offset="1" stopColor="#dcebd5" />
+              <stop offset="0" className="scene-ground-top" />
+              <stop offset="1" className="scene-ground-bottom" />
             </linearGradient>
             <linearGradient id="solar-blue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#a9cef1" />
-              <stop offset=".55" stopColor="#4e8dcf" />
-              <stop offset="1" stopColor="#2f6fae" />
+              <stop offset="0" className="scene-solar-1" />
+              <stop offset=".55" className="scene-solar-2" />
+              <stop offset="1" className="scene-solar-3" />
             </linearGradient>
             <linearGradient id="cabinet-front" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#fff" />
-              <stop offset="1" stopColor="#dfe4e2" />
+              <stop offset="0" className="scene-cabinet-front-1" />
+              <stop offset="1" className="scene-cabinet-front-2" />
             </linearGradient>
             <filter id="campus-soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
-              <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#729077" floodOpacity=".18" />
+              <feDropShadow dx="0" dy="5" stdDeviation="5" />
             </filter>
           </defs>
           <path className="campus-plot-tile campus-plot-tile--a" d="M25 68 321 68 331 431 60 456Z" />
@@ -270,7 +270,7 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
 
         {edgeNode?.edgeNodeId && (
           <Link
-            className="campus-device campus-device--edge energy-topology__edge-link inline-flex items-center gap-1.5 border border-[#d9e3dc] bg-[rgba(255,255,255,0.95)] px-[9px] py-[7px] text-[12px] text-text-secondary no-underline hover:text-primary"
+            className="campus-device campus-device--edge energy-topology__edge-link inline-flex items-center gap-1.5 border border-border bg-surface px-[9px] py-[7px] text-[12px] text-text-secondary no-underline hover:text-primary"
             role="button"
             aria-label="进入边缘AI节点监控"
             to={`/edge-nodes/${edgeNode.edgeNodeId}`}

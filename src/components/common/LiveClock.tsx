@@ -19,7 +19,7 @@ export function LiveClock({ now: suppliedNow, className }: LiveClockProps) {
   }, [suppliedNow]);
   return (
     <time
-      className={cn('live-clock whitespace-nowrap text-[12px] text-[#68758a]', className)}
+      className={cn('live-clock whitespace-nowrap text-[12px] text-text-muted', className)}
       dateTime={now.toISOString()}
       aria-label="当前时间"
     >

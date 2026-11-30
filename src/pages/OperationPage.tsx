@@ -45,7 +45,7 @@ export function OperationPage() {
       <div className="mb-4">
         <SectionTitle title="运行监控" subtitle="场站设备遥测与历史趋势 · 展示数据为本地模拟数据" />
       </div>
-      <div className="grid grid-cols-[minmax(300px,0.72fr)_minmax(0,1.7fr)] gap-4 max-[1439px]:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.4fr)] max-lg:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,0.72fr)_minmax(0,1.7fr)] gap-4 max-lg:grid-cols-1">
         <DashboardPanel
           className="auxiliary-panel rounded-md bg-surface"
           headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"

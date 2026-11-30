@@ -50,7 +50,7 @@ async function findApplicationPageHeading(name: string) {
 }
 
 describe('application routing and global controls', () => {
-  it('boots into the enterprise light visual system', async () => {
+  it('boots into the enterprise dark visual system', async () => {
     render(
       <MemoryRouter initialEntries={['/overview']}>
         <App />
@@ -62,7 +62,7 @@ describe('application routing and global controls', () => {
     expect(document.querySelector('.dashboard-panel')).toBeTruthy();
   });
 
-  it('renders the white admin shell and its complete Chinese sidebar on every route', async () => {
+  it('renders the dark HUD admin shell and its complete Chinese sidebar on every route', async () => {
     render(
       <MemoryRouter initialEntries={['/edge-nodes/edge-01']}>
         <App />
@@ -417,7 +417,7 @@ describe('auxiliary page interactions', () => {
     );
     await user.selectOptions(await screen.findByLabelText('默认场站'), 'pro-campus');
     await user.selectOptions(screen.getByLabelText('刷新周期设置'), '30');
-    await user.click(screen.getByRole('radio', { name: '高对比浅色' }));
+    await user.click(screen.getByRole('radio', { name: '高对比深色' }));
     await user.click(screen.getByRole('button', { name: '保存本地设置' }));
     await waitFor(() => expect(screen.getByLabelText('场站切换')).toHaveValue('pro-campus'));
     firstView.unmount();

@@ -13,20 +13,20 @@ const labels = {
 
 /** 状态色板：与旧 status-tag--* 色板一一对应（success/warning/muted/danger）。 */
 const toneClass: Record<Status, string> = {
-  online: 'text-success bg-success-soft',
-  healthy: 'text-success bg-success-soft',
-  running: 'text-success bg-success-soft',
-  completed: 'text-success bg-success-soft',
-  warning: 'text-warning bg-warning-soft',
-  queued: 'text-warning bg-warning-soft',
-  updating: 'text-warning bg-warning-soft',
-  waiting: 'text-warning bg-warning-soft',
-  idle: 'text-text-secondary bg-surface-raised',
-  stopped: 'text-text-secondary bg-surface-raised',
-  fault: 'text-danger bg-danger-soft',
-  critical: 'text-danger bg-danger-soft',
-  offline: 'text-danger bg-danger-soft',
-  failed: 'text-danger bg-danger-soft',
+  online: 'border-success/40 text-success bg-success-soft',
+  healthy: 'border-success/40 text-success bg-success-soft',
+  running: 'border-success/40 text-success bg-success-soft',
+  completed: 'border-success/40 text-success bg-success-soft',
+  warning: 'border-warning/40 text-warning bg-warning-soft',
+  queued: 'border-warning/40 text-warning bg-warning-soft',
+  updating: 'border-warning/40 text-warning bg-warning-soft',
+  waiting: 'border-warning/40 text-warning bg-warning-soft',
+  idle: 'border-border text-text-secondary bg-surface-raised',
+  stopped: 'border-border text-text-secondary bg-surface-raised',
+  fault: 'border-danger/40 text-danger bg-danger-soft',
+  critical: 'border-danger/40 text-danger bg-danger-soft',
+  offline: 'border-danger/40 text-danger bg-danger-soft',
+  failed: 'border-danger/40 text-danger bg-danger-soft',
 };
 
 export function StatusTag({ status }: { status: Status }) {
@@ -34,7 +34,7 @@ export function StatusTag({ status }: { status: Status }) {
     <span
       className={cn(
         `status-tag status-tag--${status}`,
-        'inline-flex rounded-full px-2 py-[2px] text-[13px]',
+        'inline-flex items-center rounded-[4px] border px-[7px] py-[1px] text-[12px] tracking-[0.02em]',
         toneClass[status],
       )}
     >
