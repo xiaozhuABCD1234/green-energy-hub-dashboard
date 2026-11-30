@@ -12,17 +12,17 @@ interface GaugeDatum {
 }
 
 const toneStroke: Record<GaugeDatum['tone'], string> = {
-  blue: 'stroke-info',
-  purple: 'stroke-[#a78bfa]',
-  green: 'stroke-success',
-  cyan: 'stroke-[#60a5fa]',
+  blue: 'gauge-tone-blue',
+  purple: 'gauge-tone-purple',
+  green: 'gauge-tone-green',
+  cyan: 'gauge-tone-cyan',
 };
 
 const toneSparkline: Record<GaugeDatum['tone'], string> = {
-  blue: 'stroke-[#60a5fa]',
-  purple: 'stroke-[#a78bfa]',
-  green: 'stroke-success',
-  cyan: 'stroke-[#60a5fa]',
+  blue: 'gauge-tone-cyan',
+  purple: 'gauge-tone-purple',
+  green: 'gauge-tone-green',
+  cyan: 'gauge-tone-cyan',
 };
 
 function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
@@ -35,7 +35,7 @@ function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
     >
       <div className="relative grid size-[94px] place-items-center">
         <svg viewBox="0 0 42 42" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
-          <circle className="stroke-[#2c4d7e]" cx="21" cy="21" r="15.92" fill="none" strokeWidth="2" />
+          <circle className="gauge-track" cx="21" cy="21" r="15.92" fill="none" strokeWidth="2" />
           <circle
             className={cn(toneStroke[tone], 'rounded-full')}
             cx="21"
@@ -86,7 +86,7 @@ function EdgeSparkline({ label, data, tone }: { label: string; data: number[]; t
       aria-label={`${label}细线趋势，${recent.length} 个数据点，最新 ${recent.at(-1) ?? '无数据'}`}
       preserveAspectRatio="none"
     >
-      <line x1="2" y1="39" x2="158" y2="39" className="stroke-[#2c4d7e]" strokeWidth="1" />
+      <line x1="2" y1="39" x2="158" y2="39" className="spark-baseline" strokeWidth="1" />
       <polyline
         points={points}
         fill="none"

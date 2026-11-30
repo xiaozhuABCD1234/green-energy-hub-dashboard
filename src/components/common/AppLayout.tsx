@@ -40,7 +40,7 @@ export function AppLayout() {
 
           <Dialog.Root open={mobileOpen} onOpenChange={(open) => !open && closeMobileMenu()}>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 hidden bg-[rgba(2,8,20,0.62)] max-lg:block" />
+              <Dialog.Overlay className="fixed inset-0 z-40 hidden bg-overlay max-lg:block" />
               <Dialog.Content
                 aria-label="导航菜单"
                 className="fixed inset-y-0 left-0 z-50 hidden w-[196px] max-lg:block"

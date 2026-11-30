@@ -85,7 +85,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
               sideOffset={10}
               role="dialog"
               aria-label="通知中心"
-              className="z-50 w-[300px] max-sm:w-[min(300px,100vw-16px)] rounded-md border border-border bg-surface p-3 text-text shadow-[0_16px_32px_rgba(2,10,26,0.6)]"
+              className="z-50 w-[300px] max-sm:w-[min(300px,100vw-16px)] rounded-md border border-border bg-surface p-3 text-text shadow-popover"
             >
               <header className="flex items-center justify-between border-b border-border pb-2">
                 <strong>通知中心</strong>
@@ -144,7 +144,7 @@ export function AppHeaderTools({ compact = false }: { compact?: boolean }) {
             <DropdownMenu.Content
               align="end"
               sideOffset={10}
-              className="z-50 min-w-[190px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-text shadow-[0_16px_32px_rgba(2,10,26,0.6)]"
+              className="z-50 min-w-[190px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-text shadow-popover"
             >
               <DropdownMenu.Item className="cursor-default rounded p-1 text-left data-[highlighted]:bg-surface-raised">
                 演示账户 · 只读数据

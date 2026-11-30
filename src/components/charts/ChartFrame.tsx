@@ -1,4 +1,5 @@
 import { echarts, ReactECharts } from './echarts';
+import { getChartTheme } from './chartTheme';
 import type { EChartsOption } from 'echarts';
 
 interface ChartFrameProps {
@@ -11,7 +12,7 @@ export function ChartFrame({ option, summary, height, className = '' }: ChartFra
   const baseOption: EChartsOption = {
     backgroundColor: 'transparent',
     textStyle: {
-      color: '#dbe9ff',
+      color: getChartTheme().baseText,
       fontFamily: 'Inter, "PingFang SC", "Microsoft YaHei", sans-serif',
     },
     animationDuration: 350,

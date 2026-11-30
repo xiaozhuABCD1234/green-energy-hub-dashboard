@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChartFrame } from '../charts/ChartFrame';
-import { chartColors, lightChartAxisStyle, lightChartTooltipStyle } from '../charts/chartTheme';
+import { getChartTheme } from '../charts/chartTheme';
 import type { RevenueComposition, TrendPoint } from '../../types';
 
 interface PowerLoadChartProps {
@@ -13,6 +13,7 @@ interface PowerLoadChartProps {
 export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
   const [period, setPeriod] = useState<Period>('日');
   const now = new Date();
+  const theme = getChartTheme();
   const displayPower = reshapeTrend(power, period, now);
   const displayLoad = reshapeTrend(load, period, now);
   const displayForecast = reshapeTrend(forecast, period, now);
@@ -41,31 +42,31 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
         height="100%"
         summary={`${period}功率与负荷趋势图，包含光伏出力、园区负荷和预测功率`}
         option={{
-          color: [chartColors.info, chartColors.primary, chartColors.forecast],
+          color: [theme.info, theme.primary, theme.forecast],
           tooltip: {
             trigger: 'axis',
             axisPointer: { type: 'line' },
-            ...lightChartTooltipStyle,
+            ...theme.tooltip,
           },
           legend: {
             top: 0,
             right: 112,
             itemWidth: 17,
             itemHeight: 2,
-            textStyle: { color: '#9db4d8', fontSize: 11 },
+            textStyle: { color: theme.legendText, fontSize: 11 },
           },
           grid: { left: 42, right: 10, top: 33, bottom: 24 },
           xAxis: {
             type: 'category',
             boundaryGap: false,
             data: displayPower.map((item) => item.time),
-            ...lightChartAxisStyle,
+            ...theme.axis,
           },
           yAxis: {
             type: 'value',
             name: 'kW',
-            nameTextStyle: { color: '#8fa8cf', fontSize: 11 },
-            ...lightChartAxisStyle,
+            nameTextStyle: { color: theme.axisName, fontSize: 11 },
+            ...theme.axis,
           },
           series: [
             {
@@ -74,18 +75,19 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
               data: displayPower.map((item) => item.value),
               symbol: 'none',
               smooth: true,
-              lineStyle: { color: chartColors.info, width: 2 },
+              lineStyle: { color: theme.info, width: 2 },
               markLine: {
                 silent: true,
                 symbol: 'none',
                 label: {
                   formatter: '当前时间',
-                  color: '#b6c8e8',
+                  color: theme.markLabel,
                   fontSize: 10,
                   position: 'insideEndTop',
                   distance: 6,
+                  rotate: 0,
                 },
-                lineStyle: { color: '#5b79a8', type: 'dashed', width: 1 },
+                lineStyle: { color: theme.markLine, type: 'dashed', width: 1 },
                 data: [{ name: '当前时间', xAxis: currentTime }],
               },
             },
@@ -95,7 +97,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
               data: displayLoad.map((item) => item.value),
               symbol: 'none',
               smooth: true,
-              lineStyle: { color: chartColors.primary, width: 2 },
+              lineStyle: { color: theme.primary, width: 2 },
             },
             {
               name: '预测功率',
@@ -103,7 +105,7 @@ export function PowerLoadChart({ power, load, forecast }: PowerLoadChartProps) {
               data: displayForecast.map((item) => item.value),
               symbol: 'none',
               lineStyle: {
-                color: chartColors.forecast,
+                color: theme.forecast,
                 type: 'dashed',
                 width: 2,
               },
@@ -124,26 +126,27 @@ interface DeviceStatusPanelProps {
 export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanelProps) {
   const offline = Math.max(0, total - online - warnings);
   const percentage = (value: number) => (total === 0 ? '0.0' : ((value / total) * 100).toFixed(1));
+  const theme = getChartTheme();
   const data = [
     {
       name: '在线',
       value: online,
       percent: percentage(online),
-      color: chartColors.primary,
+      color: theme.primary,
       filter: 'online',
     },
     {
       name: '告警',
       value: warnings,
       percent: percentage(warnings),
-      color: chartColors.warning,
+      color: theme.warning,
       filter: 'warning',
     },
     {
       name: '离线',
       value: offline,
       percent: percentage(offline),
-      color: chartColors.forecast,
+      color: theme.forecast,
       filter: 'offline',
     },
   ];
@@ -155,7 +158,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
         summary={`设备状态环形图：在线${online}，告警${warnings}，离线${offline}`}
         option={{
           color: data.map((item) => item.color),
-          tooltip: { trigger: 'item', ...lightChartTooltipStyle },
+          tooltip: { trigger: 'item', ...theme.tooltip },
           series: [
             {
               type: 'pie',
@@ -163,7 +166,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
               center: ['35%', '50%'],
               data: data.map(({ name, value }) => ({ name, value })),
               label: { show: false },
-              itemStyle: { borderColor: '#0c1f45', borderWidth: 2 },
+              itemStyle: { borderColor: theme.panelTone, borderWidth: 2 },
             },
           ],
           graphic: [
@@ -173,7 +176,7 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
               top: '42%',
               style: {
                 text: String(total),
-                fill: '#e9f2ff',
+                fill: theme.baseText,
                 fontSize: 18,
                 fontWeight: 700,
               },
@@ -203,11 +206,12 @@ export function DeviceStatusPanel({ total, online, warnings }: DeviceStatusPanel
 }
 
 export function GenerationChart({ data }: { data: TrendPoint[] }) {
+  const theme = getChartTheme();
   const barData = data.map((item, index) => ({
     value: item.value,
     itemStyle: {
       borderRadius: [3, 3, 0, 0],
-      color: index === data.length - 1 ? chartColors.primary : '#3b6398',
+      color: index === data.length - 1 ? theme.primary : theme.mutedBar,
     },
   }));
   return (
@@ -216,20 +220,20 @@ export function GenerationChart({ data }: { data: TrendPoint[] }) {
       height="100%"
       summary="近7日发电量柱状图"
       option={{
-        color: [chartColors.primary],
-        tooltip: { trigger: 'axis', ...lightChartTooltipStyle },
+        color: [theme.primary],
+        tooltip: { trigger: 'axis', ...theme.tooltip },
         grid: { left: 47, right: 9, top: 15, bottom: 24 },
         xAxis: {
           type: 'category',
           data: data.map((item) => item.time),
-          ...lightChartAxisStyle,
+          ...theme.axis,
         },
         yAxis: {
           type: 'value',
           min: 0,
           max: 10_000,
           interval: 2_000,
-          ...lightChartAxisStyle,
+          ...theme.axis,
         },
         series: [
           {
@@ -289,6 +293,7 @@ function currentPeriodLabel(period: Period, now: Date): string {
 
 export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; composition?: RevenueComposition[] }) {
   const [period, setPeriod] = useState<Period>('周');
+  const theme = getChartTheme();
   const displayData = useMemo(
     () =>
       data.map((item) => ({
@@ -317,10 +322,10 @@ export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; c
         height="100%"
         summary={`${period}收益趋势折线图`}
         option={{
-          color: [chartColors.primary],
+          color: [theme.primary],
           tooltip: {
             trigger: 'axis',
-            ...lightChartTooltipStyle,
+            ...theme.tooltip,
             formatter: (parameters: unknown) => {
               const points = Array.isArray(parameters)
                 ? (parameters as Array<{
@@ -341,13 +346,13 @@ export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; c
             type: 'category',
             boundaryGap: false,
             data: displayData.map((item) => item.time),
-            ...lightChartAxisStyle,
+            ...theme.axis,
           },
           yAxis: {
             type: 'value',
             min: 0,
             max: period === '周' ? 15_000 : undefined,
-            ...lightChartAxisStyle,
+            ...theme.axis,
           },
           series: [
             {
@@ -356,8 +361,8 @@ export function RevenueChart({ data, composition = [] }: { data: TrendPoint[]; c
               data: displayData.map((item) => item.value),
               smooth: true,
               symbolSize: 4,
-              lineStyle: { color: chartColors.primary, width: 2 },
-              itemStyle: { color: chartColors.primary },
+              lineStyle: { color: theme.primary, width: 2 },
+              itemStyle: { color: theme.primary },
             },
           ],
         }}

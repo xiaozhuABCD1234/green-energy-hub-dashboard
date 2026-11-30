@@ -34,7 +34,7 @@ export function ConfirmDialog({
       }}
     >
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="dialog-backdrop fixed inset-0 z-[60] flex bg-[rgba(2,8,20,0.62)]" />
+        <AlertDialog.Overlay className="dialog-backdrop fixed inset-0 z-[60] flex bg-overlay" />
         <AlertDialog.Content
           aria-label={title}
           onCloseAutoFocus={(event) => {

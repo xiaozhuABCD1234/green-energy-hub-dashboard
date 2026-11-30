@@ -37,7 +37,7 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
       headerClassName="min-h-[42px] mb-4 pb-3 border-b border-border"
       title={<h2 className="m-0 whitespace-nowrap text-[18px] font-[650] text-text">推理任务状态</h2>}
       action={
-        <span className="edge-chip-label inline-flex items-center gap-[5px] text-[12px] text-[#a78bfa]">
+        <span className="edge-chip-label inline-flex items-center gap-[5px] text-[12px] text-viz-purple">
           <Cpu size={15} />
           {node.system.platform}
         </span>
@@ -168,7 +168,7 @@ export function InferenceModelPanel({ node, onSelectModel }: InferenceModelPanel
       <section className="edge-model-section mt-[18px]">
         <header className="mb-[9px] flex items-center justify-between">
           <div className="flex items-center gap-[7px]">
-            <Layers3 size={15} className="text-[#a78bfa]" />
+            <Layers3 size={15} className="text-viz-purple" />
             <h3 className="m-0 text-[15px] text-text">模型部署状态</h3>
           </div>
           <span className="text-[12px] text-text-muted">{node.models.length} 个模型</span>

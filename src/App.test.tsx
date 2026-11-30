@@ -417,7 +417,7 @@ describe('auxiliary page interactions', () => {
     );
     await user.selectOptions(await screen.findByLabelText('默认场站'), 'pro-campus');
     await user.selectOptions(screen.getByLabelText('刷新周期设置'), '30');
-    await user.click(screen.getByRole('radio', { name: '高对比浅色' }));
+    await user.click(screen.getByRole('radio', { name: '高对比深色' }));
     await user.click(screen.getByRole('button', { name: '保存本地设置' }));
     await waitFor(() => expect(screen.getByLabelText('场站切换')).toHaveValue('pro-campus'));
     firstView.unmount();

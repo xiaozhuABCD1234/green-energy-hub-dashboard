@@ -90,28 +90,25 @@ export function SettingsPage() {
               }
               aria-label="界面主题"
             >
-              <label className="flex items-center gap-1.5 text-[13px]">
-                <RadioGroup.Item
-                  value="standard"
-                  className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
-                >
-                  <RadioGroup.Indicator className="grid size-full place-items-center">
-                    <span className="size-2 rounded-full bg-primary" />
-                  </RadioGroup.Indicator>
-                </RadioGroup.Item>
-                标准浅色
-              </label>
-              <label className="flex items-center gap-1.5 text-[13px]">
-                <RadioGroup.Item
-                  value="contrast"
-                  className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
-                >
-                  <RadioGroup.Indicator className="grid size-full place-items-center">
-                    <span className="size-2 rounded-full bg-primary" />
-                  </RadioGroup.Indicator>
-                </RadioGroup.Item>
-                高对比浅色
-              </label>
+              {(
+                [
+                  { value: 'standard', label: '标准深色' },
+                  { value: 'jade', label: '青玉浅色' },
+                  { value: 'contrast', label: '高对比深色' },
+                ] as const
+              ).map(({ value, label }) => (
+                <label key={value} className="flex items-center gap-1.5 text-[13px]">
+                  <RadioGroup.Item
+                    value={value}
+                    className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
+                  >
+                    <RadioGroup.Indicator className="grid size-full place-items-center">
+                      <span className="size-2 rounded-full bg-primary" />
+                    </RadioGroup.Indicator>
+                  </RadioGroup.Item>
+                  {label}
+                </label>
+              ))}
             </RadioGroup.Root>
           </fieldset>
           <p

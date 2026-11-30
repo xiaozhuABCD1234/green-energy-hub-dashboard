@@ -41,13 +41,13 @@ function HealthShield() {
     <svg viewBox="0 0 84 84" role="img" aria-label="设备健康防护盾牌" className="size-full fill-none">
       <defs>
         <radialGradient id="edge-health-core">
-          <stop stopColor="#38bdf8" stopOpacity=".35" />
-          <stop offset="1" stopColor="#082f56" stopOpacity=".05" />
+          <stop className="shield-glow-start" stopOpacity=".35" />
+          <stop offset="1" className="shield-glow-end" stopOpacity=".05" />
         </radialGradient>
       </defs>
-      <circle className="edge-health-shield__halo fill-[#0c1f45] stroke-[#2c4d7e]" cx="42" cy="42" r="35" />
+      <circle className="edge-health-shield__halo shield-halo" cx="42" cy="42" r="35" />
       <circle
-        className="edge-health-shield__ticks stroke-[#4a6ea8]"
+        className="edge-health-shield__ticks shield-ticks"
         cx="42"
         cy="42"
         r="31"

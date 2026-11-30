@@ -32,7 +32,7 @@ export function EdgeDrawers({
         open={Boolean(selectedModel)}
         title={`${selectedModel?.name ?? ''} 模型详情`}
         onClose={onCloseModel}
-        contentClassName="w-[min(470px,100vw)] shadow-[-20px_0_45px_rgba(2,10,26,0.55)]"
+        contentClassName="w-[min(470px,100vw)] shadow-drawer"
         headerClassName="bg-surface-raised"
       >
         {selectedModel && (

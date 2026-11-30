@@ -179,20 +179,20 @@ export function EnergyTopology({ nodes, environment, assets, onSelect }: EnergyT
         <svg className="topology-campus__scene" viewBox="0 0 1000 620" aria-hidden="true">
           <defs>
             <linearGradient id="campus-ground" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#0e2448" />
-              <stop offset="1" stopColor="#0a1b3a" />
+              <stop offset="0" className="scene-ground-top" />
+              <stop offset="1" className="scene-ground-bottom" />
             </linearGradient>
             <linearGradient id="solar-blue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7dd3fc" />
-              <stop offset=".55" stopColor="#38bdf8" />
-              <stop offset="1" stopColor="#1d6fb8" />
+              <stop offset="0" className="scene-solar-1" />
+              <stop offset=".55" className="scene-solar-2" />
+              <stop offset="1" className="scene-solar-3" />
             </linearGradient>
             <linearGradient id="cabinet-front" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#1a3a6b" />
-              <stop offset="1" stopColor="#122a55" />
+              <stop offset="0" className="scene-cabinet-front-1" />
+              <stop offset="1" className="scene-cabinet-front-2" />
             </linearGradient>
             <filter id="campus-soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
-              <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#020a1a" floodOpacity=".45" />
+              <feDropShadow dx="0" dy="5" stdDeviation="5" />
             </filter>
           </defs>
           <path className="campus-plot-tile campus-plot-tile--a" d="M25 68 321 68 331 431 60 456Z" />

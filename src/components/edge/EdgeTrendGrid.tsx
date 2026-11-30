@@ -1,6 +1,6 @@
 import type { EChartsOption } from 'echarts';
 import { ChartFrame } from '../charts/ChartFrame';
-import { chartColors, lightChartAxisStyle, lightChartTooltipStyle } from '../charts/chartTheme';
+import { getChartTheme } from '../charts/chartTheme';
 import type { EdgeTrends } from '../../types';
 
 const grid = { left: 38, right: 12, top: 32, bottom: 26 };
@@ -34,39 +34,42 @@ const chartOption = (
   series: EChartsOption['series'],
   labels: string[],
   valueRange?: { minimum: number; maximum: number },
-): EChartsOption => ({
-  animationDuration: 350,
-  tooltip: { trigger: 'axis', ...lightChartTooltipStyle },
-  legend: {
-    show: true,
-    top: 1,
-    right: 6,
-    textStyle: { color: '#9db4d8', fontSize: 12 },
-    itemWidth: 14,
-    itemHeight: 2,
-  },
-  grid,
-  xAxis: {
-    type: 'category',
-    boundaryGap: false,
-    data: labels,
-    ...lightChartAxisStyle,
-    axisLabel: {
-      ...lightChartAxisStyle.axisLabel,
-      fontSize: 12,
-      interval: Math.max(0, Math.floor(labels.length / 4) - 1),
+): EChartsOption => {
+  const theme = getChartTheme();
+  return {
+    animationDuration: 350,
+    tooltip: { trigger: 'axis', ...theme.tooltip },
+    legend: {
+      show: true,
+      top: 1,
+      right: 6,
+      textStyle: { color: theme.legendText, fontSize: 12 },
+      itemWidth: 14,
+      itemHeight: 2,
     },
-  },
-  yAxis: {
-    type: 'value',
-    min: valueRange?.minimum,
-    max: valueRange?.maximum,
-    splitNumber: valueRange ? 1 : 3,
-    ...lightChartAxisStyle,
-    axisLabel: { ...lightChartAxisStyle.axisLabel, fontSize: 12 },
-  },
-  series,
-});
+    grid,
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: labels,
+      ...theme.axis,
+      axisLabel: {
+        ...theme.axis.axisLabel,
+        fontSize: 12,
+        interval: Math.max(0, Math.floor(labels.length / 4) - 1),
+      },
+    },
+    yAxis: {
+      type: 'value',
+      min: valueRange?.minimum,
+      max: valueRange?.maximum,
+      splitNumber: valueRange ? 1 : 3,
+      ...theme.axis,
+      axisLabel: { ...theme.axis.axisLabel, fontSize: 12 },
+    },
+    series,
+  };
+};
 
 function TrendSurface({ title, summary, option }: { title: string; summary: string; option: EChartsOption }) {
   return (
@@ -101,6 +104,7 @@ export function EdgeTrendGrid({
   const rangeLabel = `近${hours}小时`;
   const labels = createRangeLabels(count, hours, updatedAt);
   const onlineStatus = trends.onlineDevices.map((value) => (value > 0 ? 1 : 0));
+  const theme = getChartTheme();
   return (
     <section className="edge-trend-region hud-panel mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
       <header className="mb-[13px] flex items-center justify-between gap-3">
@@ -117,9 +121,9 @@ export function EdgeTrendGrid({
           summary={`资源利用率趋势，${rangeLabel} ${count} 个数据点，CPU、NPU 与内存占用率实时变化`}
           option={chartOption(
             [
-              lineSeries('CPU', trends.cpuPercent, chartColors.info),
-              lineSeries('NPU', trends.npuPercent, chartColors.purple),
-              lineSeries('内存', trends.memoryPercent, chartColors.primary),
+              lineSeries('CPU', trends.cpuPercent, theme.info),
+              lineSeries('NPU', trends.npuPercent, theme.purple),
+              lineSeries('内存', trends.memoryPercent, theme.primary),
             ],
             labels,
           )}
@@ -127,23 +131,17 @@ export function EdgeTrendGrid({
         <TrendSurface
           title={`推理时延趋势（${rangeLabel}）`}
           summary={`推理时延趋势，${rangeLabel} ${trends.latencyMs.length} 个数据点，单位毫秒`}
-          option={chartOption(
-            [lineSeries('时延 ms', trends.latencyMs, chartColors.primary, 'rgba(56, 189, 248, .12)')],
-            labels,
-          )}
+          option={chartOption([lineSeries('时延 ms', trends.latencyMs, theme.primary, theme.areaPrimary)], labels)}
         />
         <TrendSurface
           title={`推理吞吐量趋势（${rangeLabel}）`}
           summary={`推理吞吐量趋势，${rangeLabel} ${trends.throughputPerSecond.length} 个数据点，单位次每秒`}
-          option={chartOption(
-            [lineSeries('吞吐 FPS', trends.throughputPerSecond, chartColors.info, 'rgba(96, 165, 250, .12)')],
-            labels,
-          )}
+          option={chartOption([lineSeries('吞吐 FPS', trends.throughputPerSecond, theme.info, theme.areaInfo)], labels)}
         />
         <TrendSurface
           title={`节点在线状态（${rangeLabel}）`}
           summary={`节点在线状态趋势，${rangeLabel} ${onlineStatus.length} 个数据点，0/1 归一化，当前节点恒久在线`}
-          option={chartOption([lineSeries('在线', onlineStatus, chartColors.primary)], labels, {
+          option={chartOption([lineSeries('在线', onlineStatus, theme.primary)], labels, {
             minimum: 0,
             maximum: 1,
           })}
