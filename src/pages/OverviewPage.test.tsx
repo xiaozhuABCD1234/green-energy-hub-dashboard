@@ -84,17 +84,17 @@ describe('OverviewPage', () => {
     ].forEach((eyebrow) => expect(screen.queryByText(eyebrow)).not.toBeInTheDocument());
   });
 
-  it('places overview widgets in the documented band, main, chart and bottom regions', async () => {
+  it('places overview widgets in the documented band, wings, stage and bottom regions', async () => {
     renderOverview();
     await screen.findByRole('heading', { name: '系统运行概览' });
 
     const band = document.querySelector<HTMLElement>('.overview-band-panel');
     const rail = document.querySelector<HTMLElement>('.overview-side-rail');
-    const charts = document.querySelector<HTMLElement>('.overview-chart-row');
-    const bottom = document.querySelector<HTMLElement>('.overview-dispatch-row');
+    const right = document.querySelector<HTMLElement>('.overview-right-rail');
+    const bottom = document.querySelector<HTMLElement>('.overview-bottom-band');
     expect(band).not.toBeNull();
     expect(rail).not.toBeNull();
-    expect(charts).not.toBeNull();
+    expect(right).not.toBeNull();
     expect(bottom).not.toBeNull();
 
     expect(within(band!).getByRole('heading', { name: '系统运行概览' })).toBeVisible();
@@ -102,14 +102,17 @@ describe('OverviewPage', () => {
       within(rail!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['实时告警', '设备状态']);
+    ).toEqual(['实时告警', '智能协同调度']);
     expect(
-      within(charts!)
+      within(right!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['功率与负荷', '近 7 日发电量', '运行收益']);
-    expect(bottom!.querySelector('.dispatch-overview__flow')).not.toBeNull();
-    expect(bottom!.querySelector('.dispatch-overview__values')).not.toBeNull();
+    ).toEqual(['近 7 日发电量', '运行收益', '设备状态']);
+    expect(
+      within(bottom!)
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual(['功率与负荷']);
     const layout = document.querySelector<HTMLElement>('.overview-layout');
     expect(within(layout!).getByRole('heading', { name: '源网荷储协同' })).toBeVisible();
   });
@@ -118,6 +121,7 @@ describe('OverviewPage', () => {
     renderOverview();
 
     expect(await screen.findByRole('heading', { name: '系统运行概览' })).toBeVisible();
+    const band = document.querySelector<HTMLElement>('.overview-summary__band');
     expect(screen.getByText('设备总数')).toBeVisible();
     expect(screen.getByText('在线设备')).toBeVisible();
     expect(screen.getByText('告警数量')).toBeVisible();
@@ -125,7 +129,7 @@ describe('OverviewPage', () => {
     expect(screen.getByText('预测准确率')).toBeVisible();
     expect(screen.getByText('响应延时')).toBeVisible();
     expect(screen.getByText('今日运行收益')).toBeVisible();
-    expect(screen.getByText('较昨日 +8.6%')).toBeVisible();
+    expect(within(band as HTMLElement).getByText('较昨日 +8.6%')).toBeVisible();
     expect(screen.getByText('设备总数').closest('[aria-live]')).toBeNull();
   });
 
@@ -350,10 +354,10 @@ describe('OverviewPage', () => {
       '/dispatch?stage=verify',
     );
     expect(within(screen.getByRole('link', { name: '进入策略优化调度阶段' })).getByText('当前策略')).toBeVisible();
-    expect(screen.getByText('发电收益').closest('article')).toHaveTextContent('较昨日 +8.6%');
-    expect(screen.getByText('节约电费').closest('article')).toHaveTextContent('较昨日 +6.3%');
-    expect(screen.getByText('减少碳排').closest('article')).toHaveTextContent('较昨日 +7.2%');
-    expect(screen.getByText('综合收益').closest('article')).toHaveTextContent('较昨日 +7.8%');
+    expect(screen.getByText('发电收益').closest('[aria-label^="发电收益"]')).toHaveTextContent('较昨日 +8.6%');
+    expect(screen.getByText('节约电费').closest('[aria-label^="节约电费"]')).toHaveTextContent('较昨日 +6.3%');
+    expect(screen.getByText('减少碳排').closest('[aria-label^="减少碳排"]')).toHaveTextContent('较昨日 +7.2%');
+    expect(screen.getByText('综合收益').closest('[aria-label^="综合收益"]')).toHaveTextContent('较昨日 +7.8%');
   });
 
   it('shows status counts and percentages, generation highlight, and revenue composition', async () => {

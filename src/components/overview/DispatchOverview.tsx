@@ -10,74 +10,73 @@ const dispatchSteps = [
   { index: '05', stage: 'verify', label: '执行校核', caption: '闭环反馈' },
 ];
 
-export function DispatchOverview({ values }: { values: TodayValue[] }) {
+/** 智能协同调度五步流程——左翼竖排紧凑列表。 */
+export function DispatchFlow() {
   return (
-    <section
-      className="dispatch-overview grid grid-cols-[minmax(0,52fr)_minmax(0,48fr)] gap-4 max-[1199px]:grid-cols-1"
-      aria-label="智能调度流程与今日价值"
-    >
-      <div className="dispatch-overview__flow min-w-0 overflow-hidden rounded-md border border-border bg-surface p-4 shadow-panel min-[1600px]:p-3">
-        <header className="flex items-center justify-between border-b border-border pb-3 min-[1600px]:pb-2">
-          <h2 className="overview-widget-title m-0 text-[14px] font-[650] leading-[1.4] text-text">智能协同调度</h2>
-          <Link to="/dispatch" className="text-[12px] text-text-secondary no-underline hover:text-primary">
-            调度中心 →
-          </Link>
-        </header>
-        <ol className="m-0 mt-4 grid list-none grid-cols-5 gap-2 p-0 min-[1600px]:mt-2.5 max-[1199px]:grid-cols-2 max-[767px]:grid-cols-1">
-          {dispatchSteps.map((step, index) => (
-            <li
-              key={step.index}
-              className={cn(
-                'dispatch-step relative min-w-0 rounded-sm border border-border bg-surface-raised',
-                step.current && 'is-current border-primary bg-primary-soft',
-              )}
-            >
-              <Link
-                to={`/dispatch?stage=${step.stage}`}
-                aria-label={`进入${step.label}调度阶段`}
-                className="grid h-full min-h-[72px] grid-cols-[30px_minmax(0,1fr)] items-center gap-2 p-2.5 no-underline hover:bg-primary-soft focus-visible:outline-primary min-[1600px]:min-h-[62px] min-[1600px]:p-2"
-              >
-                <i className="grid size-7 place-items-center rounded-full border border-border bg-surface not-italic text-text-secondary">
-                  <span className="text-[12px]">{step.index}</span>
-                </i>
-                <div className="grid min-w-0 gap-1">
-                  <strong className="whitespace-nowrap text-[12px] text-text">{step.label}</strong>
-                  <p className="m-0 truncate text-[12px] text-text-muted">{step.caption}</p>
-                  {step.current && (
-                    <em className="absolute right-[5px] top-[3px] text-[9px] not-italic text-primary">当前策略</em>
-                  )}
-                </div>
-              </Link>
-              {index < dispatchSteps.length - 1 && (
-                <b aria-hidden="true" className="absolute -right-[7px] font-normal text-border max-[1199px]:hidden">
-                  ›
-                </b>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="dispatch-overview__values grid grid-cols-4 p-4 max-[1199px]:grid-cols-2 min-[1600px]:px-1.5 min-[1600px]:py-3">
-        {values.map((item) => (
-          <article
-            key={item.id}
-            className="relative grid min-w-0 content-center overflow-hidden border-l border-border px-3.5 py-3.5 first:border-l-0 min-[1600px]:px-3 min-[1600px]:py-2"
+    <ol className="dispatch-flow m-0 grid list-none grid-cols-1 gap-0.5 p-0">
+      {dispatchSteps.map((step) => (
+        <li
+          key={step.index}
+          className={cn(
+            'dispatch-step relative min-w-0 rounded-sm border border-border bg-surface-raised',
+            step.current && 'is-current border-primary bg-primary-soft',
+          )}
+        >
+          <Link
+            to={`/dispatch?stage=${step.stage}`}
+            aria-label={`进入${step.label}调度阶段`}
+            className="relative grid h-full grid-cols-[26px_minmax(0,1fr)_12px] items-center gap-2 px-2 py-[2px] no-underline hover:bg-primary-soft focus-visible:outline-primary"
           >
-            <span className="block text-[12px] text-text-secondary">{item.label}</span>
-            <strong className="font-sans text-[clamp(22px,1.6vw,28px)] text-text">
-              {item.value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })}
-            </strong>
-            <small className="text-[12px] text-text-muted">{item.unit}</small>
-            <p className="m-0 mt-1 text-[12px] text-text-secondary">
-              较昨日{' '}
-              <b className="text-success">
-                {item.changePercent >= 0 ? '+' : ''}
-                {item.changePercent}%
-              </b>
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
+            <i className="grid size-6 place-items-center rounded-full border border-border bg-surface not-italic text-text-secondary">
+              <span className="text-[11px]">{step.index}</span>
+            </i>
+            <span className="flex min-w-0 items-baseline justify-between gap-2">
+              <strong className="whitespace-nowrap text-[12px] text-text">{step.label}</strong>
+              <small className="truncate text-[11px] text-text-muted">{step.caption}</small>
+            </span>
+            <b aria-hidden="true" className="text-[13px] font-normal text-border">
+              ›
+            </b>
+            {step.current && (
+              <em className="absolute right-2 top-[1px] text-[9px] not-italic text-primary">当前策略</em>
+            )}
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** 今日价值四项——并入顶部指标带的横向数据条；className 决定它与指标条如何分宽。 */
+export function TodayValueStrip({ values, className }: { values: TodayValue[]; className?: string }) {
+  return (
+    <dl
+      className={cn(
+        'today-values-band m-0 grid min-w-0 grid-cols-[repeat(2,minmax(0,1fr))] min-[640px]:grid-cols-4',
+        className,
+      )}
+    >
+      {values.map((item) => (
+        <div
+          className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1"
+          key={item.id}
+          aria-label={`${item.label} ${item.value}${item.unit}`}
+        >
+          <dt className="truncate text-[11px] leading-tight tracking-[0.08em] text-text-muted">{item.label}</dt>
+          <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
+            <div className="flex min-w-0 items-baseline">
+              <strong className="mr-1 text-[clamp(17px,1.25vw,21px)] leading-none text-text tabular-nums">
+                {item.value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })}
+              </strong>
+              <small className="text-[11px] text-text-muted">{item.unit}</small>
+            </div>
+            <small className="truncate text-[11px] leading-tight text-success">
+              较昨日 {item.changePercent >= 0 ? '+' : ''}
+              {item.changePercent}%
+            </small>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

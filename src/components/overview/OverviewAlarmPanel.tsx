@@ -29,11 +29,12 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
     <div className="overview-alarms flex min-h-0 flex-1 flex-col">
       <div className="overview-alarms__rows grid min-h-0 flex-1" aria-label="实时告警列表">
         {alarms.slice(0, 5).map((alarm) => (
+          // 两行式：级别 | 设备名 + 原因/时间 | 状态。左翼栏再窄也只是原因列省略，不会溢出。
           <button
             type="button"
             key={alarm.id}
             className={cn(
-              'overview-alarm-row relative grid min-h-[48px] w-full grid-cols-[42px_minmax(64px,0.8fr)_minmax(92px,1.4fr)_auto_36px] items-center gap-2 overflow-hidden border-b border-border bg-surface px-2 py-[9px] pl-3.5 text-left text-[12px] text-text-secondary min-[1600px]:min-h-[39px] min-[1600px]:py-[5px]',
+              'overview-alarm-row relative grid w-full min-w-0 grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-2 overflow-hidden border-b border-border bg-surface px-2 py-[2px] pl-3.5 text-left text-[12px] leading-tight text-text-secondary',
               'hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
             )}
             aria-label={`查看${alarm.cause}详情`}
@@ -47,24 +48,26 @@ export function OverviewAlarmPanel({ alarms }: { alarms: OverviewAlarm[] }) {
                 alarm.level === 'warning' && 'bg-warning',
               )}
             />
-            <span className={cn('overview-alarm-row__level text-[12px]', levelToneClass[alarm.level])}>
+            <span className={cn('overview-alarm-row__level', levelToneClass[alarm.level])}>
               {alarmLevelLabels[alarm.level]}
             </span>
-            <strong className="overflow-hidden text-[12px] text-text text-ellipsis whitespace-nowrap">
-              {alarm.device}
-            </strong>
-            <span className="overflow-hidden text-[12px] text-text text-ellipsis whitespace-nowrap">{alarm.cause}</span>
+            <span className="grid min-w-0 gap-0.5">
+              <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-text">{alarm.device}</strong>
+              <span className="flex min-w-0 items-baseline justify-between gap-2">
+                <span className="overflow-hidden text-ellipsis whitespace-nowrap text-text">{alarm.cause}</span>
+                <time className="shrink-0 text-text-muted" dateTime={alarm.occurredAt}>
+                  {formatTimeOfDay(alarm.occurredAt)}
+                </time>
+              </span>
+            </span>
             <span
               className={cn(
-                'overview-alarm-row__status whitespace-nowrap text-center text-[12px] text-text-secondary',
+                'overview-alarm-row__status whitespace-nowrap text-center text-text-secondary',
                 statusToneClass[alarm.status],
               )}
             >
               {alarmStatusLabels[alarm.status]}
             </span>
-            <time className="text-[12px] text-text-muted" dateTime={alarm.occurredAt}>
-              {formatTimeOfDay(alarm.occurredAt)}
-            </time>
           </button>
         ))}
       </div>

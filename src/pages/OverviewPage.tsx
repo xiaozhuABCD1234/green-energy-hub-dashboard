@@ -5,13 +5,14 @@ import { DashboardPanel, StateNotice } from '../components/common';
 import {
   DeviceDetailDrawer,
   DeviceStatusPanel,
-  DispatchOverview,
+  DispatchFlow,
   EnergyTopology,
   GenerationChart,
   OverviewAlarmPanel,
   OverviewMetricStrip,
   PowerLoadChart,
   RevenueChart,
+  TodayValueStrip,
 } from '../components/overview';
 import {
   applyOverviewAlarmTick,
@@ -40,9 +41,14 @@ function MoreLink({ to, label }: { to: string; label: string }) {
   );
 }
 
+// 面板统一用紧凑内边距（高度规则见 index.css）。
 const overviewPanelClass =
-  'overview-panel min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-surface p-4 text-text shadow-panel min-[1600px]:p-3';
-const overviewHeaderClass = 'mb-4 pb-3 border-b border-border min-[1600px]:mb-2.5 min-[1600px]:pb-2';
+  'overview-panel min-h-0 min-w-0 overflow-hidden rounded-lg border border-border bg-surface p-3 text-text shadow-panel';
+const overviewHeaderClass = 'mb-1.5 border-b border-border pb-1.5';
+const overviewPageClass = 'overview-page w-full px-6 pb-3 pt-3 text-text max-[1199px]:p-4';
+// 顶部两条数据带：按栏数 7:4 分配宽度；基准宽度放不下并排时今日价值整条换行（1243px 起并排）。
+const overviewStripClass = 'flex-[7_1_44.5rem]';
+const todayStripClass = 'flex-[4_1_26rem]';
 
 export function OverviewPage() {
   const { siteId, summary, topology, drawer, loading, error, load, openDrawer, closeDrawer, appendDemoDispatch } =
@@ -133,32 +139,37 @@ export function OverviewPage() {
 
   if (error || overviewError) {
     return (
-      <main className="overview-page w-full px-6 pb-7 pt-5 text-text max-[1199px]:p-4 min-[1600px]:pb-[18px] min-[1600px]:pt-[14px]">
+      <main className={overviewPageClass}>
         <StateNotice type="error" description={error ?? overviewError} action={retry} />
       </main>
     );
   }
 
   return (
-    <main
-      className="overview-page w-full px-6 pb-7 pt-5 text-text max-[1199px]:p-4 min-[1600px]:pb-[18px] min-[1600px]:pt-[14px]"
-      aria-label="综合能源总览"
-    >
+    <main className={overviewPageClass} aria-label="综合能源总览">
       <h1 className="sr-only">综合能源总览</h1>
-      <div className="overview-layout grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] items-start gap-4 max-[1023px]:grid-cols-1">
+      <div className="overview-layout grid gap-4">
         <DashboardPanel
-          className="overview-band-panel col-span-full"
+          className="overview-panel overview-band-panel"
           headerClassName={overviewHeaderClass}
           title={<WidgetTitle>系统运行概览</WidgetTitle>}
           action={
-            <span className="live-badge inline-flex items-center gap-1.5 text-[12px] text-success">
+            <span className="live-badge inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] text-success">
               <i className="size-1.5 rounded-full bg-success" />
               实时
             </span>
           }
         >
           {activeSummary ? (
-            <OverviewMetricStrip summary={activeSummary} />
+            <div className="flex min-w-0 flex-wrap items-stretch gap-x-5 gap-y-2">
+              <OverviewMetricStrip summary={activeSummary} className={overviewStripClass} />
+              {overview && (
+                <>
+                  <div aria-hidden="true" className="hidden w-px shrink-0 self-stretch bg-border min-[1243px]:block" />
+                  <TodayValueStrip values={overview.todayValues} className={todayStripClass} />
+                </>
+              )}
+            </div>
           ) : (
             <p className="overview-loading grid min-h-40 place-items-center text-[13px] text-text-secondary">
               {loading ? '正在连接园区数据…' : '等待园区数据'}
@@ -166,42 +177,8 @@ export function OverviewPage() {
           )}
         </DashboardPanel>
 
-        <DashboardPanel
-          className={overviewPanelClass}
-          headerClassName={overviewHeaderClass}
-          title={<WidgetTitle>源网荷储协同</WidgetTitle>}
-          action={
-            <div className="topology-legend flex items-center gap-2.5 max-[1380px]:gap-1.5" aria-label="能源流图例">
-              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
-                光伏
-              </span>
-              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
-                储能
-              </span>
-              <span className="flex items-center gap-1 text-[12px] text-text-secondary">
-                <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
-                电网
-              </span>
-            </div>
-          }
-        >
-          {topologyReady && overview ? (
-            <EnergyTopology
-              nodes={topology}
-              environment={overview.environment}
-              assets={overview.assets}
-              onSelect={selectDevice}
-            />
-          ) : (
-            <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
-              正在构建园区能源拓扑…
-            </p>
-          )}
-        </DashboardPanel>
-
-        <div className="overview-side-rail grid min-w-0 items-start gap-4">
+        {/* 两翼默认拉伸（align-items: stretch）：面板随所在行等高，内容再在面板内部分配高度。 */}
+        <div className="overview-side-rail grid min-w-0 gap-4">
           <DashboardPanel
             className={overviewPanelClass}
             headerClassName={overviewHeaderClass}
@@ -225,31 +202,53 @@ export function OverviewPage() {
           <DashboardPanel
             className={overviewPanelClass}
             headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>设备状态</WidgetTitle>}
-            action={<MoreLink to="/devices" label="查看全部设备" />}
+            title={<WidgetTitle>智能协同调度</WidgetTitle>}
+            action={
+              <Link to="/dispatch" className="text-[12px] text-text-secondary no-underline hover:text-primary">
+                调度中心 →
+              </Link>
+            }
           >
-            <DeviceStatusPanel
-              total={activeSummary?.totalDevices ?? 0}
-              online={activeSummary?.onlineDevices ?? 0}
-              warnings={activeSummary?.warningCount ?? 0}
-            />
+            <DispatchFlow />
           </DashboardPanel>
         </div>
 
-        <div className="overview-chart-row col-span-full grid grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 max-[767px]:grid-cols-1">
-          <DashboardPanel
-            className={overviewPanelClass}
-            headerClassName={overviewHeaderClass}
-            title={<WidgetTitle>功率与负荷</WidgetTitle>}
-            action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
-          >
-            <PowerLoadChart
-              power={overview?.power24h ?? []}
-              load={overview?.load24h ?? []}
-              forecast={overview?.forecast24h ?? []}
+        <DashboardPanel
+          className={`${overviewPanelClass} overview-stage`}
+          headerClassName={overviewHeaderClass}
+          title={<WidgetTitle>源网荷储协同</WidgetTitle>}
+          action={
+            <div className="topology-legend flex items-center gap-2.5" aria-label="能源流图例">
+              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
+                <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
+                光伏
+              </span>
+              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
+                <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
+                储能
+              </span>
+              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
+                <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
+                电网
+              </span>
+            </div>
+          }
+        >
+          {topologyReady && overview ? (
+            <EnergyTopology
+              nodes={topology}
+              environment={overview.environment}
+              assets={overview.assets}
+              onSelect={selectDevice}
             />
-          </DashboardPanel>
+          ) : (
+            <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
+              正在构建园区能源拓扑…
+            </p>
+          )}
+        </DashboardPanel>
 
+        <div className="overview-right-rail grid min-w-0 gap-4">
           <DashboardPanel
             className={overviewPanelClass}
             headerClassName={overviewHeaderClass}
@@ -267,11 +266,33 @@ export function OverviewPage() {
           >
             <RevenueChart data={overview?.revenue7d ?? []} composition={overview?.revenueComposition ?? []} />
           </DashboardPanel>
+
+          <DashboardPanel
+            className={overviewPanelClass}
+            headerClassName={overviewHeaderClass}
+            title={<WidgetTitle>设备状态</WidgetTitle>}
+            action={<MoreLink to="/devices" label="查看全部设备" />}
+          >
+            <DeviceStatusPanel
+              total={activeSummary?.totalDevices ?? 0}
+              online={activeSummary?.onlineDevices ?? 0}
+              warnings={activeSummary?.warningCount ?? 0}
+            />
+          </DashboardPanel>
         </div>
 
-        <section className="overview-dispatch-row col-span-full min-w-0">
-          <DispatchOverview values={overview?.todayValues ?? []} />
-        </section>
+        <DashboardPanel
+          className={`${overviewPanelClass} overview-bottom-band`}
+          headerClassName={overviewHeaderClass}
+          title={<WidgetTitle>功率与负荷</WidgetTitle>}
+          action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
+        >
+          <PowerLoadChart
+            power={overview?.power24h ?? []}
+            load={overview?.load24h ?? []}
+            forecast={overview?.forecast24h ?? []}
+          />
+        </DashboardPanel>
       </div>
 
       <DeviceDetailDrawer

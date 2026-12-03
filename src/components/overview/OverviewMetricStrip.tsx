@@ -4,6 +4,8 @@ import { formatDelta, formatFixed } from '../../utils/format';
 
 interface OverviewMetricStripProps {
   summary: SystemSummary;
+  /** 数据条作为弹性项的尺寸（并排时按栏数比例分配宽度），由父级传入。 */
+  className?: string;
 }
 
 interface MetricDefinition {
@@ -56,17 +58,18 @@ const metrics: MetricDefinition[] = [
 
 const metricLabelClass = 'truncate text-[11px] tracking-[0.08em] text-text-muted';
 const metricValueClass =
-  'mr-1.5 font-display text-[clamp(24px,1.9vw,30px)] font-bold leading-none text-text tabular-nums';
+  'mr-1.5 font-display text-[clamp(17px,1.25vw,21px)] font-bold leading-none text-text tabular-nums';
 const metricUnitClass = 'text-[11px] text-text-muted';
 const metricComparisonClass = 'truncate text-[11px] text-text-muted';
 
-export function OverviewMetricStrip({ summary }: OverviewMetricStripProps) {
+export function OverviewMetricStrip({ summary, className }: OverviewMetricStripProps) {
   return (
-    <div className="overview-summary block h-auto">
-      <dl className="overview-summary__band m-0 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-y-1 max-[767px]:grid-cols-2">
+    // 栏数随可用宽度递增（两栏 → 四栏 → 七栏单行）；行间距与分隔线由 index.css 的数据带规则给出。
+    <div className={cn('overview-summary min-w-0', className)}>
+      <dl className="overview-summary__band m-0 grid grid-cols-[repeat(2,minmax(0,1fr))] min-[640px]:grid-cols-4 min-[900px]:grid-cols-7">
         {metrics.map(({ key, label, unit, comparison }) => (
           <div
-            className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1 py-0.5"
+            className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1"
             key={key}
             aria-label={`${label} ${summary[key]}${unit}`}
           >
@@ -87,13 +90,13 @@ export function OverviewMetricStrip({ summary }: OverviewMetricStripProps) {
           </div>
         ))}
         <div
-          className="col-span-full grid min-w-0 grid-rows-[auto_auto_auto] gap-1 py-0.5"
+          className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1"
           aria-label={`今日运行收益 ${summary.todayRevenue}元`}
         >
           <dt className={metricLabelClass}>今日运行收益</dt>
           <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
             <div className="flex min-w-0 items-baseline">
-              <strong className="mr-1.5 font-display text-[clamp(26px,2.2vw,34px)] font-bold leading-none text-accent tabular-nums">
+              <strong className="mr-1.5 font-display text-[clamp(19px,1.45vw,24px)] font-bold leading-none text-accent tabular-nums">
                 {summary.todayRevenue.toLocaleString('zh-CN')}
               </strong>
               <small className={metricUnitClass}>元</small>

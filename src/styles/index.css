@@ -401,7 +401,7 @@ button {
   font-variant-numeric: tabular-nums;
 }
 .metric-card strong,
-.dispatch-overview__values strong,
+.today-values-band strong,
 .edge-gauge strong {
   font-family: var(--app-font-display);
   font-variant-numeric: tabular-nums;
@@ -412,31 +412,70 @@ button {
 }
 
 /* ===== 总览指标数据带 =====
- * 通栏数据带：竖向细分隔线分栏、行间横向 hairline，
- * 数字大、标签小字距宽——贴近大屏排版。 */
-.overview-summary__band > div {
-  min-width: 0;
-  padding-inline: 14px;
-  border-left: 1px solid var(--app-divider);
-}
-.overview-summary__band > div:nth-child(3n + 1) {
-  padding-left: 0;
-  border-left: 0;
-}
-.overview-summary__band > div:nth-child(n + 4) {
-  margin-top: 2px;
-  padding-top: 10px;
-  border-top: 1px solid var(--app-divider);
-}
-@media (max-width: 767px) {
-  .overview-summary__band > div {
-    padding-inline: 0;
+ * 两条数据条按栏数比例分配宽度（7 项指标 : 4 项今日价值 = 7:4），所有格等宽；
+ * 容器放不下两条并排时，今日价值整条换行，不留"半边空"的行。
+ * 竖向 hairline 只画在行内相邻格之间：每个断点按该档栏数去掉行首格的左边线、
+ * 末列格的右内边距，并在换行处补一条横向 hairline。各断点各自给全量规则，避免互相覆盖。 */
+@media (max-width: 639px) {
+  .overview-summary__band > div,
+  .today-values-band > div {
+    min-width: 0;
+    padding: 6px 14px;
+    border-left: 1px solid var(--app-divider);
+  }
+  /* 两栏：奇数格为行首，偶数格为行尾 */
+  .overview-summary__band > div:nth-child(2n + 1),
+  .today-values-band > div:nth-child(2n + 1) {
+    padding-left: 0;
     border-left: 0;
   }
-  .overview-summary__band > div:nth-child(n + 3) {
+  .overview-summary__band > div:nth-child(2n),
+  .today-values-band > div:nth-child(2n) {
+    padding-right: 0;
+  }
+  .overview-summary__band > div:nth-child(2n + 1):not(:first-child),
+  .today-values-band > div:nth-child(2n + 1):not(:first-child) {
     margin-top: 2px;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--app-divider);
+  }
+}
+@media (min-width: 640px) {
+  .overview-summary__band > div,
+  .today-values-band > div {
+    min-width: 0;
+    padding: 6px 14px;
+    border-left: 1px solid var(--app-divider);
+  }
+  /* 四栏：第 5 格起为第二行 */
+  .overview-summary__band > div:nth-child(4n + 1),
+  .today-values-band > div:nth-child(4n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .overview-summary__band > div:nth-child(4n),
+  .today-values-band > div:nth-child(4n) {
+    padding-right: 0;
+  }
+  .overview-summary__band > div:nth-child(4n + 1):not(:first-child),
+  .today-values-band > div:nth-child(4n + 1):not(:first-child) {
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--app-divider);
+  }
+}
+/* 指标条七栏单行：第 7 格不再跨行 */
+@media (min-width: 900px) {
+  .overview-summary__band > div {
+    padding: 6px 14px;
+    border-left: 1px solid var(--app-divider);
+  }
+  .overview-summary__band > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .overview-summary__band > div:last-child {
+    padding-right: 0;
   }
 }
 
@@ -602,13 +641,22 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* ===== 总览园区场景框 =====
+ * 画布 1000×660：原插画（y 0–620）上方多留 40 单位天空，供汇总卡叠放。
+ * 场景框恒定保持画布比例，在可用区域内等比缩放并居中——插画不再被非等比拉伸。
+ * 设备标签全部挂在场景框内、尺寸用 em（场景框内 1cqw = 画布 10 单位），
+ * 因此标签与插画同步缩放，位置关系在任何尺寸下都一致、互不重叠。
+ * SVG overflow: visible——画布外的延伸地面与道路让留白带成为园区的延续。 */
 .topology-campus {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   min-width: 0;
-  min-height: 520px;
-  aspect-ratio: 1000 / 620;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid var(--app-scene-frame);
   border-radius: 10px;
   background: linear-gradient(
@@ -617,15 +665,49 @@ textarea:focus-visible {
     var(--app-scene-sky-2) 52%,
     var(--app-scene-sky-3) 100%
   );
+  container: campus / inline-size;
 }
+/* 自然模式（页面随内容滚动）：宽度跟随容器，高度不超过约 64vh，不把页面拉得过长。 */
 .topology-campus__scene {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 97vh);
+  min-width: 520px; /* 标签可读的最小场景宽度；更窄的屏幕在场景内横向滚动 */
+  aspect-ratio: 1000 / 660;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.topology-campus__art {
   position: absolute;
-  z-index: 0;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
 }
+/* 画布外的延伸地面、地平线与横贯道路 */
+.campus-plain {
+  fill: url(#campus-plain);
+}
+.campus-plain-shade {
+  fill: var(--app-bg);
+  fill-opacity: 0.2;
+}
+.campus-horizon {
+  fill: none;
+  stroke: var(--app-scene-plot-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 10;
+  opacity: 0.8;
+}
+.campus-outer-plot {
+  fill: none;
+  stroke: var(--app-scene-plot-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 10 8;
+  opacity: 0.55;
+}
+
 .campus-plot-tile {
   fill: url(#campus-ground);
   stroke: var(--app-scene-plot-line);
@@ -749,23 +831,24 @@ textarea:focus-visible {
   stroke-dasharray: 3 7;
 }
 
+/* 汇总卡：叠放在场景上方的天空带，不占版面高度；手机上回到文档流以免遮挡插画。 */
 .topology-campus__summary {
   position: absolute;
   z-index: 3;
-  top: 18px;
-  right: 9%;
-  left: 9%;
+  top: 8px;
+  right: 12px;
+  left: 12px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7%;
+  gap: 12px;
 }
 .topology-campus__summary > span {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: 22px minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: center;
   min-width: 0;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border: 1px solid var(--app-scene-glass-border);
   border-radius: 5px;
   background: var(--app-scene-glass);
@@ -773,36 +856,123 @@ textarea:focus-visible {
 }
 .topology-campus__summary svg {
   grid-row: 1 / 3;
-  width: 19px;
+  width: 18px;
   color: var(--app-primary);
 }
 .topology-campus__summary small {
   color: var(--app-text-secondary);
   font-size: 11px;
+  line-height: 1.3;
 }
 .topology-campus__summary strong {
   overflow: hidden;
   color: var(--app-primary);
   font-size: 13px;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* 底部并网条 + 能源流向：位于场景下方的文档流内，不与设备标签争位。 */
+.topology-campus__footer {
+  position: relative;
+  z-index: 2; /* 场景 SVG 的 overflow: visible 延伸地面会盖住文档流，这里把并网条提到插画之上 */
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 520px; /* 与场景框同步：窄屏横向滚动时整行跟随 */
+  padding-inline: 10px;
+}
+.energy-topology__grid-live {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 5px 10px;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  border: 1px solid var(--app-scene-glass-border);
+  border-radius: 5px;
+  background: var(--app-scene-glass);
+}
+.energy-topology__grid-live header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-text);
+}
+.energy-topology__grid-live dl {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+}
+.energy-topology__grid-live dl div {
+  display: flex;
+  gap: 4px;
+}
+.topology-campus__flow-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-left: auto;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.topology-campus__flow-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.energy-flow-key {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+.energy-flow-key--grid {
+  background: var(--app-info);
+}
+.energy-flow-key--storage {
+  background: var(--app-success);
+}
+/* 园区较窄时省去"实时并网"标题字，保证并网条单行放下 */
+@container campus (max-width: 640px) {
+  .energy-topology__grid-live header > span {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .topology-campus__summary {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 10px;
+  }
+}
+
+/* 设备标签：宽度 160 画布单位、高约 62 单位，文字随场景缩放（下限保证可读）。 */
 .campus-device {
   position: absolute;
   z-index: 4;
   display: grid;
-  width: 140px;
-  min-height: 42px;
-  grid-template-columns: 20px minmax(0, 1fr);
+  width: 16em;
+  min-height: 6.2em;
+  grid-template-columns: 2em minmax(0, 1fr);
   align-items: center;
-  gap: 5px;
-  padding: 6px 7px;
+  gap: 0.5em;
+  padding: 0.6em 0.7em;
   color: var(--app-text);
-  font: inherit;
+  font-family: inherit;
+  font-size: 1cqw;
+  line-height: 1.35;
   text-align: left;
   border: 1px solid var(--app-scene-glass-border);
-  border-radius: 5px;
+  border-radius: 0.5em;
   background: var(--app-scene-glass);
   box-shadow: var(--app-shadow-panel);
   text-decoration: none;
@@ -825,19 +995,19 @@ button.campus-device:hover,
 }
 .campus-device__icon {
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: 2em;
+  height: 2em;
   color: var(--app-primary);
   place-items: center;
 }
 .campus-device__icon svg {
-  width: 17px;
-  height: 17px;
+  width: 1.8em;
+  height: 1.8em;
 }
 .campus-device__copy {
   display: grid;
   min-width: 0;
-  gap: 2px;
+  gap: 0.1em;
 }
 .campus-device__copy strong,
 .campus-device__copy small {
@@ -846,21 +1016,22 @@ button.campus-device:hover,
   white-space: nowrap;
 }
 .campus-device__copy strong {
-  padding-right: 18px;
-  font-size: 11px;
+  font-size: clamp(10px, 1.6em, 13px);
   font-weight: 650;
 }
 .campus-device__copy small {
+  padding-right: 2.6em; /* 给右下角的状态字让位 */
   color: var(--app-text-secondary);
-  font-size: 10px;
+  font-size: clamp(9.5px, 1.5em, 12px);
 }
 .campus-device__status {
   position: absolute;
-  top: 4px;
-  right: 5px;
+  right: 0.7em;
+  bottom: 0.5em;
   color: var(--app-success);
-  font-size: 9px;
+  font-size: clamp(9px, 1.2em, 11px);
   font-style: normal;
+  line-height: 1.2;
 }
 .campus-device__status--warning {
   color: var(--app-warning);
@@ -869,111 +1040,169 @@ button.campus-device:hover,
 .campus-device__status--fault {
   color: var(--app-danger);
 }
-.campus-device--solar-a {
-  top: 37%;
-  left: 9%;
-}
-.campus-device--solar-b {
-  top: 37%;
-  left: 39%;
-}
-.campus-device--solar-c {
-  top: 37%;
-  left: 69%;
-}
+/* 标签位置：画布坐标 → 场景框百分比（top = (y + 40) / 660，left = x / 1000）
+ *   光伏   y=221：阵列基座与首排机柜之间       逆变器 y=389：交流母线下方
+ *   下排两行错缝：y=459（边缘节点 / PCS / 配电柜）、y=529（电池 / 电网塔 / 并网点）
+ * 同行相邻标签间隔 ≥ 20 单位，上下两行间隔 8 单位——任意缩放下都不相交。 */
+.campus-device--solar-a,
 .campus-device--inverter-a {
-  top: 63%;
-  left: 9%;
+  left: 8%;
 }
+.campus-device--solar-b,
 .campus-device--inverter-b {
-  top: 63%;
-  left: 39%;
+  left: 38%;
 }
+.campus-device--solar-c,
 .campus-device--inverter-c {
-  top: 63%;
-  left: 69%;
+  left: 68%;
+}
+.campus-device--solar-a,
+.campus-device--solar-b,
+.campus-device--solar-c {
+  top: calc(261 / 660 * 100%);
+}
+.campus-device--inverter-a,
+.campus-device--inverter-b,
+.campus-device--inverter-c {
+  top: calc(429 / 660 * 100%);
 }
 .campus-device--edge {
-  top: 75%;
-  left: 13%;
+  top: calc(499 / 660 * 100%);
+  left: 2%;
 }
 .campus-device--pcs {
-  top: 75%;
-  left: 31%;
-}
-.campus-device--battery {
-  top: 83%;
-  left: 43%;
+  top: calc(499 / 660 * 100%);
+  left: 34%;
 }
 .campus-device--distribution {
-  top: 75%;
-  left: 64%;
+  top: calc(499 / 660 * 100%);
+  left: 66%;
 }
-.campus-device--grid-point {
-  top: 83%;
-  left: 80%;
+.campus-device--battery {
+  top: calc(569 / 660 * 100%);
+  left: 18%;
 }
 .campus-device--grid-tower {
-  top: 59%;
-  left: 80%;
+  top: calc(569 / 660 * 100%);
+  left: 50%;
+}
+.campus-device--grid-point {
+  top: calc(569 / 660 * 100%);
+  left: 82%;
 }
 
-.energy-topology .energy-topology__edge-link {
-  right: auto;
-  bottom: auto;
-  padding: 7px 9px;
-  border: 1px solid var(--app-scene-glass-border);
-  background: var(--app-scene-glass);
+/* ===== 总览版式 =====
+ * 区域模板集中在此段：band 顶部指标带 / stage 中台 / side 左翼 / right 右翼 / bottom 底带。 */
+.overview-band-panel {
+  grid-area: band;
 }
-.energy-topology .energy-topology__grid-live {
-  right: auto;
-  bottom: 10px;
-  left: 12px;
-  z-index: 4;
-  padding: 7px 9px;
-  border: 1px solid var(--app-scene-glass-border);
-  border-radius: 5px;
-  background: var(--app-scene-glass);
+.overview-stage {
+  grid-area: stage;
 }
-.topology-campus__flow-status {
-  position: absolute;
-  z-index: 4;
-  right: 14px;
-  bottom: 12px;
-  display: flex;
-  gap: 14px;
-  color: var(--app-text-secondary);
-  font-size: 12px;
+.overview-side-rail {
+  grid-area: side;
 }
-.topology-campus__flow-status span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.overview-right-rail {
+  grid-area: right;
+}
+.overview-bottom-band {
+  grid-area: bottom;
+}
+.overview-top-header,
+.overview-page {
+  --overview-header-h: 70px;
+}
+.overview-top-header {
+  min-height: var(--overview-header-h);
 }
 
-.energy-topology__grid-live {
-  position: absolute;
-  z-index: 4;
+/* 窄屏与平板横屏（<1200px）：单列顺排——指标带 → 拓扑 → 两翼 → 底带 */
+@media (max-width: 1199px) {
+  .overview-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'band'
+      'stage'
+      'side'
+      'right'
+      'bottom';
+  }
+}
+/* 平板竖屏起（≥768px）：两翼在单列骨架内横向铺开——告警 | 调度 并排，图表两列、设备状态通栏 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .overview-side-rail,
+  .overview-right-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .overview-right-rail > :last-child {
+    grid-column: 1 / -1;
+  }
+  /* 通栏的设备状态：环形图与图例居中成组，而不是各贴一边 */
+  .overview-right-rail > :last-child .device-status-chart {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .overview-right-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .overview-right-rail > :last-child {
+    grid-column: auto;
+  }
+  .overview-right-rail > :last-child .device-status-chart {
+    max-width: none;
+  }
+}
+
+/* 面板纵向弹性（全断点共用）：头部定高，正文吃掉多余高度并允许收缩到自身下限。
+ * 单列自然流下面板高度等于内容，这些规则不产生任何影响。 */
+.overview-panel {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 7px 9px;
-  color: var(--app-text-secondary);
+  flex-direction: column;
 }
-.energy-topology__grid-live header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--app-text);
+.overview-panel > .dashboard-panel__header {
+  flex: none;
 }
-.energy-topology__grid-live header i {
-  display: none;
+.overview-panel > *:not(.dashboard-panel__header) {
+  flex: 1 1 auto;
+  min-height: 0;
 }
-.energy-topology__grid-live dl {
-  display: flex;
-  gap: 12px;
-  margin: 0;
+/* 内容下限：图表最小可读高度；面板更高时随之伸展。 */
+.overview-right-rail .overview-chart,
+.overview-right-rail .device-status-chart {
+  min-height: 100px;
 }
-.energy-topology__grid-live dl div {
-  gap: 5px;
+.overview-right-rail .revenue-chart {
+  min-height: 125px; /* 含顶部周期按钮预留的 24px */
+}
+.overview-bottom-band .power-load-chart {
+  min-height: 180px;
+}
+/* 告警行与调度步骤：面板被拉高时各行均分多余高度，而不是在底部留白。 */
+.overview-alarms__rows {
+  grid-auto-rows: minmax(40px, 1fr);
+}
+.dispatch-flow {
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+/* 桌面三栏中台（≥1200px） */
+@media (min-width: 1200px) {
+  .overview-layout {
+    grid-template-columns: minmax(290px, 3fr) minmax(0, 6fr) minmax(290px, 3fr);
+    grid-template-areas:
+      'band band band'
+      'side stage right'
+      'bottom bottom bottom';
+    align-items: stretch;
+  }
+  .overview-side-rail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1.15fr) minmax(min-content, 1fr);
+  }
+  .overview-right-rail {
+    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  }
 }
