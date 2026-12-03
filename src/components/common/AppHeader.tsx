@@ -15,7 +15,6 @@ export function AppHeader() {
       className={cn(
         'app-header min-h-[68px] border-b border-border bg-surface px-6 py-[14px]',
         'max-lg:min-h-[60px] max-lg:px-4 max-lg:py-3',
-        'max-md:flex-wrap max-md:items-start',
       )}
       actions={<AppHeaderTools />}
     />

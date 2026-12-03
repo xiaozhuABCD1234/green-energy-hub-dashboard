@@ -7,7 +7,7 @@ export function OverviewTopHeader() {
   return (
     <header
       className={cn(
-        'overview-top-header relative z-30 grid min-h-[70px] items-center gap-[22px] border-b border-border bg-surface px-6',
+        'overview-top-header relative z-30 grid items-center gap-[22px] border-b border-border bg-surface px-6',
         'grid-cols-[auto_minmax(0,1fr)_auto]',
         'max-[1500px]:gap-[14px] max-[1500px]:px-[18px]',
         'max-[1199px]:flex max-[1199px]:flex-wrap max-[1199px]:gap-x-3 max-[1199px]:pt-2',

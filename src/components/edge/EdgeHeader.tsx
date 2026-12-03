@@ -17,7 +17,7 @@ interface EdgeHeaderProps {
 }
 
 const actionControl =
-  'inline-flex min-h-[34px] items-center gap-[5px] rounded-[7px] border border-border bg-surface px-2.5 text-[12px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
+  'inline-flex min-h-[34px] items-center gap-[5px] whitespace-nowrap rounded-[7px] border border-border bg-surface px-2.5 text-[12px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
 
 export function EdgeHeader({
   nodeId,
@@ -32,7 +32,7 @@ export function EdgeHeader({
 }: EdgeHeaderProps) {
   return (
     <PageHeader
-      className="edge-page-header hud-panel min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel max-[1199px]:items-start"
+      className="edge-page-header hud-panel min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel"
       title="边缘AI算力节点监控"
       subtitle={`${platform} 异构计算节点 · ${nodeName}`}
       leading={
@@ -51,13 +51,14 @@ export function EdgeHeader({
         </div>
       }
       status={
-        <span className="edge-page-header__online inline-flex items-center gap-1.5 rounded-full bg-success-soft px-[9px] py-1 text-[12px] text-success">
+        <span className="edge-page-header__online inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-success-soft px-[9px] py-1 text-[12px] text-success">
           <i className="size-[7px] rounded-full bg-success" />
           在线
         </span>
       }
+      // 动作项直接作为共享页头动作区的子项：放不下时整行换到标题下方，再不够宽才在区内换行。
       actions={
-        <div className="edge-page-header__actions flex items-center justify-end gap-[9px] text-[12px] text-text-secondary max-[1199px]:flex-wrap max-[1199px]:justify-start">
+        <>
           <LiveClock />
           <label className="inline-flex items-center gap-1.5 whitespace-nowrap">
             时间范围
@@ -114,7 +115,7 @@ export function EdgeHeader({
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
           </div>
-        </div>
+        </>
       }
     />
   );

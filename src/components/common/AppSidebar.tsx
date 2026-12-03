@@ -50,7 +50,10 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
         </span>
       </NavLink>
 
-      <nav className="app-sidebar__navigation grid gap-1 px-2.5 py-4" aria-label="主导航">
+      <nav
+        className="app-sidebar__navigation grid min-h-0 flex-1 gap-1 overflow-y-auto px-2.5 py-4"
+        aria-label="主导航"
+      >
         {navigationEntries.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
