@@ -34,7 +34,7 @@ export function StatusTag({ status }: { status: Status }) {
     <span
       className={cn(
         `status-tag status-tag--${status}`,
-        'inline-flex items-center rounded-[4px] border px-[7px] py-[1px] text-[12px] tracking-[0.02em]',
+        'inline-flex items-center rounded-[4px] border px-[7px] py-[1px] text-[16px] tracking-[0.02em]',
         toneClass[status],
       )}
     >

@@ -51,9 +51,9 @@ export function Drawer({ open, title, onClose, children, contentClassName, heade
               headerClassName,
             )}
           >
-            <Dialog.Title className="m-0 text-[18px] text-text">{title}</Dialog.Title>
+            <Dialog.Title className="m-0 text-[24px] text-text">{title}</Dialog.Title>
             <Dialog.Close
-              className="drawer__close inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface px-3 py-[7px] text-[13px] text-text-secondary"
+              className="drawer__close inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface px-3 py-[7px] text-[17px] text-text-secondary"
               aria-label={`关闭${title}`}
             >
               关闭

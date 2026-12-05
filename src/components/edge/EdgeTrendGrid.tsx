@@ -43,7 +43,7 @@ const chartOption = (
       show: true,
       top: 1,
       right: 6,
-      textStyle: { color: theme.legendText, fontSize: 12 },
+      textStyle: { color: theme.legendText, fontSize: 16 },
       itemWidth: 14,
       itemHeight: 2,
     },
@@ -55,7 +55,7 @@ const chartOption = (
       ...theme.axis,
       axisLabel: {
         ...theme.axis.axisLabel,
-        fontSize: 12,
+        fontSize: 16,
         interval: Math.max(0, Math.floor(labels.length / 4) - 1),
       },
     },
@@ -65,7 +65,7 @@ const chartOption = (
       max: valueRange?.maximum,
       splitNumber: valueRange ? 1 : 3,
       ...theme.axis,
-      axisLabel: { ...theme.axis.axisLabel, fontSize: 12 },
+      axisLabel: { ...theme.axis.axisLabel, fontSize: 16 },
     },
     series,
   };
@@ -76,9 +76,9 @@ function TrendSurface({ title, summary, option }: { title: string; summary: stri
     <article className="edge-trend-surface min-h-0 min-w-0 overflow-hidden rounded-[9px] border border-border max-[1023px]:min-h-[280px]">
       <header className="flex min-h-[44px] items-center justify-between border-b border-border px-2.5 py-2">
         <div className="flex items-baseline gap-1.5">
-          <h3 className="m-0 text-[13px] text-text">{title}</h3>
+          <h3 className="m-0 text-[17px] text-text">{title}</h3>
         </div>
-        <i className="text-[12px] not-italic text-success">实时</i>
+        <i className="text-[16px] not-italic text-success">实时</i>
       </header>
       <ChartFrame
         className="edge-trend-chart h-[220px] overflow-hidden"
@@ -109,9 +109,9 @@ export function EdgeTrendGrid({
     <section className="edge-trend-region hud-panel mt-4 min-w-0 rounded-lg border border-border bg-surface p-[18px] shadow-panel">
       <header className="mb-[13px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h2 className="m-0 text-[18px] text-text">趋势监控</h2>
+          <h2 className="m-0 text-[24px] text-text">趋势监控</h2>
         </div>
-        <small className="text-[12px] text-text-secondary">
+        <small className="text-[16px] text-text-secondary">
           {rangeLabel} · {labels.at(0)} — {labels.at(-1)} · 实时更新
         </small>
       </header>

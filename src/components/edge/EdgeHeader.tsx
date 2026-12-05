@@ -17,7 +17,7 @@ interface EdgeHeaderProps {
 }
 
 const actionControl =
-  'inline-flex min-h-[34px] items-center gap-[5px] whitespace-nowrap rounded-[7px] border border-border bg-surface px-2.5 text-[12px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
+  'inline-flex min-h-[34px] items-center gap-[5px] whitespace-nowrap rounded-[7px] border border-border bg-surface px-2.5 text-[16px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
 
 export function EdgeHeader({
   nodeId,
@@ -36,7 +36,7 @@ export function EdgeHeader({
       title="边缘AI算力节点监控"
       subtitle={`${platform} 异构计算节点 · ${nodeName}`}
       leading={
-        <div className="edge-page-header__leading flex items-center gap-2 whitespace-nowrap text-[12px] text-text-secondary max-[639px]:flex-wrap">
+        <div className="edge-page-header__leading flex items-center gap-2 whitespace-nowrap text-[16px] text-text-secondary max-[639px]:flex-wrap">
           <Link
             to="/overview"
             aria-label="返回综合能源总览"
@@ -45,13 +45,13 @@ export function EdgeHeader({
             <ArrowLeft size={18} />
           </Link>
           <span>边缘节点</span>
-          <strong className="rounded-[5px] bg-info-soft px-[7px] py-[3px] text-[12px] tracking-[0.04em] text-info">
+          <strong className="rounded-[5px] bg-info-soft px-[7px] py-[3px] text-[16px] tracking-[0.04em] text-info">
             {nodeId.toUpperCase()}
           </strong>
         </div>
       }
       status={
-        <span className="edge-page-header__online inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-success-soft px-[9px] py-1 text-[12px] text-success">
+        <span className="edge-page-header__online inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-success-soft px-[9px] py-1 text-[16px] text-success">
           <i className="size-[7px] rounded-full bg-success" />
           在线
         </span>
@@ -106,7 +106,7 @@ export function EdgeHeader({
                 <DropdownMenu.Content
                   align="end"
                   sideOffset={8}
-                  className="z-50 min-w-[180px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-text shadow-panel"
+                  className="z-50 min-w-[180px] rounded-md border border-border bg-surface p-2.5 text-[16px] text-text shadow-panel"
                 >
                   <DropdownMenu.Item className="cursor-default rounded p-1 text-left data-[highlighted]:bg-surface-raised">
                     演示账户 · 只读数据

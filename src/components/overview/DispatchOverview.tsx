@@ -28,17 +28,17 @@ export function DispatchFlow() {
             className="relative grid h-full grid-cols-[26px_minmax(0,1fr)_12px] items-center gap-2 px-2 py-[2px] no-underline hover:bg-primary-soft focus-visible:outline-primary"
           >
             <i className="grid size-6 place-items-center rounded-full border border-border bg-surface not-italic text-text-secondary">
-              <span className="text-[11px]">{step.index}</span>
+              <span className="text-[15px]">{step.index}</span>
             </i>
             <span className="flex min-w-0 items-baseline justify-between gap-2">
-              <strong className="whitespace-nowrap text-[12px] text-text">{step.label}</strong>
-              <small className="truncate text-[11px] text-text-muted">{step.caption}</small>
+              <strong className="whitespace-nowrap text-[16px] text-text">{step.label}</strong>
+              <small className="truncate text-[15px] text-text-muted">{step.caption}</small>
             </span>
-            <b aria-hidden="true" className="text-[13px] font-normal text-border">
+            <b aria-hidden="true" className="text-[17px] font-normal text-border">
               ›
             </b>
             {step.current && (
-              <em className="absolute right-2 top-[1px] text-[9px] not-italic text-primary">当前策略</em>
+              <em className="absolute right-2 top-[1px] text-[13px] not-italic text-primary">当前策略</em>
             )}
           </Link>
         </li>
@@ -62,15 +62,15 @@ export function TodayValueStrip({ values, className }: { values: TodayValue[]; c
           key={item.id}
           aria-label={`${item.label} ${item.value}${item.unit}`}
         >
-          <dt className="truncate text-[11px] leading-tight tracking-[0.08em] text-text-muted">{item.label}</dt>
+          <dt className="truncate text-[15px] leading-tight tracking-[0.08em] text-text-muted">{item.label}</dt>
           <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
             <div className="flex min-w-0 items-baseline">
-              <strong className="mr-1 text-[clamp(17px,1.25vw,21px)] leading-none text-text tabular-nums">
+              <strong className="mr-1 text-[clamp(23px,1.25vw,27px)] leading-none text-text tabular-nums">
                 {item.value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })}
               </strong>
-              <small className="text-[11px] text-text-muted">{item.unit}</small>
+              <small className="text-[15px] text-text-muted">{item.unit}</small>
             </div>
-            <small className="truncate text-[11px] leading-tight text-success">
+            <small className="truncate text-[15px] leading-tight text-success">
               较昨日 {item.changePercent >= 0 ? '+' : ''}
               {item.changePercent}%
             </small>

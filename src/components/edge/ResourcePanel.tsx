@@ -48,10 +48,10 @@ function ResourceGauge({ label, value, helper, data, tone }: GaugeDatum) {
             strokeLinecap="round"
           />
         </svg>
-        <strong className="relative text-[22px] font-[680] text-text">{value.toFixed(1)}%</strong>
+        <strong className="relative text-[28px] font-[680] text-text">{value.toFixed(1)}%</strong>
       </div>
-      <h3 className="m-0 mt-[5px] text-[13px] text-text">{label}</h3>
-      <p className="m-0 max-w-full truncate text-[12px] text-text-secondary">{helper}</p>
+      <h3 className="m-0 mt-[5px] text-[17px] text-text">{label}</h3>
+      <p className="m-0 max-w-full truncate text-[16px] text-text-secondary">{helper}</p>
       <EdgeSparkline label={label} data={data} tone={tone} />
     </article>
   );
@@ -104,16 +104,16 @@ function RuntimeCard({ label, value, note, data, icon }: RuntimeCardProps) {
       <div className="flex items-start gap-2">
         <Icon size={15} className="mt-0.5 shrink-0 text-info" />
         <div className="min-w-0">
-          <span className="block text-[12px] text-text-secondary">{label}</span>
+          <span className="block text-[16px] text-text-secondary">{label}</span>
           <strong
             className={cn(
               'my-0.5 block font-[650] text-text',
-              icon === 'network' ? 'text-[13px] leading-[1.4]' : 'text-[16px]',
+              icon === 'network' ? 'text-[17px] leading-[1.4]' : 'text-[22px]',
             )}
           >
             {value}
           </strong>
-          <small className="block text-[12px] text-success">{note}</small>
+          <small className="block text-[16px] text-success">{note}</small>
         </div>
       </div>
       <EdgeSparkline label={`${label}运行`} data={data} tone={icon === 'network' ? 'green' : 'cyan'} />
@@ -158,9 +158,9 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
     <DashboardPanel
       className="edge-panel edge-resource-panel rounded-lg border border-border bg-surface p-[18px] shadow-panel"
       headerClassName="min-h-[42px] mb-4 pb-3 border-b border-border"
-      title={<h2 className="m-0 whitespace-nowrap text-[18px] font-[650] text-text">核心算力状态</h2>}
+      title={<h2 className="m-0 whitespace-nowrap text-[24px] font-[650] text-text">核心算力状态</h2>}
       action={
-        <span className="inline-flex items-center gap-1.5 text-[12px] text-success">
+        <span className="inline-flex items-center gap-1.5 text-[16px] text-success">
           <i className="size-[7px] rounded-full bg-success" />
           实时采样
         </span>
@@ -173,7 +173,7 @@ export function ResourcePanel({ node }: { node: EdgeNodeDetail }) {
           ))}
         </div>
         <aside className="rounded-[10px] border border-border bg-surface-raised p-[13px]">
-          <div className="flex min-h-[28px] items-center gap-[7px] text-[13px] font-[620] text-text">
+          <div className="flex min-h-[28px] items-center gap-[7px] text-[17px] font-[620] text-text">
             <Activity size={15} className="text-info" />
             <span>节点运行态势</span>
           </div>

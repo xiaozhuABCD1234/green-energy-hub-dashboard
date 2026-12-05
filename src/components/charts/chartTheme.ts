@@ -55,7 +55,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
     areaInfo: 'rgba(96, 165, 250, .12)',
     axis: {
       axisLine: { lineStyle: { color: '#2b4a7e' } },
-      axisLabel: { color: '#9db4d8', fontSize: 11 },
+      axisLabel: { color: '#9db4d8', fontSize: 15 },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: 'rgb(110 150 210 / 0.12)' } },
     },
@@ -63,7 +63,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
       backgroundColor: '#10254d',
       borderColor: '#2e5a96',
       borderWidth: 1,
-      textStyle: { color: '#e9f2ff', fontSize: 12 },
+      textStyle: { color: '#e9f2ff', fontSize: 16 },
     },
   },
   contrast: {
@@ -84,7 +84,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
     areaInfo: 'rgba(147, 187, 253, .16)',
     axis: {
       axisLine: { lineStyle: { color: '#4a6ea8' } },
-      axisLabel: { color: '#dbe7f7', fontSize: 11 },
+      axisLabel: { color: '#dbe7f7', fontSize: 15 },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: 'rgb(108 202 255 / 0.18)' } },
     },
@@ -92,7 +92,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
       backgroundColor: '#05070d',
       borderColor: '#4a6ea8',
       borderWidth: 1,
-      textStyle: { color: '#ffffff', fontSize: 12 },
+      textStyle: { color: '#ffffff', fontSize: 16 },
     },
   },
   jade: {
@@ -113,7 +113,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
     areaInfo: 'rgba(52, 120, 201, .1)',
     axis: {
       axisLine: { lineStyle: { color: '#dfe5e1' } },
-      axisLabel: { color: '#7a847e', fontSize: 11 },
+      axisLabel: { color: '#7a847e', fontSize: 15 },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: '#edf0ee' } },
     },
@@ -121,7 +121,7 @@ export const chartThemes: Record<DashboardTheme, ChartPalette> = {
       backgroundColor: '#ffffff',
       borderColor: '#e3e8e4',
       borderWidth: 1,
-      textStyle: { color: '#171c19', fontSize: 12 },
+      textStyle: { color: '#171c19', fontSize: 16 },
     },
   },
 };

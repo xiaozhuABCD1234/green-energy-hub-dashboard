@@ -56,11 +56,11 @@ const metrics: MetricDefinition[] = [
   },
 ];
 
-const metricLabelClass = 'truncate text-[11px] tracking-[0.08em] text-text-muted';
+const metricLabelClass = 'truncate text-[15px] tracking-[0.08em] text-text-muted';
 const metricValueClass =
-  'mr-1.5 font-display text-[clamp(17px,1.25vw,21px)] font-bold leading-none text-text tabular-nums';
-const metricUnitClass = 'text-[11px] text-text-muted';
-const metricComparisonClass = 'truncate text-[11px] text-text-muted';
+  'mr-1.5 font-display text-[clamp(23px,1.25vw,27px)] font-bold leading-none text-text tabular-nums';
+const metricUnitClass = 'text-[15px] text-text-muted';
+const metricComparisonClass = 'truncate text-[15px] text-text-muted';
 
 export function OverviewMetricStrip({ summary, className }: OverviewMetricStripProps) {
   return (
@@ -96,12 +96,12 @@ export function OverviewMetricStrip({ summary, className }: OverviewMetricStripP
           <dt className={metricLabelClass}>今日运行收益</dt>
           <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
             <div className="flex min-w-0 items-baseline">
-              <strong className="mr-1.5 font-display text-[clamp(19px,1.45vw,24px)] font-bold leading-none text-accent tabular-nums">
+              <strong className="mr-1.5 font-display text-[clamp(25px,1.45vw,30px)] font-bold leading-none text-accent tabular-nums">
                 {summary.todayRevenue.toLocaleString('zh-CN')}
               </strong>
               <small className={metricUnitClass}>元</small>
             </div>
-            <small className="truncate text-[11px] text-success">
+            <small className="truncate text-[15px] text-success">
               较昨日 {summary.todayRevenueChangePercent >= 0 ? '+' : ''}
               {summary.todayRevenueChangePercent}%
             </small>

@@ -47,13 +47,13 @@ export function ConfirmDialog({
             'text-text shadow-panel',
           )}
         >
-          <AlertDialog.Title className="m-0 text-[18px] text-text">{title}</AlertDialog.Title>
-          <div className="confirm-dialog__body text-[13px] leading-[1.65] text-text">{children}</div>
+          <AlertDialog.Title className="m-0 text-[24px] text-text">{title}</AlertDialog.Title>
+          <div className="confirm-dialog__body text-[17px] leading-[1.65] text-text">{children}</div>
           <footer className="mt-4 flex justify-end gap-2">
             <AlertDialog.Cancel
               className={cn(
                 'confirm-dialog__cancel inline-flex min-h-[36px] items-center rounded-sm border border-border bg-surface',
-                'px-3 py-[7px] text-[13px] text-text-secondary',
+                'px-3 py-[7px] text-[17px] text-text-secondary',
               )}
             >
               取消

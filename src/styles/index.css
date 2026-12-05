@@ -358,7 +358,7 @@ button {
 
 /* ===== 排版层级 =====
  * 标题/数值走 display 字体（数字更有"仪表"感，中文自动回退 PingFang）；
- * 面板标题统一为 15px"栏目牌"（切角色块前缀），拉开与正文的层级。 */
+ * 面板标题统一为 17px"栏目牌"（切角色块前缀），拉开与正文的层级。 */
 .dashboard-panel__header h2,
 .overview-widget-title,
 .edge-business-band header h2,
@@ -366,7 +366,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
@@ -377,15 +377,19 @@ button {
   content: '';
   flex: none;
   width: 5px;
-  height: 14px;
+  height: 0.9em;
   background: linear-gradient(180deg, var(--app-primary), var(--app-glow-soft));
   clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+/* 面板内子区块标题（如总览 stage 的「功率与负荷」）：小一号，保持层级差。 */
+.overview-widget-title--sub {
+  font-size: 17px;
 }
 
 .page-header h1,
 .section-title h2 {
   font-family: var(--app-font-display);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.06em;
 }

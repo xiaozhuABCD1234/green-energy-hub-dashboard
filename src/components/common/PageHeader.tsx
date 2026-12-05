@@ -26,10 +26,10 @@ export function PageHeader({ title, subtitle, leading, status, actions, classNam
         {leading}
         <div className="min-w-0">
           <div className="page-header__title-line flex flex-wrap items-center gap-2">
-            <h1 className="m-0 whitespace-nowrap text-[clamp(22px,1.95vw,28px)] font-[650] leading-tight">{title}</h1>
+            <h1 className="m-0 whitespace-nowrap text-[clamp(28px,1.95vw,34px)] font-[650] leading-tight">{title}</h1>
             {status}
           </div>
-          {subtitle && <p className="m-0 mt-1 truncate text-[12px] text-text-muted">{subtitle}</p>}
+          {subtitle && <p className="m-0 mt-1 truncate text-[16px] text-text-muted">{subtitle}</p>}
         </div>
       </div>
       {actions && (

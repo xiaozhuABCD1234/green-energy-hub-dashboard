@@ -109,7 +109,7 @@ export function EdgeNodePage() {
         <BusinessTaskBand tasks={node.businessTasks} onSelectTask={setSelectedBusinessTask} />
         <EdgeTrendGrid trends={node.trends} updatedAt={node.lastUpdated} timeRange={timeRange} />
 
-        <footer className="edge-status-bar mt-4 flex min-h-[42px] flex-wrap items-center gap-4 rounded-[9px] border border-border bg-surface-raised px-[13px] py-[9px] text-[12px] text-text-secondary">
+        <footer className="edge-status-bar mt-4 flex min-h-[42px] flex-wrap items-center gap-4 rounded-[9px] border border-border bg-surface-raised px-[13px] py-[9px] text-[16px] text-text-secondary">
           <span className="inline-flex items-center gap-[5px]">
             <MapPin size={14} className="text-info" />
             {node.location}
