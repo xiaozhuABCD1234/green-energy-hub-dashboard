@@ -33,14 +33,14 @@ export function SettingsPage() {
         <SectionTitle title="系统设置" subtitle="本地场站偏好、刷新周期与界面主题" />
       </div>
       <DashboardPanel
-        className="settings-panel mx-auto max-w-[860px] rounded-md bg-surface"
+        className="settings-panel mx-auto max-w-[860px]"
         headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-        title={<h2 className="m-0 text-[18px] font-[650] text-text">工作台偏好</h2>}
+        title={<h2 className="m-0 text-[24px] font-[650] text-text">工作台偏好</h2>}
       >
-        <form className="grid gap-4 text-[13px] text-text-secondary" onSubmit={submit} onChange={() => setSaved(false)}>
+        <form className="grid gap-4 text-[17px] text-text-secondary" onSubmit={submit} onChange={() => setSaved(false)}>
           <label className="grid grid-cols-[180px_1fr_230px] items-center gap-3 border-b border-border py-3 max-[680px]:grid-cols-1">
-            <span className="text-[13px] text-text">默认场站</span>
-            <small className="text-[12px]">切换当前工作台的数据范围</small>
+            <span className="text-[17px] text-text">默认场站</span>
+            <small className="text-[16px]">切换当前工作台的数据范围</small>
             <select
               aria-label="默认场站"
               value={settings.siteId}
@@ -60,8 +60,8 @@ export function SettingsPage() {
             </select>
           </label>
           <label className="grid grid-cols-[180px_1fr_230px] items-center gap-3 border-b border-border py-3 max-[680px]:grid-cols-1">
-            <span className="text-[13px] text-text">刷新周期设置</span>
-            <small className="text-[12px]">运行监控页按此周期刷新设备遥测；能源总览仍固定为指标 2 秒、趋势 5 秒</small>
+            <span className="text-[17px] text-text">刷新周期设置</span>
+            <small className="text-[16px]">运行监控页按此周期刷新设备遥测；能源总览仍固定为指标 2 秒、趋势 5 秒</small>
             <select
               aria-label="刷新周期设置"
               value={settings.refreshSeconds}
@@ -80,8 +80,8 @@ export function SettingsPage() {
             </select>
           </label>
           <fieldset className="m-0 rounded-sm border border-border p-3">
-            <legend className="px-1 text-[13px] text-text">界面主题</legend>
-            <small className="text-[12px]">选择适合当前环境的显示主题</small>
+            <legend className="px-1 text-[17px] text-text">界面主题</legend>
+            <small className="text-[16px]">选择适合当前环境的显示主题</small>
             <RadioGroup.Root
               className="mt-3 flex gap-[18px]"
               value={settings.theme}
@@ -97,7 +97,7 @@ export function SettingsPage() {
                   { value: 'contrast', label: '高对比深色' },
                 ] as const
               ).map(({ value, label }) => (
-                <label key={value} className="flex items-center gap-1.5 text-[13px]">
+                <label key={value} className="flex items-center gap-1.5 text-[17px]">
                   <RadioGroup.Item
                     value={value}
                     className="size-4 rounded-full border border-border bg-surface-raised data-[state=checked]:border-primary"
@@ -113,7 +113,7 @@ export function SettingsPage() {
           </fieldset>
           <p
             className={cn(
-              'demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning',
+              'demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[16px] leading-[1.6] text-warning',
             )}
           >
             这些设置仅影响当前浏览器中的演示界面，不会连接、配置或控制任何真实设备。
@@ -127,7 +127,7 @@ export function SettingsPage() {
           </button>
           {saved && (
             <p
-              className="local-result border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[12px] text-success"
+              className="local-result border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[16px] text-success"
               role="status"
             >
               设置仅保存在此浏览器，未下发到真实设备。

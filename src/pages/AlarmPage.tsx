@@ -56,11 +56,11 @@ export function AlarmPage() {
         <SectionTitle title="告警管理" subtitle="告警筛选、原因追踪与本地确认状态" />
       </div>
       <DashboardPanel
-        className="auxiliary-panel rounded-md bg-surface"
+        className="auxiliary-panel"
         headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-        title={<h2 className="m-0 text-[18px] font-[650] text-text">告警事件</h2>}
+        title={<h2 className="m-0 text-[24px] font-[650] text-text">告警事件</h2>}
         action={
-          <label className="inline-flex items-center gap-2 text-[13px] text-text-secondary">
+          <label className="inline-flex items-center gap-2 text-[17px] text-text-secondary">
             告警级别筛选
             <select
               aria-label="告警级别筛选"
@@ -89,17 +89,17 @@ export function AlarmPage() {
                 )}
                 key={alarm.id}
               >
-                <span className={cn('alarm-row__level text-[12px]', levelToneClass[alarm.level])}>
+                <span className={cn('alarm-row__level text-[16px]', levelToneClass[alarm.level])}>
                   {alarmLevelLabels[alarm.level]}
                 </span>
                 <div>
-                  <h3 className="m-0 mb-[3px] text-[13px]">{alarm.device}</h3>
-                  <p className="m-0 text-[12px] text-text-secondary">{alarm.cause}</p>
+                  <h3 className="m-0 mb-[3px] text-[17px]">{alarm.device}</h3>
+                  <p className="m-0 text-[16px] text-text-secondary">{alarm.cause}</p>
                 </div>
-                <time className="text-[12px] text-text-secondary max-lg:hidden">
+                <time className="text-[16px] text-text-secondary max-lg:hidden">
                   {formatDateTime(alarm.occurredAt)}
                 </time>
-                <span className="text-[12px] text-text-secondary max-lg:hidden">
+                <span className="text-[16px] text-text-secondary max-lg:hidden">
                   {locallyAcknowledged
                     ? '已确认（本地演示）'
                     : alarm.status === 'active'
@@ -126,32 +126,32 @@ export function AlarmPage() {
 
       <Drawer open={Boolean(selected)} title="告警详情" onClose={() => setSelected(undefined)}>
         {selected && (
-          <div className="grid gap-4 text-[13px] text-text">
+          <div className="grid gap-4 text-[17px] text-text">
             <div className="flex items-center gap-2.5">
-              <span className={cn('alarm-row__level text-[12px]', levelToneClass[selected.level])}>
+              <span className={cn('alarm-row__level text-[16px]', levelToneClass[selected.level])}>
                 {alarmLevelLabels[selected.level]}
               </span>
-              <h3 className="m-0 text-[18px]">{selected.device}</h3>
+              <h3 className="m-0 text-[24px]">{selected.device}</h3>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-border max-[680px]:grid-cols-1">
               <div className="bg-surface-raised p-2.5">
-                <dt className="text-[12px] text-text-secondary">发生时间</dt>
-                <dd className="m-0 mt-[5px] text-[13px]">{formatDateTime(selected.occurredAt)}</dd>
+                <dt className="text-[16px] text-text-secondary">发生时间</dt>
+                <dd className="m-0 mt-[5px] text-[17px]">{formatDateTime(selected.occurredAt)}</dd>
               </div>
               <div className="bg-surface-raised p-2.5">
-                <dt className="text-[12px] text-text-secondary">当前状态</dt>
-                <dd className="m-0 mt-[5px] text-[13px]">{isAcknowledged ? '已确认（本地演示）' : '待确认'}</dd>
+                <dt className="text-[16px] text-text-secondary">当前状态</dt>
+                <dd className="m-0 mt-[5px] text-[17px]">{isAcknowledged ? '已确认（本地演示）' : '待确认'}</dd>
               </div>
             </dl>
             <section>
-              <h4 className="m-0 mb-[5px] text-[14px]">可能原因</h4>
-              <p className="m-0 text-[13px] leading-[1.7] text-text-secondary">{selected.cause}</p>
+              <h4 className="m-0 mb-[5px] text-[20px]">可能原因</h4>
+              <p className="m-0 text-[17px] leading-[1.7] text-text-secondary">{selected.cause}</p>
             </section>
             <section>
-              <h4 className="m-0 mb-[5px] text-[14px]">建议</h4>
-              <p className="m-0 text-[13px] leading-[1.7] text-text-secondary">{selected.recommendation}</p>
+              <h4 className="m-0 mb-[5px] text-[20px]">建议</h4>
+              <p className="m-0 text-[17px] leading-[1.7] text-text-secondary">{selected.recommendation}</p>
             </section>
-            <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning">
+            <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[16px] leading-[1.6] text-warning">
               确认操作仅更新本浏览器中的演示状态，不会确认或关闭任何真实告警。
             </p>
             {!isAcknowledged && (
@@ -166,7 +166,7 @@ export function AlarmPage() {
             )}
             {isAcknowledged && (
               <p
-                className="border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[12px] text-success"
+                className="border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[16px] text-success"
                 role="status"
               >
                 已确认（本地演示）

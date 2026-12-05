@@ -69,16 +69,16 @@ export function DispatchPage() {
         <SectionTitle title="智能调控" subtitle="策略编排、确认与本地演示记录" />
       </div>
       <p
-        className="demo-disclaimer mb-4 rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning"
+        className="demo-disclaimer mb-4 rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[16px] leading-[1.6] text-warning"
         role="note"
       >
         {content.demoDeviceNotice}
       </p>
       <DashboardPanel
-        className="auxiliary-panel rounded-md bg-surface"
+        className="auxiliary-panel"
         headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-        title={<h2 className="m-0 text-[18px] font-[650] text-text">策略任务列表</h2>}
-        action={<span className="text-[12px] text-text-secondary">3 个演示任务</span>}
+        title={<h2 className="m-0 text-[24px] font-[650] text-text">策略任务列表</h2>}
+        action={<span className="text-[16px] text-text-secondary">3 个演示任务</span>}
       >
         <div className="grid grid-cols-3 gap-4 max-[1439px]:grid-cols-2 max-lg:grid-cols-1">
           {strategyTasks.map((task) => {
@@ -88,22 +88,22 @@ export function DispatchPage() {
                 <header className="flex items-center gap-2.5">
                   <Icon size={21} className="text-primary" />
                   <div>
-                    <h3 className="m-0 mb-[3px] text-[14px]">{task.name}</h3>
-                    <span className="text-[12px] text-text-secondary">{task.deviceName}</span>
+                    <h3 className="m-0 mb-[3px] text-[20px]">{task.name}</h3>
+                    <span className="text-[16px] text-text-secondary">{task.deviceName}</span>
                   </div>
                 </header>
                 <dl className="mb-2.5 mt-4 grid gap-[7px]">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[12px] text-text-secondary">计划窗口</dt>
-                    <dd className="m-0 text-[13px]">{task.window}</dd>
+                    <dt className="text-[16px] text-text-secondary">计划窗口</dt>
+                    <dd className="m-0 text-[17px]">{task.window}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[12px] text-text-secondary">策略目标</dt>
-                    <dd className="m-0 text-[13px]">{task.target}</dd>
+                    <dt className="text-[16px] text-text-secondary">策略目标</dt>
+                    <dd className="m-0 text-[17px]">{task.target}</dd>
                   </div>
                 </dl>
-                <p className="m-0 min-h-[40px] text-[13px] leading-[1.6] text-text-secondary">{task.strategy}</p>
-                <small className="mb-0 mt-1 block min-h-[38px] text-[12px] text-warning">
+                <p className="m-0 min-h-[40px] text-[17px] leading-[1.6] text-text-secondary">{task.strategy}</p>
+                <small className="mb-0 mt-1 block min-h-[38px] text-[16px] text-warning">
                   {content.demoDeviceNotice}
                 </small>
                 <button
@@ -120,7 +120,7 @@ export function DispatchPage() {
         </div>
         {result && (
           <p
-            className="mt-4 border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[12px] text-success"
+            className="mt-4 border-l-[3px] border-success bg-success-soft px-3 py-2.5 text-[16px] text-success"
             role="status"
           >
             {result}
@@ -129,10 +129,10 @@ export function DispatchPage() {
       </DashboardPanel>
 
       <DashboardPanel
-        className="auxiliary-panel dispatch-log-panel mt-4 rounded-md bg-surface"
+        className="auxiliary-panel dispatch-log-panel mt-4"
         headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-        title={<h2 className="m-0 text-[18px] font-[650] text-text">本地模拟操作日志</h2>}
-        action={<span className="text-[12px] text-text-secondary">{demoDispatches.length} 条本地记录</span>}
+        title={<h2 className="m-0 text-[24px] font-[650] text-text">本地模拟操作日志</h2>}
+        action={<span className="text-[16px] text-text-secondary">{demoDispatches.length} 条本地记录</span>}
       >
         {demoDispatches.length === 0 ? (
           <p className="p-7 text-center text-text-secondary">尚无模拟操作记录；所有记录仅保存在本次会话中。</p>
@@ -142,7 +142,7 @@ export function DispatchPage() {
               {[...demoDispatches].reverse().map((record) => (
                 <li
                   key={record.id}
-                  className="grid grid-cols-[minmax(120px,0.8fr)_minmax(0,0.7fr)_minmax(0,1.5fr)_minmax(48px,0.3fr)_minmax(120px,0.8fr)] items-center gap-2.5 border-b border-border p-3 text-[13px]"
+                  className="grid grid-cols-[minmax(120px,0.8fr)_minmax(0,0.7fr)_minmax(0,1.5fr)_minmax(48px,0.3fr)_minmax(120px,0.8fr)] items-center gap-2.5 border-b border-border p-3 text-[17px]"
                 >
                   <time className="text-text-secondary [font-variant-numeric:tabular-nums]">
                     {formatDateTime(record.createdAt)}
@@ -150,7 +150,7 @@ export function DispatchPage() {
                   <strong>{record.deviceName}</strong>
                   <span className="text-text-secondary">{record.strategy}</span>
                   <span className="text-text-secondary">{record.validMinutes} 分钟</span>
-                  <b className="text-[12px] font-semibold text-warning">{record.mode.toUpperCase()} · 未连接真实设备</b>
+                  <b className="text-[16px] font-semibold text-warning">{record.mode.toUpperCase()} · 未连接真实设备</b>
                 </li>
               ))}
             </ol>
@@ -179,12 +179,12 @@ export function DispatchPage() {
             ] as const
           ).map(([label, content]) => (
             <div key={label} className="grid grid-cols-[82px_1fr] gap-2 bg-surface-raised p-[9px]">
-              <dt className="text-[12px] text-text-secondary">{label}</dt>
-              <dd className="m-0 text-[13px] text-text">{content}</dd>
+              <dt className="text-[16px] text-text-secondary">{label}</dt>
+              <dd className="m-0 text-[17px] text-text">{content}</dd>
             </div>
           ))}
         </dl>
-        <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[12px] leading-[1.6] text-warning">
+        <p className="demo-disclaimer rounded-sm border border-warning/40 bg-warning-soft px-3 py-2.5 text-[16px] leading-[1.6] text-warning">
           {content.demoDeviceNotice}
         </p>
       </ConfirmDialog>

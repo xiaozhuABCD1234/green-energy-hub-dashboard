@@ -47,11 +47,11 @@ export function OperationPage() {
       </div>
       <div className="grid grid-cols-[minmax(0,0.72fr)_minmax(0,1.7fr)] gap-4 max-lg:grid-cols-1">
         <DashboardPanel
-          className="auxiliary-panel rounded-md bg-surface"
+          className="auxiliary-panel"
           headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-          title={<h2 className="m-0 text-[18px] font-[650] text-text">设备运行列表</h2>}
+          title={<h2 className="m-0 text-[24px] font-[650] text-text">设备运行列表</h2>}
           action={
-            <span className="live-badge inline-flex items-center gap-1.5 text-[12px] text-success">
+            <span className="live-badge inline-flex items-center gap-1.5 text-[16px] text-success">
               <i className="size-1.5 rounded-full bg-success" />每 {refreshSeconds} 秒更新
             </span>
           }
@@ -75,7 +75,7 @@ export function OperationPage() {
                   >
                     <span className="grid gap-1">
                       <strong>{device.name}</strong>
-                      <small className="text-[12px] text-text-muted">
+                      <small className="text-[16px] text-text-muted">
                         {device.kind.toUpperCase()} · {device.id}
                       </small>
                     </span>
@@ -91,9 +91,9 @@ export function OperationPage() {
         </DashboardPanel>
 
         <DashboardPanel
-          className="auxiliary-panel rounded-md bg-surface"
+          className="auxiliary-panel"
           headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-          title={<h2 className="m-0 text-[18px] font-[650] text-text">{detail?.name ?? '设备'}运行趋势</h2>}
+          title={<h2 className="m-0 text-[24px] font-[650] text-text">{detail?.name ?? '设备'}运行趋势</h2>}
         >
           <div className="operation-metrics mb-4 grid grid-cols-4 gap-3 max-[680px]:grid-cols-2 max-lg:grid-cols-4 max-sm:grid-cols-2">
             {(
@@ -113,8 +113,8 @@ export function OperationPage() {
                 className="grid grid-cols-[auto_1fr] items-center gap-x-[7px] gap-y-[3px] rounded-sm border border-border bg-surface-raised p-3"
               >
                 <Icon size={16} className="row-span-2 text-primary" />
-                <small className="text-[12px] text-text-secondary">{label}</small>
-                <strong className="text-[13px]">{value}</strong>
+                <small className="text-[16px] text-text-secondary">{label}</small>
+                <strong className="text-[17px]">{value}</strong>
               </span>
             ))}
           </div>
