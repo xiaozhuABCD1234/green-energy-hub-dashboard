@@ -20,7 +20,7 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage').then(({ SettingsP
 
 function RouteFallback() {
   return (
-    <div className="grid min-h-[60vh] place-items-center text-[13px] text-text-secondary" role="status">
+    <div className="grid min-h-[60vh] place-items-center text-[17px] text-text-secondary" role="status">
       正在加载页面…
     </div>
   );

@@ -18,6 +18,16 @@ export const formatDateTime = (value: string | Date, { seconds = false } = {}): 
   return seconds ? `${base}:${pad2(date.getSeconds())}` : base;
 };
 
+/** 日期 `YYYY-MM-DD`（本地时区），与时钟分两行展示时成对使用。 */
+export const formatDate = (value: string | Date): string => formatDateTime(value).slice(0, 10);
+
+/** 时钟 `HH:mm:ss`（本地时区）。 */
+export const formatClock = (value: string | Date): string => {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
+};
+
 /** 当日时间 `HH:mm`（本地时区）。 */
 export const formatTimeOfDay = (value: string | Date): string => {
   const date = value instanceof Date ? value : new Date(value);

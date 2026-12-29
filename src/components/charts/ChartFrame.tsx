@@ -1,4 +1,5 @@
 import { echarts, ReactECharts } from './echarts';
+import { getChartTheme } from './chartTheme';
 import type { EChartsOption } from 'echarts';
 
 interface ChartFrameProps {
@@ -8,10 +9,10 @@ interface ChartFrameProps {
   className?: string;
 }
 export function ChartFrame({ option, summary, height, className = '' }: ChartFrameProps) {
-  const lightOption: EChartsOption = {
+  const baseOption: EChartsOption = {
     backgroundColor: 'transparent',
     textStyle: {
-      color: '#171c19',
+      color: getChartTheme().baseText,
       fontFamily: 'Inter, "PingFang SC", "Microsoft YaHei", sans-serif',
     },
     animationDuration: 350,
@@ -19,7 +20,7 @@ export function ChartFrame({ option, summary, height, className = '' }: ChartFra
   };
   return (
     <div className={`chart-frame ${className}`.trim()} role="img" aria-label={summary}>
-      <ReactECharts echarts={echarts} option={lightOption} style={{ height, width: '100%' }} notMerge lazyUpdate />
+      <ReactECharts echarts={echarts} option={baseOption} style={{ height, width: '100%' }} notMerge lazyUpdate />
       <p className="sr-only">{summary}</p>
     </div>
   );

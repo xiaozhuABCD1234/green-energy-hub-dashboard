@@ -102,14 +102,14 @@ export function EdgeNodePage() {
         <section className="edge-resource-section mt-4">
           <ResourcePanel node={node} />
         </section>
-        <div className="edge-content-grid mt-4 grid grid-cols-[minmax(0,2fr)_minmax(280px,0.85fr)] items-start gap-4 max-[1439px]:grid-cols-1">
+        <div className="edge-content-grid mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,0.85fr)] items-start gap-4 max-[1439px]:grid-cols-1">
           <InferenceModelPanel node={node} onSelectModel={setSelectedModel} />
           <NodeSidebar node={node} alarmCount={alarmCount} onOpenHealth={() => setHealthOpen(true)} />
         </div>
         <BusinessTaskBand tasks={node.businessTasks} onSelectTask={setSelectedBusinessTask} />
         <EdgeTrendGrid trends={node.trends} updatedAt={node.lastUpdated} timeRange={timeRange} />
 
-        <footer className="edge-status-bar mt-4 flex min-h-[42px] flex-wrap items-center gap-4 rounded-[9px] border border-border bg-surface-raised px-[13px] py-[9px] text-[12px] text-text-secondary">
+        <footer className="edge-status-bar mt-4 flex min-h-[42px] flex-wrap items-center gap-4 rounded-[9px] border border-border bg-surface-raised px-[13px] py-[9px] text-[16px] text-text-secondary">
           <span className="inline-flex items-center gap-[5px]">
             <MapPin size={14} className="text-info" />
             {node.location}

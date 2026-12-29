@@ -1,6 +1,6 @@
 import type { TrendPoint } from '../../types';
 import { ChartFrame } from './ChartFrame';
-import { chartColors, lightChartAxisStyle, lightChartTooltipStyle } from './chartTheme';
+import { getChartTheme } from './chartTheme';
 
 interface TrendLineChartProps {
   data: TrendPoint[];
@@ -9,29 +9,30 @@ interface TrendLineChartProps {
   unit?: string;
 }
 export function TrendLineChart({ data, title = '趋势', height = 240, unit = '' }: TrendLineChartProps) {
+  const theme = getChartTheme();
   const summary = `${title}趋势图，最新值为${data.at(-1)?.value ?? 0}${unit}`;
   return (
     <ChartFrame
       height={height}
       summary={summary}
       option={{
-        color: [chartColors.primary],
+        color: [theme.primary],
         xAxis: {
           type: 'category',
           data: data.map((item) => item.time),
-          ...lightChartAxisStyle,
+          ...theme.axis,
         },
-        yAxis: { type: 'value', ...lightChartAxisStyle },
+        yAxis: { type: 'value', ...theme.axis },
         series: [
           {
             type: 'line',
             smooth: true,
             symbol: 'none',
-            lineStyle: { color: chartColors.primary, width: 2 },
+            lineStyle: { color: theme.primary, width: 2 },
             data: data.map((item) => item.value),
           },
         ],
-        tooltip: { trigger: 'axis', ...lightChartTooltipStyle },
+        tooltip: { trigger: 'axis', ...theme.tooltip },
         grid: { left: 36, right: 18, top: 20, bottom: 28 },
       }}
     />

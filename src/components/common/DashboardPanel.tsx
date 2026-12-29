@@ -13,13 +13,19 @@ export function DashboardPanel({ title, action, className, headerClassName, chil
   return (
     <section
       className={cn(
-        'dashboard-panel min-h-0 min-w-0 rounded-lg border border-border bg-surface p-4 text-text shadow-panel',
+        'dashboard-panel hud-panel min-h-0 min-w-0 rounded-lg border border-border bg-surface p-4 text-text shadow-panel',
         className,
       )}
     >
       {(title || action) && (
-        <header className={cn('dashboard-panel__header flex items-center justify-between gap-3', headerClassName)}>
-          <div>{title}</div>
+        // 头部允许换行：窄面板里标题与动作各占一行，而不是互相挤压把文字折成竖排。
+        <header
+          className={cn(
+            'dashboard-panel__header flex flex-wrap items-center justify-between gap-x-3 gap-y-2',
+            headerClassName,
+          )}
+        >
+          <div className="min-w-0">{title}</div>
           {action}
         </header>
       )}

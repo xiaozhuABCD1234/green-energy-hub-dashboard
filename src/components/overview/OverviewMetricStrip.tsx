@@ -4,6 +4,8 @@ import { formatDelta, formatFixed } from '../../utils/format';
 
 interface OverviewMetricStripProps {
   summary: SystemSummary;
+  /** 数据条作为弹性项的尺寸（并排时按栏数比例分配宽度），由父级传入。 */
+  className?: string;
 }
 
 interface MetricDefinition {
@@ -54,49 +56,58 @@ const metrics: MetricDefinition[] = [
   },
 ];
 
-const metricCardClass =
-  'overview-metric grid min-w-0 grid-rows-[auto_auto_auto] gap-1.5 rounded-sm border border-border bg-surface-raised p-3 min-[1600px]:gap-0.5 min-[1600px]:px-2 min-[1600px]:py-[7px]';
+const metricLabelClass = 'truncate text-[15px] tracking-[0.08em] text-text-muted';
 const metricValueClass =
-  'mr-1 font-sans text-[clamp(22px,1.6vw,28px)] font-bold leading-[1.15] text-text min-[1600px]:text-[22px]';
-const metricLabelClass = 'overview-metric__label truncate text-[12px] text-text-secondary';
-const metricUnitClass = 'text-[12px] text-text-muted';
-const metricComparisonClass = 'overview-metric__comparison text-[12px] text-text-muted';
+  'mr-1.5 font-display text-[clamp(23px,1.25vw,27px)] font-bold leading-none text-text tabular-nums';
+const metricUnitClass = 'text-[15px] text-text-muted';
+const metricComparisonClass = 'truncate text-[15px] text-text-muted';
 
-export function OverviewMetricStrip({ summary }: OverviewMetricStripProps) {
+export function OverviewMetricStrip({ summary, className }: OverviewMetricStripProps) {
   return (
-    <div className="overview-summary block h-auto">
-      <div className="overview-summary__metrics grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 min-[1600px]:gap-1.5 max-[767px]:grid-cols-1">
+    // 栏数随可用宽度递增（两栏 → 四栏 → 七栏单行）；行间距与分隔线由 index.css 的数据带规则给出。
+    <div className={cn('overview-summary min-w-0', className)}>
+      <dl className="overview-summary__band m-0 grid grid-cols-[repeat(2,minmax(0,1fr))] min-[640px]:grid-cols-4 min-[900px]:grid-cols-7">
         {metrics.map(({ key, label, unit, comparison }) => (
-          <article
-            className={cn(metricCardClass, `overview-metric--${key}`)}
+          <div
+            className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1"
             key={key}
             aria-label={`${label} ${summary[key]}${unit}`}
           >
-            <span className={metricLabelClass}>{label}</span>
-            <div className="overview-metric__value flex min-w-0 items-baseline">
-              <strong className={metricValueClass}>{summary[key]}</strong>
-              <small className={metricUnitClass}>{unit}</small>
-            </div>
-            <small className={cn(metricComparisonClass, key === 'warningCount' && 'text-warning')}>
-              {comparison(summary)}
-            </small>
-          </article>
+            <dt className={metricLabelClass}>{label}</dt>
+            <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
+              <div className="flex min-w-0 items-baseline">
+                <strong
+                  className={cn(metricValueClass, key === 'warningCount' && summary.warningCount > 0 && 'text-warning')}
+                >
+                  {summary[key]}
+                </strong>
+                <small className={metricUnitClass}>{unit}</small>
+              </div>
+              <small className={cn(metricComparisonClass, key === 'warningCount' && 'text-warning')}>
+                {comparison(summary)}
+              </small>
+            </dd>
+          </div>
         ))}
-        <article
-          className={cn(metricCardClass, 'overview-metric--revenue col-span-full max-[767px]:col-auto')}
+        <div
+          className="grid min-w-0 grid-rows-[auto_auto_auto] gap-1"
           aria-label={`今日运行收益 ${summary.todayRevenue}元`}
         >
-          <span className={metricLabelClass}>今日运行收益</span>
-          <div className="overview-metric__value flex min-w-0 items-baseline">
-            <strong className={metricValueClass}>{summary.todayRevenue.toLocaleString('zh-CN')}</strong>
-            <small className={metricUnitClass}>元</small>
-          </div>
-          <small className={cn(metricComparisonClass, 'text-success')}>
-            较昨日 {summary.todayRevenueChangePercent >= 0 ? '+' : ''}
-            {summary.todayRevenueChangePercent}%
-          </small>
-        </article>
-      </div>
+          <dt className={metricLabelClass}>今日运行收益</dt>
+          <dd className="m-0 grid min-w-0 grid-rows-[auto_auto] gap-1">
+            <div className="flex min-w-0 items-baseline">
+              <strong className="mr-1.5 font-display text-[clamp(25px,1.45vw,30px)] font-bold leading-none text-accent tabular-nums">
+                {summary.todayRevenue.toLocaleString('zh-CN')}
+              </strong>
+              <small className={metricUnitClass}>元</small>
+            </div>
+            <small className="truncate text-[15px] text-success">
+              较昨日 {summary.todayRevenueChangePercent >= 0 ? '+' : ''}
+              {summary.todayRevenueChangePercent}%
+            </small>
+          </dd>
+        </div>
+      </dl>
     </div>
   );
 }

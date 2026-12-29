@@ -1,6 +1,6 @@
 import type { TrendPoint } from '../../types';
 import { ChartFrame } from './ChartFrame';
-import { chartColors, lightChartAxisStyle, lightChartTooltipStyle } from './chartTheme';
+import { getChartTheme } from './chartTheme';
 
 interface BarTrendChartProps {
   data: TrendPoint[];
@@ -9,31 +9,32 @@ interface BarTrendChartProps {
   unit?: string;
 }
 export function BarTrendChart({ data, title = '柱状趋势', height = 240, unit = '' }: BarTrendChartProps) {
+  const theme = getChartTheme();
   const summary = `${title}柱状图，共${data.length}个数据点，单位${unit || '未指定'}`;
   return (
     <ChartFrame
       height={height}
       summary={summary}
       option={{
-        color: [chartColors.primary],
+        color: [theme.primary],
         xAxis: {
           type: 'category',
           data: data.map((item) => item.time),
-          ...lightChartAxisStyle,
+          ...theme.axis,
         },
-        yAxis: { type: 'value', ...lightChartAxisStyle },
+        yAxis: { type: 'value', ...theme.axis },
         series: [
           {
             type: 'bar',
             data: data.map((item) => item.value),
             barMaxWidth: 28,
             itemStyle: {
-              color: chartColors.primary,
+              color: theme.primary,
               borderRadius: [3, 3, 0, 0],
             },
           },
         ],
-        tooltip: { trigger: 'axis', ...lightChartTooltipStyle },
+        tooltip: { trigger: 'axis', ...theme.tooltip },
         grid: { left: 36, right: 18, top: 20, bottom: 28 },
       }}
     />

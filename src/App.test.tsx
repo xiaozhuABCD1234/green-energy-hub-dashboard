@@ -50,19 +50,20 @@ async function findApplicationPageHeading(name: string) {
 }
 
 describe('application routing and global controls', () => {
-  it('boots into the enterprise light visual system', async () => {
+  it('boots into the enterprise dark visual system', async () => {
     render(
       <MemoryRouter initialEntries={['/overview']}>
         <App />
       </MemoryRouter>,
     );
 
-    await screen.findByText('系统运行概览');
+    // 首屏走路由级懒加载，vitest 冷缓存下转换 chunk 可超过默认 1s 等待，放宽到 5s。
+    await screen.findByText('系统运行概览', {}, { timeout: 5_000 });
     expect(document.documentElement).toHaveAttribute('data-theme', 'standard');
     expect(document.querySelector('.dashboard-panel')).toBeTruthy();
   });
 
-  it('renders the white admin shell and its complete Chinese sidebar on every route', async () => {
+  it('renders the dark HUD admin shell and its complete Chinese sidebar on every route', async () => {
     render(
       <MemoryRouter initialEntries={['/edge-nodes/edge-01']}>
         <App />
@@ -158,7 +159,7 @@ describe('application routing and global controls', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('系统运行概览')).toBeVisible();
+    expect(await screen.findByText('系统运行概览', {}, { timeout: 5_000 })).toBeVisible();
   });
 
   it('keeps all documented navigation destinations usable', async () => {
@@ -417,7 +418,7 @@ describe('auxiliary page interactions', () => {
     );
     await user.selectOptions(await screen.findByLabelText('默认场站'), 'pro-campus');
     await user.selectOptions(screen.getByLabelText('刷新周期设置'), '30');
-    await user.click(screen.getByRole('radio', { name: '高对比浅色' }));
+    await user.click(screen.getByRole('radio', { name: '高对比深色' }));
     await user.click(screen.getByRole('button', { name: '保存本地设置' }));
     await waitFor(() => expect(screen.getByLabelText('场站切换')).toHaveValue('pro-campus'));
     firstView.unmount();

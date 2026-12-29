@@ -42,9 +42,9 @@ export function AnalyticsPage() {
         <SectionTitle title="数据分析" subtitle="发电、负荷与收益数据对比" />
       </div>
       <DashboardPanel
-        className="auxiliary-panel rounded-md bg-surface"
+        className="auxiliary-panel"
         headerClassName="min-h-[40px] mb-4 pb-3 border-b border-border"
-        title={<h2 className="m-0 text-[18px] font-[650] text-text">能源数据分析</h2>}
+        title={<h2 className="m-0 text-[24px] font-[650] text-text">能源数据分析</h2>}
       >
         <Tabs.Root
           value={activeSection}
@@ -60,9 +60,9 @@ export function AnalyticsPage() {
                 key={value}
                 value={value}
                 className={cn(
-                  'min-h-[36px] min-w-[120px] rounded-md border border-transparent px-[14px] py-[7px] text-[13px]',
+                  'min-h-[36px] min-w-[120px] rounded-md border border-transparent px-[14px] py-[7px] text-[17px]',
                   value === activeSection
-                    ? 'border-[#b9dec9] bg-primary-soft text-primary'
+                    ? 'border-success/40 bg-primary-soft text-primary'
                     : 'text-text-secondary hover:text-text',
                 )}
               >
@@ -88,11 +88,11 @@ export function AnalyticsPage() {
           <Tabs.Content value="power" className="min-h-[390px]">
             <div className="grid grid-cols-2 gap-4 max-lg:grid-cols-1">
               <div className="rounded-sm border border-border p-3">
-                <h3 className="m-0 mb-2 text-[14px] text-text-secondary">光伏功率</h3>
+                <h3 className="m-0 mb-2 text-[20px] text-text-secondary">光伏功率</h3>
                 <TrendLineChart data={data?.power24h ?? []} title="光伏功率" height={280} unit="kW" />
               </div>
               <div className="rounded-sm border border-border p-3">
-                <h3 className="m-0 mb-2 text-[14px] text-text-secondary">负荷功率</h3>
+                <h3 className="m-0 mb-2 text-[20px] text-text-secondary">负荷功率</h3>
                 <TrendLineChart data={data?.load24h ?? []} title="负荷功率" height={280} unit="kW" />
               </div>
             </div>

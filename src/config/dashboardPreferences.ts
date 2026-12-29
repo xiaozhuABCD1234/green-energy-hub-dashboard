@@ -3,11 +3,14 @@ import type { RefreshSeconds, SiteId } from '../types';
 export const DASHBOARD_PREFERENCES_STORAGE_KEY = 'green-energy-dashboard-settings';
 
 /**
- * 主题值与 data-theme 一一对应：standard 为标准浅色，contrast 为高对比浅色。
+ * 主题值与 data-theme、chartThemes 的键一一对应：
+ * - standard：标准深色（HUD/大屏，默认）
+ * - contrast：高对比深色
+ * - jade：青玉浅色
  * 历史版本曾用语义相反的 dark/light 存储（dark 实际渲染浅色、light 实际渲染高对比），
  * 读取时做一次性迁移，不必要求用户清空 localStorage。
  */
-export type DashboardTheme = 'standard' | 'contrast';
+export type DashboardTheme = 'standard' | 'contrast' | 'jade';
 
 export interface DashboardPreferences {
   siteId: SiteId;
@@ -24,8 +27,12 @@ export const defaultDashboardPreferences: DashboardPreferences = {
 const siteIds: SiteId[] = ['enterprise-park', 'pro-campus', 'lite-farm'];
 const refreshOptions: RefreshSeconds[] = [5, 10, 30, 60];
 
-const normalizeTheme = (value: unknown): DashboardTheme =>
-  value === 'light' || value === 'contrast' ? 'contrast' : 'standard';
+const normalizeTheme = (value: unknown): DashboardTheme => {
+  // 历史语义相反的 dark/light 做一次性迁移：light → contrast，dark → standard。
+  if (value === 'contrast' || value === 'light') return 'contrast';
+  if (value === 'jade') return 'jade';
+  return 'standard';
+};
 
 export function readDashboardPreferences(): DashboardPreferences {
   try {

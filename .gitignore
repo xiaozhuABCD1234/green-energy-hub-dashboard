@@ -5,3 +5,8 @@ artifacts/
 *.tsbuildinfo
 .vite/
 coverage/
+
+# 本地自动化 / 截图工具
+.playwright-cli/
+.playwright-daemon/
+.zcode/

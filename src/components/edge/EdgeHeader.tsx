@@ -17,7 +17,7 @@ interface EdgeHeaderProps {
 }
 
 const actionControl =
-  'inline-flex min-h-[34px] items-center gap-[5px] rounded-[7px] border border-border bg-white px-2.5 text-[12px] text-text-secondary no-underline hover:border-[#bfd4ed] hover:bg-info-soft hover:text-info';
+  'inline-flex min-h-[34px] items-center gap-[5px] whitespace-nowrap rounded-[7px] border border-border bg-surface px-2.5 text-[16px] text-text-secondary no-underline hover:border-primary/40 hover:bg-info-soft hover:text-info';
 
 export function EdgeHeader({
   nodeId,
@@ -32,32 +32,33 @@ export function EdgeHeader({
 }: EdgeHeaderProps) {
   return (
     <PageHeader
-      className="edge-page-header min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel max-[1199px]:items-start"
+      className="edge-page-header hud-panel min-h-[82px] rounded-lg border border-border bg-surface p-[16px_18px] shadow-panel"
       title="边缘AI算力节点监控"
       subtitle={`${platform} 异构计算节点 · ${nodeName}`}
       leading={
-        <div className="edge-page-header__leading flex items-center gap-2 whitespace-nowrap text-[12px] text-text-secondary max-[639px]:flex-wrap">
+        <div className="edge-page-header__leading flex items-center gap-2 whitespace-nowrap text-[16px] text-text-secondary max-[639px]:flex-wrap">
           <Link
             to="/overview"
             aria-label="返回综合能源总览"
-            className="grid size-[34px] place-items-center rounded-lg border border-[#d7e5f5] bg-info-soft text-info"
+            className="grid size-[34px] place-items-center rounded-lg border border-border bg-info-soft text-info"
           >
             <ArrowLeft size={18} />
           </Link>
           <span>边缘节点</span>
-          <strong className="rounded-[5px] bg-info-soft px-[7px] py-[3px] text-[12px] tracking-[0.04em] text-info">
+          <strong className="rounded-[5px] bg-info-soft px-[7px] py-[3px] text-[16px] tracking-[0.04em] text-info">
             {nodeId.toUpperCase()}
           </strong>
         </div>
       }
       status={
-        <span className="edge-page-header__online inline-flex items-center gap-1.5 rounded-full bg-success-soft px-[9px] py-1 text-[12px] text-success">
+        <span className="edge-page-header__online inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-success-soft px-[9px] py-1 text-[16px] text-success">
           <i className="size-[7px] rounded-full bg-success" />
           在线
         </span>
       }
+      // 动作项直接作为共享页头动作区的子项：放不下时整行换到标题下方，再不够宽才在区内换行。
       actions={
-        <div className="edge-page-header__actions flex items-center justify-end gap-[9px] text-[12px] text-text-secondary max-[1199px]:flex-wrap max-[1199px]:justify-start">
+        <>
           <LiveClock />
           <label className="inline-flex items-center gap-1.5 whitespace-nowrap">
             时间范围
@@ -105,7 +106,7 @@ export function EdgeHeader({
                 <DropdownMenu.Content
                   align="end"
                   sideOffset={8}
-                  className="z-50 min-w-[180px] rounded-md border border-border bg-surface p-2.5 text-[12px] text-text shadow-panel"
+                  className="z-50 min-w-[180px] rounded-md border border-border bg-surface p-2.5 text-[16px] text-text shadow-panel"
                 >
                   <DropdownMenu.Item className="cursor-default rounded p-1 text-left data-[highlighted]:bg-surface-raised">
                     演示账户 · 只读数据
@@ -114,7 +115,7 @@ export function EdgeHeader({
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
           </div>
-        </div>
+        </>
       }
     />
   );

@@ -84,42 +84,46 @@ describe('OverviewPage', () => {
     ].forEach((eyebrow) => expect(screen.queryByText(eyebrow)).not.toBeInTheDocument());
   });
 
-  it('places overview widgets in the documented left, center, right and bottom regions', async () => {
+  it('places overview widgets in the documented band, wings and stage regions', async () => {
     renderOverview();
     await screen.findByRole('heading', { name: '系统运行概览' });
 
-    const left = document.querySelector<HTMLElement>('.overview-left-column');
-    const center = document.querySelector<HTMLElement>('.overview-center-column');
-    const right = document.querySelector<HTMLElement>('.overview-right-column');
-    const bottom = document.querySelector<HTMLElement>('.overview-dispatch-row');
-    expect(left).not.toBeNull();
-    expect(center).not.toBeNull();
+    const band = document.querySelector<HTMLElement>('.overview-band-panel');
+    const rail = document.querySelector<HTMLElement>('.overview-side-rail');
+    const right = document.querySelector<HTMLElement>('.overview-right-rail');
+    const stage = document.querySelector<HTMLElement>('.overview-stage');
+    expect(band).not.toBeNull();
+    expect(rail).not.toBeNull();
     expect(right).not.toBeNull();
-    expect(bottom).not.toBeNull();
+    expect(stage).not.toBeNull();
+    // 功率与负荷已并入 stage：底部独立底带不再存在。
+    expect(document.querySelector('.overview-bottom-band')).toBeNull();
 
+    expect(within(band!).getByRole('heading', { name: '系统运行概览' })).toBeVisible();
     expect(
-      within(left!)
+      within(rail!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['系统运行概览', '功率与负荷', '设备状态']);
-    expect(
-      within(center!)
-        .getAllByRole('heading', { level: 2 })
-        .map((heading) => heading.textContent),
-    ).toEqual(['源网荷储协同']);
+    ).toEqual(['实时告警', '智能协同调度']);
     expect(
       within(right!)
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
-    ).toEqual(['近 7 日发电量', '运行收益', '实时告警']);
-    expect(bottom!.querySelector('.dispatch-overview__flow')).not.toBeNull();
-    expect(bottom!.querySelector('.dispatch-overview__values')).not.toBeNull();
+    ).toEqual(['近 7 日发电量', '运行收益', '设备状态']);
+    expect(
+      within(stage!)
+        .getAllByRole('heading')
+        .map((heading) => heading.textContent),
+    ).toEqual(['源网荷储协同', '功率与负荷']);
+    const layout = document.querySelector<HTMLElement>('.overview-layout');
+    expect(within(layout!).getByRole('heading', { name: '源网荷储协同' })).toBeVisible();
   });
 
   it('keeps the seven decision metrics visible without opening any secondary UI', async () => {
     renderOverview();
 
     expect(await screen.findByRole('heading', { name: '系统运行概览' })).toBeVisible();
+    const band = document.querySelector<HTMLElement>('.overview-summary__band');
     expect(screen.getByText('设备总数')).toBeVisible();
     expect(screen.getByText('在线设备')).toBeVisible();
     expect(screen.getByText('告警数量')).toBeVisible();
@@ -127,11 +131,11 @@ describe('OverviewPage', () => {
     expect(screen.getByText('预测准确率')).toBeVisible();
     expect(screen.getByText('响应延时')).toBeVisible();
     expect(screen.getByText('今日运行收益')).toBeVisible();
-    expect(screen.getByText('较昨日 +8.6%')).toBeVisible();
+    expect(within(band as HTMLElement).getByText('较昨日 +8.6%')).toBeVisible();
     expect(screen.getByText('设备总数').closest('[aria-live]')).toBeNull();
   });
 
-  it('keeps all seven overview metrics in one quiet grid without sparklines', async () => {
+  it('keeps all seven overview metrics in one quiet band without sparklines', async () => {
     renderOverview();
 
     const summaryHeading = await screen.findByRole('heading', {
@@ -139,7 +143,12 @@ describe('OverviewPage', () => {
     });
     const summaryPanel = summaryHeading.closest('section');
     expect(summaryPanel).not.toBeNull();
-    expect(within(summaryPanel as HTMLElement).getAllByRole('article')).toHaveLength(7);
+    const band = summaryPanel!.querySelector('.overview-summary__band');
+    expect(band).not.toBeNull();
+    expect(band!.children).toHaveLength(7);
+    ['设备总数', '在线设备', '告警数量', '系统效率', '预测准确率', '响应延时', '今日运行收益'].forEach((label) => {
+      expect(within(band as HTMLElement).getByText(label)).toBeVisible();
+    });
     expect(within(summaryPanel as HTMLElement).queryAllByTestId('metric-sparkline')).toHaveLength(0);
   });
 
@@ -240,7 +249,7 @@ describe('OverviewPage', () => {
     const onSelect = vi.fn();
     const { container } = render(
       <MemoryRouter>
-        <EnergyTopology nodes={nodes} environment={data.environment} assets={data.assets} onSelect={onSelect} />
+        <EnergyTopology nodes={nodes} assets={data.assets} onSelect={onSelect} />
       </MemoryRouter>,
     );
 
@@ -266,7 +275,9 @@ describe('OverviewPage', () => {
     expect(campus.querySelectorAll('.campus-solar-rack')).toHaveLength(3);
     expect(campus.querySelectorAll('.campus-equipment-cabinet').length).toBeGreaterThanOrEqual(6);
     expect(campus.querySelector('.campus-grid-tower-art')).not.toBeNull();
-    expect(campus.querySelector('.campus-road-network')).not.toBeNull();
+    // 地块之间的两条纵向道路 + 光伏标签所在的公路带
+    expect(campus.querySelectorAll('.topology-road--vertical')).toHaveLength(2);
+    expect(campus.querySelector('.topology-band--road')).not.toBeNull();
     expect(campus).toHaveTextContent('SOC 68%');
 
     fireEvent.click(within(campus).getByRole('button', { name: '查看光伏阵列 A详情' }));
@@ -280,12 +291,7 @@ describe('OverviewPage', () => {
     const faultNodes = nodes.map((node) => (node.kind === 'storage' ? { ...node, status: 'fault' as const } : node));
     render(
       <MemoryRouter>
-        <EnergyTopology
-          nodes={faultNodes}
-          environment={data.environment}
-          assets={data.assets}
-          onSelect={() => undefined}
-        />
+        <EnergyTopology nodes={faultNodes} assets={data.assets} onSelect={() => undefined} />
       </MemoryRouter>,
     );
 
@@ -347,10 +353,10 @@ describe('OverviewPage', () => {
       '/dispatch?stage=verify',
     );
     expect(within(screen.getByRole('link', { name: '进入策略优化调度阶段' })).getByText('当前策略')).toBeVisible();
-    expect(screen.getByText('发电收益').closest('article')).toHaveTextContent('较昨日 +8.6%');
-    expect(screen.getByText('节约电费').closest('article')).toHaveTextContent('较昨日 +6.3%');
-    expect(screen.getByText('减少碳排').closest('article')).toHaveTextContent('较昨日 +7.2%');
-    expect(screen.getByText('综合收益').closest('article')).toHaveTextContent('较昨日 +7.8%');
+    expect(screen.getByText('发电收益').closest('[aria-label^="发电收益"]')).toHaveTextContent('较昨日 +8.6%');
+    expect(screen.getByText('节约电费').closest('[aria-label^="节约电费"]')).toHaveTextContent('较昨日 +6.3%');
+    expect(screen.getByText('减少碳排').closest('[aria-label^="减少碳排"]')).toHaveTextContent('较昨日 +7.2%');
+    expect(screen.getByText('综合收益').closest('[aria-label^="综合收益"]')).toHaveTextContent('较昨日 +7.8%');
   });
 
   it('shows status counts and percentages, generation highlight, and revenue composition', async () => {
@@ -397,7 +403,7 @@ describe('OverviewPage', () => {
     const [nodes, data] = await Promise.all([getTopology('lite-farm'), getOverviewData('lite-farm')]);
     render(
       <MemoryRouter>
-        <EnergyTopology nodes={nodes} environment={data.environment} assets={data.assets} onSelect={() => undefined} />
+        <EnergyTopology nodes={nodes} assets={data.assets} onSelect={() => undefined} />
       </MemoryRouter>,
     );
     const liteTopology = screen.getByRole('group', {

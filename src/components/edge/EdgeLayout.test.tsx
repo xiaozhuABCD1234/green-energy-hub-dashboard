@@ -92,8 +92,8 @@ describe('edge responsive layout contract', () => {
     const heading = within(drawer).getByRole('heading', { level: 2 });
     const value = within(drawer).getByText(`${selectedModel.accuracyPercent}%`);
     // jsdom 无法解析 Tailwind v4 产物（@property 等现代语法），utilities 语义以类断言验证；
-    // 实际字号由 Dialog.Title 上的 text-[18px] 保证。
-    expect(heading).toHaveClass('text-[18px]');
+    // 实际字号由 Dialog.Title 上的 text-[24px] 保证。
+    expect(heading).toHaveClass('text-[24px]');
     // 正文自然流式排版（无内部滚动），滚动容器是抽屉的 drawer__content。
     expect(body).toHaveClass('grid', 'gap-4');
     expect(value).toBeVisible();
@@ -112,7 +112,7 @@ describe('edge responsive layout contract', () => {
     const sidebar = screen.getByLabelText('节点系统状态');
     const systemRows = sidebar.querySelectorAll('.edge-system-panel dl > div');
     expect(systemRows).toHaveLength(10);
-    expect(systemRows[0]).toHaveClass('text-[12px]');
+    expect(systemRows[0]).toHaveClass('text-[16px]');
     expect(within(sidebar).getByText('系统信息')).toBeVisible();
     expect(within(sidebar).getByText('设备健康状态')).toBeVisible();
     expect(within(sidebar).getByText('节点告警')).toBeVisible();
@@ -138,7 +138,7 @@ describe('edge responsive layout contract', () => {
         .map((heading) => heading.textContent),
     ).toEqual(['任务名称', '模型名称', '优先级', '状态', '运行时长', '运行成功率', '操作']);
     expect(within(queue).getAllByRole('row')).toHaveLength(6);
-    expect(within(queue).getByRole('columnheader', { name: '任务名称' })).toHaveClass('text-[12px]');
+    expect(within(queue).getByRole('columnheader', { name: '任务名称' })).toHaveClass('text-[16px]');
   });
 
   it('renders the task model name and elapsed duration straight from the service', async () => {
