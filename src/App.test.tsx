@@ -57,7 +57,8 @@ describe('application routing and global controls', () => {
       </MemoryRouter>,
     );
 
-    await screen.findByText('系统运行概览');
+    // 首屏走路由级懒加载，vitest 冷缓存下转换 chunk 可超过默认 1s 等待，放宽到 5s。
+    await screen.findByText('系统运行概览', {}, { timeout: 5_000 });
     expect(document.documentElement).toHaveAttribute('data-theme', 'standard');
     expect(document.querySelector('.dashboard-panel')).toBeTruthy();
   });
@@ -158,7 +159,7 @@ describe('application routing and global controls', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('系统运行概览')).toBeVisible();
+    expect(await screen.findByText('系统运行概览', {}, { timeout: 5_000 })).toBeVisible();
   });
 
   it('keeps all documented navigation destinations usable', async () => {

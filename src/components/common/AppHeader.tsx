@@ -13,7 +13,8 @@ export function AppHeader() {
     <PageHeader
       title={title}
       className={cn(
-        'app-header min-h-[68px] border-b border-border bg-surface px-6 py-[14px]',
+        // 顶栏样式（毛玻璃吸顶底、标题栏目牌、底缘发丝线）见 index.css 的 .app-header 规则。
+        'app-header app-bar z-30 min-h-[var(--app-bar-h)] border-b border-border px-6 py-[14px]',
         'max-lg:min-h-[60px] max-lg:px-4 max-lg:py-3',
       )}
       actions={<AppHeaderTools />}

@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { navigationEntries } from '../../config/navigation';
 import { cn } from '../../utils/cn';
+import { BrandLogo } from './BrandLogo';
 
 interface AppSidebarProps {
   collapsed: boolean;
@@ -35,18 +36,16 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
       )}
       <NavLink
         className={cn(
-          'app-sidebar__brand flex min-h-[68px] items-center gap-2.5 border-b border-border px-[18px] text-inherit no-underline',
+          'app-sidebar__brand flex min-h-[var(--app-bar-h)] items-center gap-2.5 border-b border-border px-[18px] text-inherit no-underline',
           collapsed && 'lg:justify-center lg:px-0',
         )}
         to="/overview"
         onClick={onCloseMobile}
       >
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-strong text-[15px] font-bold text-white">
-          能
-        </span>
+        <BrandLogo size={36} />
         <span className={cn('app-sidebar__brand-copy min-w-0', collapsed && 'lg:hidden')}>
-          <strong className="block whitespace-nowrap text-[15px]">绿电芯枢</strong>
-          <small className="mt-0.5 block whitespace-nowrap text-[12px] text-text-muted">能源管理</small>
+          <strong className="block whitespace-nowrap text-[21px]">绿电芯枢</strong>
+          <small className="mt-0.5 block whitespace-nowrap text-[16px] text-text-muted">能源管理</small>
         </span>
       </NavLink>
 
@@ -61,7 +60,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
             aria-label={label}
             className={({ isActive }) =>
               cn(
-                'app-sidebar__link flex min-h-[42px] items-center gap-3 rounded-[7px] px-2.5 text-[13px]',
+                'app-sidebar__link flex min-h-[42px] items-center gap-3 rounded-[7px] px-2.5 text-[17px]',
                 isActive
                   ? 'is-active bg-primary-soft text-primary'
                   : 'text-text-secondary hover:bg-primary-soft hover:text-primary',
@@ -78,7 +77,7 @@ export function AppSidebar({ collapsed, onToggleCollapsed, onCloseMobile }: AppS
 
       <button
         className={cn(
-          'app-sidebar__collapse mx-auto mb-4 mt-auto flex min-h-[42px] w-[calc(100%-20px)] items-center gap-3 rounded-[7px] px-2.5 text-left text-[13px] text-text-secondary hover:bg-primary-soft hover:text-primary',
+          'app-sidebar__collapse mx-auto mb-4 mt-auto flex min-h-[42px] w-[calc(100%-20px)] items-center gap-3 rounded-[7px] px-2.5 text-left text-[17px] text-text-secondary hover:bg-primary-soft hover:text-primary',
           collapsed && 'lg:justify-center lg:px-0',
         )}
         type="button"

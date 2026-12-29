@@ -84,18 +84,20 @@ describe('OverviewPage', () => {
     ].forEach((eyebrow) => expect(screen.queryByText(eyebrow)).not.toBeInTheDocument());
   });
 
-  it('places overview widgets in the documented band, wings, stage and bottom regions', async () => {
+  it('places overview widgets in the documented band, wings and stage regions', async () => {
     renderOverview();
     await screen.findByRole('heading', { name: '系统运行概览' });
 
     const band = document.querySelector<HTMLElement>('.overview-band-panel');
     const rail = document.querySelector<HTMLElement>('.overview-side-rail');
     const right = document.querySelector<HTMLElement>('.overview-right-rail');
-    const bottom = document.querySelector<HTMLElement>('.overview-bottom-band');
+    const stage = document.querySelector<HTMLElement>('.overview-stage');
     expect(band).not.toBeNull();
     expect(rail).not.toBeNull();
     expect(right).not.toBeNull();
-    expect(bottom).not.toBeNull();
+    expect(stage).not.toBeNull();
+    // 功率与负荷已并入 stage：底部独立底带不再存在。
+    expect(document.querySelector('.overview-bottom-band')).toBeNull();
 
     expect(within(band!).getByRole('heading', { name: '系统运行概览' })).toBeVisible();
     expect(
@@ -109,10 +111,10 @@ describe('OverviewPage', () => {
         .map((heading) => heading.textContent),
     ).toEqual(['近 7 日发电量', '运行收益', '设备状态']);
     expect(
-      within(bottom!)
-        .getAllByRole('heading', { level: 2 })
+      within(stage!)
+        .getAllByRole('heading')
         .map((heading) => heading.textContent),
-    ).toEqual(['功率与负荷']);
+    ).toEqual(['源网荷储协同', '功率与负荷']);
     const layout = document.querySelector<HTMLElement>('.overview-layout');
     expect(within(layout!).getByRole('heading', { name: '源网荷储协同' })).toBeVisible();
   });
@@ -247,7 +249,7 @@ describe('OverviewPage', () => {
     const onSelect = vi.fn();
     const { container } = render(
       <MemoryRouter>
-        <EnergyTopology nodes={nodes} environment={data.environment} assets={data.assets} onSelect={onSelect} />
+        <EnergyTopology nodes={nodes} assets={data.assets} onSelect={onSelect} />
       </MemoryRouter>,
     );
 
@@ -273,7 +275,9 @@ describe('OverviewPage', () => {
     expect(campus.querySelectorAll('.campus-solar-rack')).toHaveLength(3);
     expect(campus.querySelectorAll('.campus-equipment-cabinet').length).toBeGreaterThanOrEqual(6);
     expect(campus.querySelector('.campus-grid-tower-art')).not.toBeNull();
-    expect(campus.querySelector('.campus-road-network')).not.toBeNull();
+    // 地块之间的两条纵向道路 + 光伏标签所在的公路带
+    expect(campus.querySelectorAll('.topology-road--vertical')).toHaveLength(2);
+    expect(campus.querySelector('.topology-band--road')).not.toBeNull();
     expect(campus).toHaveTextContent('SOC 68%');
 
     fireEvent.click(within(campus).getByRole('button', { name: '查看光伏阵列 A详情' }));
@@ -287,12 +291,7 @@ describe('OverviewPage', () => {
     const faultNodes = nodes.map((node) => (node.kind === 'storage' ? { ...node, status: 'fault' as const } : node));
     render(
       <MemoryRouter>
-        <EnergyTopology
-          nodes={faultNodes}
-          environment={data.environment}
-          assets={data.assets}
-          onSelect={() => undefined}
-        />
+        <EnergyTopology nodes={faultNodes} assets={data.assets} onSelect={() => undefined} />
       </MemoryRouter>,
     );
 
@@ -404,7 +403,7 @@ describe('OverviewPage', () => {
     const [nodes, data] = await Promise.all([getTopology('lite-farm'), getOverviewData('lite-farm')]);
     render(
       <MemoryRouter>
-        <EnergyTopology nodes={nodes} environment={data.environment} assets={data.assets} onSelect={() => undefined} />
+        <EnergyTopology nodes={nodes} assets={data.assets} onSelect={() => undefined} />
       </MemoryRouter>,
     );
     const liteTopology = screen.getByRole('group', {

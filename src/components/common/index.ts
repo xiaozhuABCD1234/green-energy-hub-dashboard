@@ -3,6 +3,7 @@ export * from './AppHeader';
 export * from './AppHeaderTools';
 export * from './AppLayout';
 export * from './AppSidebar';
+export * from './BrandLogo';
 export * from './DashboardPanel';
 export * from './Drawer';
 export * from './ErrorBoundary';

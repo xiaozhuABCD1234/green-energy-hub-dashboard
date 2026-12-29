@@ -11,8 +11,12 @@ import {
   OverviewAlarmPanel,
   OverviewMetricStrip,
   PowerLoadChart,
+  PowerPeriodTabs,
   RevenueChart,
   TodayValueStrip,
+  TopologyEnvironment,
+  TopologyFlowLegend,
+  type ChartPeriod,
 } from '../components/overview';
 import {
   applyOverviewAlarmTick,
@@ -26,13 +30,22 @@ import type { DeviceDetail, OverviewData, SystemSummary } from '../types';
 import { createBoundedInterval } from '../utils/liveUpdate';
 
 function WidgetTitle({ children }: PropsWithChildren) {
-  return <h2 className="overview-widget-title m-0 text-[14px] font-[650] leading-[1.4] text-text">{children}</h2>;
+  return <h2 className="overview-widget-title m-0 text-[15px] font-[650] leading-[1.4] text-text">{children}</h2>;
+}
+
+/** 面板内子区块标题：比面板标题小一号，同样带「栏目牌」竖条。 */
+function StageSubTitle({ children }: PropsWithChildren) {
+  return (
+    <h3 className="overview-widget-title overview-widget-title--sub m-0 text-[14px] font-[650] leading-[1.4] text-text">
+      {children}
+    </h3>
+  );
 }
 
 function MoreLink({ to, label }: { to: string; label: string }) {
   return (
     <Link
-      className="panel-more inline-flex items-center gap-1 text-[12px] text-text-secondary no-underline hover:text-primary"
+      className="panel-more inline-flex items-center gap-1 text-[16px] text-text-secondary no-underline hover:text-primary"
       to={to}
       aria-label={label}
     >
@@ -56,6 +69,8 @@ export function OverviewPage() {
   const [overview, setOverview] = useState<OverviewData>();
   const [overviewError, setOverviewError] = useState<string>();
   const [liveSummary, setLiveSummary] = useState<SystemSummary>();
+  // 功率与负荷曲线的统计周期：按钮在面板的区块标题行里，状态提到页面持有。
+  const [powerPeriod, setPowerPeriod] = useState<ChartPeriod>('日');
   const [selectedName, setSelectedName] = useState<string>();
   const [selectedDetail, setSelectedDetail] = useState<DeviceDetail>();
   const [deviceDetails, setDeviceDetails] = useState<Record<string, DeviceDetail>>({});
@@ -154,7 +169,7 @@ export function OverviewPage() {
           headerClassName={overviewHeaderClass}
           title={<WidgetTitle>系统运行概览</WidgetTitle>}
           action={
-            <span className="live-badge inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] text-success">
+            <span className="live-badge inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] text-success">
               <i className="size-1.5 rounded-full bg-success" />
               实时
             </span>
@@ -171,7 +186,7 @@ export function OverviewPage() {
               )}
             </div>
           ) : (
-            <p className="overview-loading grid min-h-40 place-items-center text-[13px] text-text-secondary">
+            <p className="overview-loading grid min-h-40 place-items-center text-[17px] text-text-secondary">
               {loading ? '正在连接园区数据…' : '等待园区数据'}
             </p>
           )}
@@ -185,12 +200,12 @@ export function OverviewPage() {
             title={<WidgetTitle>实时告警</WidgetTitle>}
             action={
               <Link
-                className="notification-link inline-flex items-center gap-1 text-[12px] text-text-secondary no-underline hover:text-primary"
+                className="notification-link inline-flex items-center gap-1 text-[16px] text-text-secondary no-underline hover:text-primary"
                 to="/alarms?view=notifications"
                 aria-label="查看告警通知"
               >
                 <Bell size={15} />
-                <span className="grid h-[15px] min-w-[15px] place-items-center rounded-lg bg-danger-soft px-[3px] text-[10px] text-danger">
+                <span className="grid h-[20px] min-w-[20px] place-items-center rounded-lg bg-danger-soft px-[4px] text-[14px] text-danger">
                   {activeSummary?.warningCount ?? 0}
                 </span>
               </Link>
@@ -204,7 +219,7 @@ export function OverviewPage() {
             headerClassName={overviewHeaderClass}
             title={<WidgetTitle>智能协同调度</WidgetTitle>}
             action={
-              <Link to="/dispatch" className="text-[12px] text-text-secondary no-underline hover:text-primary">
+              <Link to="/dispatch" className="text-[16px] text-text-secondary no-underline hover:text-primary">
                 调度中心 →
               </Link>
             }
@@ -217,32 +232,40 @@ export function OverviewPage() {
           className={`${overviewPanelClass} overview-stage`}
           headerClassName={overviewHeaderClass}
           title={<WidgetTitle>源网荷储协同</WidgetTitle>}
+          // 环境行与图例放进面板头：场景里的每一分高度都留给园区插画与设备标签。
           action={
-            <div className="topology-legend flex items-center gap-2.5" aria-label="能源流图例">
-              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
-                <i className="topology-legend__pv h-0.5 w-3.5 bg-primary" />
-                光伏
-              </span>
-              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
-                <i className="topology-legend__storage h-0.5 w-3.5 bg-success" />
-                储能
-              </span>
-              <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-text-secondary">
-                <i className="topology-legend__grid h-0.5 w-3.5 bg-info" />
-                电网
-              </span>
-            </div>
+            overview && (
+              <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1">
+                <TopologyEnvironment environment={overview.environment} />
+                <TopologyFlowLegend assets={overview.assets} />
+              </div>
+            )
           }
         >
           {topologyReady && overview ? (
-            <EnergyTopology
-              nodes={topology}
-              environment={overview.environment}
-              assets={overview.assets}
-              onSelect={selectDevice}
-            />
+            // 拓扑在上、功率与负荷曲线在下：同面板的两个区块，曲线吃掉面板剩余高度。
+            <div className="flex min-h-0 flex-1 flex-col gap-2">
+              <EnergyTopology nodes={topology} assets={overview.assets} onSelect={selectDevice} />
+              <section aria-label="功率与负荷" className="flex min-h-0 flex-1 flex-col border-t border-divider pt-1.5">
+                <header className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <div className="flex flex-wrap items-center gap-x-3">
+                    <StageSubTitle>功率与负荷</StageSubTitle>
+                    <PowerPeriodTabs value={powerPeriod} onChange={setPowerPeriod} />
+                  </div>
+                  <MoreLink to="/analytics/power" label="查看功率负荷分析" />
+                </header>
+                <div className="min-h-0 flex-1">
+                  <PowerLoadChart
+                    power={overview.power24h}
+                    load={overview.load24h}
+                    forecast={overview.forecast24h}
+                    period={powerPeriod}
+                  />
+                </div>
+              </section>
+            </div>
           ) : (
-            <p className="overview-loading grid min-h-[420px] place-items-center text-[13px] text-text-secondary">
+            <p className="overview-loading grid min-h-[420px] place-items-center text-[16px] text-text-secondary">
               正在构建园区能源拓扑…
             </p>
           )}
@@ -280,19 +303,6 @@ export function OverviewPage() {
             />
           </DashboardPanel>
         </div>
-
-        <DashboardPanel
-          className={`${overviewPanelClass} overview-bottom-band`}
-          headerClassName={overviewHeaderClass}
-          title={<WidgetTitle>功率与负荷</WidgetTitle>}
-          action={<MoreLink to="/analytics/power" label="查看功率负荷分析" />}
-        >
-          <PowerLoadChart
-            power={overview?.power24h ?? []}
-            load={overview?.load24h ?? []}
-            forecast={overview?.forecast24h ?? []}
-          />
-        </DashboardPanel>
       </div>
 
       <DeviceDetailDrawer
